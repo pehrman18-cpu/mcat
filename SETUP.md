@@ -38,6 +38,14 @@ Data saved in the claude.ai preview lives at a different web address, so it does
 
 When you get new app files: upload them to the same repository (drag in, **Commit changes**; same names overwrite). Open `sw.js` and bump the version (`mcat-v2.0.0` → `mcat-v2.0.1`) so phones fetch the update. Close and reopen the app twice to load it.
 
+## Adding UWorld results (no Claude needed)
+
+1. In UWorld, open the test's results, tap **Subjects**, and expand each subject (+) so the subtopics show.
+2. Select the whole table (from NAME down to the last row) and copy it.
+3. In the app: **Practice → UWorld → Paste test results**. Set the test date, paste, check the preview, tap **Add**.
+
+Categories that cover several app topics (e.g. Circulation and Respiration) are split across them in whole questions. If a category isn't recognized, pick a topic once and the app remembers it. Pasting the same test twice is blocked; **Undo last import** removes the most recent paste. You can also type lines like `Fluids 6 3` (questions, then correct).
+
 ## Optional: AnkiConnect sync (computer only)
 
 Lets the app read your Anki cards directly and map them to topics by tag.

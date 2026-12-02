@@ -1,6 +1,6 @@
 // Offline support: serve the app shell from cache, refresh it in the background.
 // Bump VERSION whenever you upload new app files so phones pick up the update.
-const VERSION = 'mcat-v2.0.0';
+const VERSION = 'mcat-v2.1.0';
 const SHELL = ['./', './index.html', './styles.css', './outline.js', './app.js', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 

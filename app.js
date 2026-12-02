@@ -359,7 +359,7 @@ function pUWorld(M,A){
   return `<div class="statrow">
     <div><b>${A.uwN.toLocaleString()}</b><span>completed</span></div><div><b>${num(S.settings.uwBank)?Math.max(0,S.settings.uwBank-A.uwN).toLocaleString():'—'}</b><span>remaining</span></div>
     <div><b>${pct(A.uwN?A.uwC/A.uwN:null)}</b><span>accuracy</span></div><div><b>${A.uwC.toLocaleString()} / ${(A.uwN-A.uwC).toLocaleString()}</b><span>correct / incorrect</span></div><div><b>${A.flags}</b><span>flagged</span></div></div>
-  <div class="btns" style="margin:12px 0"><button class="btn" data-a="log" data-src="uw">Log a block</button><button class="btn ghost" data-a="import" data-kind="uw">Import CSV / Excel</button>${S.lastImport?'<button class="btn ghost" data-a="undoImport">Undo last import</button>':''}</div>
+  <div class="btns" style="margin:12px 0"><button class="btn" data-a="uwPaste">Paste test results</button><button class="btn ghost" data-a="log" data-src="uw">Log a block</button><button class="btn ghost" data-a="import" data-kind="uw">Import CSV / Excel</button>${S.lastImport?'<button class="btn ghost" data-a="undoImport">Undo last import</button>':''}</div>
   <section class="card"><h2>Accuracy over time <span class="lbl">(weekly)</span></h2>${S.records.some(r=>r.src==='uw')?'<div class="fig sm"><svg id="uwchart" aria-label="Weekly UWorld accuracy"></svg></div>':'<p class="empty">Log or import UWorld blocks to see your trend.</p>'}</section>
   <section class="card"><h2>Weakest subjects</h2>${sa.length?sa.map(x=>hbar(esc(x.b.name),x.acc,`${pct(x.acc)} · ${x.n}`,x.acc<.6?'bad':'')).join(''):'<p class="empty">No UWorld data yet.</p>'}</section>
   <section class="card"><h2>Weakest topics <span class="lbl">(5+ questions)</span></h2>${wt.length?wt.map(s=>hbar(`<button class="tlink" data-topic="${s.id}">${esc(s.t.name)}</button>`,s.uwC/s.uwN,`${pct(s.uwC/s.uwN)} · ${s.uwN}`,s.uwC/s.uwN<.6?'bad':'')).join(''):'<p class="empty">Not enough questions on any one topic yet.</p>'}</section>
@@ -478,7 +478,7 @@ function suggestFor(d){
 let sheet=null;
 function openSheet(mode,arg){sheet={mode,arg,state:{}};renderSheet();$('#sheet').scrollTop=0;$('#scrim').classList.add('on');$('#sheet').classList.add('on')}
 function closeSheet(){$('#scrim').classList.remove('on');$('#sheet').classList.remove('on');sheet=null;['tsvg'].forEach(id=>{if(CH.has(id)){CH.get(id).disconnect();CH.delete(id)}})}
-function renderSheet(){if(!sheet)return;const f={topic:shTopic,settings:shSettings,calc:shCalc,log:shLog,exam:shExam,session:shSession,suggest:shSuggest,import:shImport,ankiDay:shAnkiDay,ankiDeck:shAnkiDeck,ankiConnect:shAnkiConnect,onboard:shOnboard}[sheet.mode];if(f)f(sheet.arg)}
+function renderSheet(){if(!sheet)return;const f={topic:shTopic,settings:shSettings,calc:shCalc,log:shLog,exam:shExam,session:shSession,suggest:shSuggest,import:shImport,ankiDay:shAnkiDay,ankiDeck:shAnkiDeck,ankiConnect:shAnkiConnect,onboard:shOnboard,uwpaste:shUwPaste}[sheet.mode];if(f)f(sheet.arg)}
 function shTopic(id){
   const s=stats(id),t=s.t,a=s.anki,p=priority(s),tagE=Object.entries(s.tags).sort((x,y)=>y[1]-x[1]),tmax=tagE.length?tagE[0][1]:1,sec=SECS.find(x=>x.id===t.sec);
   $('#sheet').innerHTML=head()+`
@@ -657,6 +657,78 @@ function doImport(kind){const P=importPreview(kind),batch=uid();if(!P.items.leng
     const recs=Object.values(g);recs.forEach(r=>{if(!r.qids.length)delete r.qids});S.records.push(...recs);S.lastImport={batch,kind,n:recs.length,d:today()};toast(`Imported ${P.matched} rows into ${recs.length} topic sessions`)}
   closeSheet();refresh()}
 
+/* ---------- UWorld paste: copy a test's Subjects table (or type "Category total correct" lines) ---------- */
+const UW_SUBJ=new Set(['biology','biochemistry','general chemistry','organic chemistry','physics','psychology','sociology','behavioral sciences','critical analysis and reasoning skills','cars']);
+const uwKey=s=>String(s||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z]+/g,' ').replace(/\s+/g,' ').trim();
+const ux=(sid,list)=>list.split(' ').map(t=>sid+'.'+t);
+const UW_MAP={
+  'molecular biology':ux('bb.molecular-biology-and-genetics','dna-replication transcription-and-rna-processing translation gene-regulation mutations-and-dna-repair'),
+  'genetics and evolution':ux('bb.molecular-biology-and-genetics','mendelian-genetics meiosis-and-genetic-variation evolution-and-population-genetics'),
+  'cell biology':ux('bb.cell-biology','membranes-and-transport organelles-and-cytoskeleton cell-cycle-and-cancer cell-signaling tissues-and-stem-cells'),
+  'cellular biology':ux('bb.cell-biology','membranes-and-transport organelles-and-cytoskeleton cell-cycle-and-cancer cell-signaling tissues-and-stem-cells'),
+  'microbiology':ux('bb.cell-biology','prokaryotes-and-viruses'),
+  'circulation and respiration':ux('bb.organ-systems','cardiovascular-system respiratory-system'),
+  'skin and immune systems':ux('bb.organ-systems','immune-and-lymphatic-systems integumentary-system'),
+  'endocrine and nervous systems':ux('bb.organ-systems','nervous-system endocrine-system'),
+  'digestion and excretion':ux('bb.organ-systems','digestive-system renal-system'),
+  'muscle and skeletal systems':ux('bb.organ-systems','musculoskeletal-system'),
+  'reproduction':ux('bb.organ-systems','reproduction-and-development'),
+  'amino acids and proteins':ux('bb.biochemistry','amino-acids protein-structure protein-function-and-analysis'),
+  'enzymes':ux('bb.biochemistry','enzymes'),
+  'carbohydrates nucleotides and lipids':ux('bb.biochemistry','carbohydrates nucleic-acids lipids'),
+  'metabolic reactions':ux('bb.biochemistry','bioenergetics glycolysis-and-gluconeogenesis citric-acid-cycle oxidative-phosphorylation glycogen-and-pentose-phosphate-pathway lipid-and-protein-metabolism metabolic-regulation'),
+  'atomic theory and chemical composition':ux('cp.general-chemistry','atomic-structure periodic-trends chemical-bonding stoichiometry'),
+  'interactions of chemical substances':ux('cp.general-chemistry','intermolecular-forces kinetics equilibrium'),
+  'thermodynamics kinetics and gas laws':ux('cp.general-chemistry','gas-phase thermochemistry kinetics'),
+  'solutions and electrochemistry':ux('cp.general-chemistry','solutions acids-and-bases electrochemistry redox-reactions'),
+  'introduction to organic chemistry':ux('cp.organic-chemistry','nomenclature-and-functional-groups isomerism-and-stereochemistry reactivity-principles'),
+  'functional groups and their reactions':ux('cp.organic-chemistry','substitution-and-elimination alcohols-and-ethers aldehydes-and-ketones carboxylic-acids-and-derivatives amines aromatic-compounds'),
+  'separation techniques spectroscopy and analytical methods':ux('cp.organic-chemistry','separation-and-purification spectroscopy'),
+  'mechanics and energy':ux('cp.physics','kinematics-and-vectors forces-and-newton-s-laws equilibrium-and-torque work-energy-and-power momentum'),
+  'fluids':ux('cp.physics','fluids'),
+  'electrostatics and circuits':ux('cp.physics','electrostatics circuits'),
+  'light and sound':ux('cp.physics','sound light-and-em-radiation geometric-optics waves-and-periodic-motion'),
+  'thermodynamics':ux('cp.physics','thermodynamics'),
+  'atomic and nuclear phenomena':ux('cp.physics','atomic-and-nuclear-phenomena'),
+};
+function uwParse(text){
+  const flat=String(text||'').replace(/\b(name|total q|correct q|incorrect q|omitted q)\b/gi,' ').replace(/[ \t\r\n]+/g,' ');
+  const re=/([A-Za-z][A-Za-z0-9 ,&'’\/.\-]*?)\s+(\d+)\s+(\d+)\s*\(\s*\d+\s*%\s*\)\s+(\d+)\s*\(\s*\d+\s*%\s*\)(?:\s+(\d+)\s*\(\s*\d+\s*%\s*\))?/g;
+  let rows=[],m;while((m=re.exec(flat)))rows.push({name:m[1].replace(/^.*\b(subjects|show|all|correct only|incorrect only|omitted only)\b[\s:]*/i,'').trim(),n:+m[2],c:+m[3]});
+  if(!rows.length)String(text||'').split(/\r?\n/).forEach(l=>{const x=l.trim().match(/^(.*?[A-Za-z].*?)[\s,;\t]+(\d+)[\s,;\t]+(\d+)\s*$/);if(x)rows.push({name:x[1].replace(/[,;\t]+$/,'').trim(),n:+x[2],c:+x[3]})});
+  rows=rows.filter(r=>r.n>0&&r.c<=r.n);
+  // a subject row (e.g. "Biology") is a total of the rows under it: drop it when its subtopics are present
+  return rows.filter((r,i)=>{if(!UW_SUBJ.has(uwKey(r.name)))return true;let s=0;for(let j=i+1;j<rows.length&&!UW_SUBJ.has(uwKey(rows[j].name));j++)s+=rows[j].n;return s!==r.n})}
+function uwTopics(name){const a=S.aliases[normKey(name)];if(a&&T[a])return [a];const m=UW_MAP[uwKey(name)];if(m)return m.filter(t=>T[t]);const t=matchTopic(name);return t?[t]:[]}
+function uwSplit(ids,n,c){ // whole questions only; leftovers go to the topics with the fewest UWorld questions so far
+  const seen=t=>S.records.filter(r=>r.t===t&&r.src==='uw').reduce((a,r)=>a+r.n,0);
+  const order=ids.map((t,i)=>({t,i,s:seen(t)})).sort((a,b)=>a.s-b.s||a.i-b.i),k=ids.length;
+  order.forEach((o,j)=>{o.n=Math.floor(n/k)+(j<n%k?1:0)});const live=order.filter(o=>o.n>0);
+  live.forEach(o=>{o.ex=c*o.n/n;o.c=Math.floor(o.ex)});let left=c-live.reduce((a,o)=>a+o.c,0);
+  live.slice().sort((a,b)=>(b.ex-b.c)-(a.ex-a.c)).forEach(o=>{if(left>0&&o.c<o.n){o.c++;left--}});
+  return live.map(o=>({t:o.t,n:o.n,c:o.c}))}
+function shUwPaste(){const st=sheet.state;st.d=st.d||today();
+  const rows=st.text?uwParse(st.text):[];let h=head('UWorld')+`<h2 class="tt">Paste UWorld results</h2>
+  <p>On a test's results page, open <b>Subjects</b>, expand each subject (+) so the subtopics show, then select the table and copy it. Paste below. You can also type one line per category: <code>Fluids 6 3</code> (questions, then correct).</p>
+  ${field('uwd','Test date',st.d,'date',`max="${today()}"`)}
+  <textarea id="uwtext" placeholder="Paste the Subjects table here" aria-label="UWorld results">${esc(st.text||'')}</textarea><p class="err">${esc(st.err||'')}</p>`;
+  if(st.text&&!rows.length)h+='<p class="err">No results found. Make sure the copied text includes the rows with Total Q and Correct Q numbers.</p>';
+  if(rows.length){let N=0,Cc=0,ok=0;
+    h+=`<ul class="log">${rows.map(r=>{const ids=uwTopics(r.name);N+=r.n;Cc+=r.c;if(ids.length)ok+=r.n;
+      return `<li><span><b>${esc(r.name)}</b> · ${r.c}/${r.n}<br><span class="note">${ids.length?ids.map(t=>esc(T[t].name)).join(', '):'Not matched: assign it below'}</span></span></li>`}).join('')}</ul>`;
+    const unk=rows.filter(r=>!uwTopics(r.name).length);
+    if(unk.length)h+=`<h3>Assign unmatched categories</h3>${unk.map(r=>`<div class="field"><label>${esc(r.name)}</label><select data-alias="${esc(normKey(r.name))}"><option value="">Skip</option>${topicOptions('')}</select></div>`).join('')}`;
+    h+=`<p class="note">${Cc}/${N} total (${pct(N?Cc/N:null)}). A category that covers several topics is split across them in whole questions. Your assignments are remembered.</p>
+    <div class="btns"><button class="btn" data-a="uwSave"${ok?'':' disabled'}>Add ${ok} question${ok===1?'':'s'}</button></div>`}
+  $('#sheet').innerHTML=h}
+function uwSave(){const st=sheet.state,d=st.d,rows=uwParse(st.text);
+  if(!isDate(d)||d>today()){st.err='Pick a test date that isn\'t in the future.';return renderSheet()}
+  const sig='uwpaste|'+d+'|'+rows.map(r=>uwKey(r.name)+':'+r.n+':'+r.c).sort().join(',');
+  if(S.seenQ[sig]){st.err='This test is already added for that date. Use Undo last import first if you want to redo it.';return renderSheet()}
+  const batch=uid(),g={};rows.forEach(r=>{const ids=uwTopics(r.name);if(!ids.length)return;uwSplit(ids,r.n,r.c).forEach(p=>{const x=g[p.t]||(g[p.t]={id:uid(),t:p.t,src:'uw',d,n:0,c:0,flag:0,tags:{},imp:batch});x.n+=p.n;x.c+=p.c})});
+  const recs=Object.values(g);if(!recs.length)return;S.records.push(...recs);S.seenQ[sig]=1;S.lastImport={batch,kind:'uw',n:recs.length,d:today()};
+  const n=recs.reduce((a,r)=>a+r.n,0),c=recs.reduce((a,r)=>a+r.c,0);closeSheet();refresh();toast(`Added ${c}/${n} across ${recs.length} topics`)}
+
 /* ---------- AnkiConnect ---------- */
 async function ac(action,params={}){const r=await fetch('http://127.0.0.1:8765',{method:'POST',body:JSON.stringify({action,version:6,params})});const j=await r.json();if(j.error)throw new Error(j.error);return j.result}
 async function ankiConnectSync(query){
@@ -697,6 +769,7 @@ const ACT={
   log:el=>openSheet('log',el.dataset.src),
   delRec:el=>{S.records=S.records.filter(x=>x.id!==el.dataset.id);refresh();toast('Session removed')},
   import:el=>openSheet('import',el.dataset.kind),
+  uwPaste:()=>openSheet('uwpaste'),uwSave:()=>uwSave(),
   resetImport:el=>{sheet.state={};renderSheet()},
   doImport:el=>doImport(el.dataset.kind),
   undoImport:()=>{const L=S.lastImport;if(!L)return;S.records=S.records.filter(r=>r.imp!==L.batch);S.lastImport=null;refresh();toast('Last import removed')},
@@ -736,6 +809,8 @@ function restore(text){const er=$('#rerr');try{const o=JSON.parse(text);if(!o||(
 let noteT=null;
 document.addEventListener('input',e=>{const t=e.target;
   if(t.id==='q'){F.q=t.value;const pos=t.selectionStart;renderContent();const q=$('#q');q.focus();try{q.setSelectionRange(pos,pos)}catch(_){};return}
+  if(t.id==='uwtext'){sheet.state.text=t.value;clearTimeout(noteT);noteT=setTimeout(()=>{const y=$('#sheet').scrollTop,pos=t.selectionStart;renderSheet();const a=$('#uwtext');if(a){a.focus();try{a.setSelectionRange(pos,pos)}catch(_){}}$('#sheet').scrollTop=y},500);return}
+  if(t.id==='uwd'){sheet.state.d=t.value;return}
   if(t.dataset.note){S.notes[t.dataset.note]=t.value;clearTimeout(noteT);noteT=setTimeout(save,400);return}});
 document.addEventListener('change',async e=>{const t=e.target;
   if(t.dataset.mat){const m=S.aamc.find(x=>x.id===t.dataset.mat);if(m){const v=t.value===''?'':Math.max(0,+t.value);m[t.dataset.k]=v;const d=num(m.done),tot=num(m.total),c=num(m.correct);if(tot!=null&&d!=null&&d>tot){m.done=tot;toast('Done can\'t exceed total')}if(c!=null&&d!=null&&c>d){m.correct=d;toast('Correct can\'t exceed done')}refresh()}return}
@@ -772,7 +847,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id,f
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet&&sheet.mode!=='onboard')closeSheet()});
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
-window.MCAT={get S(){return S},stats,matchTopic,parseCSV,flush};
+window.MCAT={get S(){return S},stats,matchTopic,parseCSV,flush,uwParse,uwTopics,uwSplit};
 
 (async()=>{await load();go(location.hash.slice(1)||'dashboard');if(!S.onboarded)openSheet('onboard');flush();
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})})();
