@@ -21,6 +21,7 @@ const num=v=>v===''||v==null||isNaN(+v)?null:+v;
 const LV=['Not started','Significant gap','Weak','Developing','Proficient','Mastered'];
 const SL=['Not started','Introduced','Learning','Developing','Proficient','Mastered'];
 const TAGS={gap:'Content gap',misread:'Misread question',calc:'Calculation',data:'Figure / data',time:'Timing',second:'Second-guessed'};
+const APP_V='2.2.1';
 const SRC={uw:'UWorld',aamc:'AAMC',other:'Other bank'};
 const W=src=>src==='aamc'?2:1;
 const TYPES={content:'Content review',uw:'UWorld block',anki:'Anki',cars:'CARS',aamc:'AAMC practice',fl:'Full-length exam',review:'Review',other:'Other'};
@@ -597,6 +598,7 @@ function shSettings(){const st=S.settings,lt=st.latest||{};
     <h3 style="margin-bottom:0">Latest official score</h3>${field('sLabel','Label',lt.label,'text','maxlength="60"')}
     <div class="fgrid">${field('sTot','Total',lt.total,'number','min="472" max="528"')}${SECKEYS.map(([k,l])=>field('sl'+k,l,lt[k],'number','min="118" max="132"')).join('')}${field('sBank','UWorld bank size (questions you plan to use)',st.uwBank,'number','min="0"')}</div>
     <p class="err" id="serr"></p><div class="btns"><button class="btn" type="submit">Save settings</button></div></form>
+  <p class="note">App version ${APP_V}</p>
   <h3>Sample data</h3><p class="note">${S.sample?'Sample performance data is loaded to demonstrate the interface. None of it is yours.':'No sample data loaded. Everything shown is what you entered or imported.'}</p>
   <div class="btns">${S.sample?'<button class="btn warn" data-clear-sample>Remove sample data</button>':'<button class="btn ghost" data-load-sample>Load sample data</button>'}</div>
   <h3>Your data</h3>
@@ -897,5 +899,7 @@ window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 window.MCAT={get S(){return S},gEvents,gcalFetch,stats,matchTopic,parseCSV,flush,uwParse,uwTopics,uwSplit};
 
 (async()=>{await load();go(location.hash.slice(1)||'dashboard');if(!S.onboarded)openSheet('onboard');flush();
-  if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})})();
+  if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host)){const had=!!navigator.serviceWorker.controller;let reloaded=false;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;reloaded=true;flush();setTimeout(()=>location.reload(),150)});
+    navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})})}).catch(()=>{})}})();
 })();
