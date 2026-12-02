@@ -38,7 +38,19 @@ Data saved in the claude.ai preview lives at a different web address, so it does
 
 When you get new app files: upload them to the same repository (drag in, **Commit changes**; same names overwrite). Open `sw.js` and bump the version (`mcat-v2.0.0` → `mcat-v2.0.1`) so phones fetch the update. Close and reopen the app twice to load it.
 
-## Adding UWorld results (no Claude needed)
+## Adding results after a block (no Claude needed)
+
+Dashboard → **+ UWorld / + AAMC / + Jack Westin / + Anki**.
+- **UWorld:** copy the test's Subjects table (subjects expanded) and paste.
+- **AAMC:** copy the Section Bank / Question Pack review list (each question's content category, e.g. 5D, and correct/incorrect) and paste, or type lines like `5D 8 6`. Pick the material to update its progress too.
+- **Jack Westin:** passage type, questions, correct (minutes optional).
+- **Anki:** cards reviewed today (Again optional). Topic-level card stats: AnkiConnect sync in the app on your computer; with sync on they reach your phone.
+
+## Sync between phone and computer
+
+Connect Google Calendar on each device with the same Web app URL and secret phrase. Results, Anki stats, scores, AAMC progress and self-ratings then sync automatically (on open, and a few seconds after each change). Planner sessions and notes stay on each device. Requires script v2: paste the new `gcal-script.gs` over the old one (keep your KEY), Save, then Deploy → Manage deployments → pencil → Version: New version → Deploy.
+
+## Adding UWorld results (details)
 
 1. In UWorld, open the test's results, tap **Subjects**, and expand each subject (+) so the subtopics show.
 2. Select the whole table (from NAME down to the last row) and copy it.

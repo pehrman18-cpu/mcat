@@ -21,7 +21,7 @@ const num=v=>v===''||v==null||isNaN(+v)?null:+v;
 const LV=['Not started','Significant gap','Weak','Developing','Proficient','Mastered'];
 const SL=['Not started','Introduced','Learning','Developing','Proficient','Mastered'];
 const TAGS={gap:'Content gap',misread:'Misread question',calc:'Calculation',data:'Figure / data',time:'Timing',second:'Second-guessed'};
-const APP_V='2.2.1';
+const APP_V='2.3.0';
 const SRC={uw:'UWorld',aamc:'AAMC',other:'Other bank'};
 const W=src=>src==='aamc'?2:1;
 const TYPES={content:'Content review',uw:'UWorld block',anki:'Anki',cars:'CARS',aamc:'AAMC practice',fl:'Full-length exam',review:'Review',other:'Other'};
@@ -63,7 +63,7 @@ const blank=()=>({v:2,onboarded:false,savedAt:0,
   settings:{target:'',testDate:'',currentEst:'',stage:'',hoursDay:'',daysWeek:'',uwBank:2356,gcalUrl:'',gcalKey:'',latest:{label:'Official MCAT, June 2026',total:492,cp:122,cars:123,bb:124,ps:123}},
   self:{},selfSample:{},selfHist:[],records:[],anki:{},ankiDeck:{},ankiDaily:[],exams:[],
   aamc:AAMC_NAMES.map(n=>({id:uid(),name:n,done:'',total:'',correct:''})),
-  sessions:[],gcache:{},gdone:{},notes:{},aliases:{},seenQ:{},lastImport:null,sample:false,view:{sort:'strength',dir:'weak'}});
+  sessions:[],sync:{dev:uid(),since:0,sig:{}},gcache:{},gdone:{},notes:{},aliases:{},seenQ:{},lastImport:null,sample:false,view:{sort:'strength',dir:'weak'}});
 let S=blank(), saveOK={ls:true,idb:false}, persisted=false, dirty=true, saveT=null;
 function normalize(o){const b=blank();for(const k in b)if(o[k]==null)o[k]=b[k];o.settings=Object.assign(b.settings,o.settings||{});o.settings.latest=Object.assign({},o.settings.latest||{});o.view=Object.assign(b.view,o.view||{});
   o.records=(o.records||[]).filter(r=>r&&T[r.t]&&+r.n>0&&+r.c>=0&&+r.c<=+r.n&&isDate(r.d)).map(r=>({...r,id:r.id||uid(),n:+r.n,c:+r.c,src:SRC[r.src]?r.src:'uw'}));
@@ -78,7 +78,7 @@ async function load(){
   S=o?normalize(o):blank();
   try{if(navigator.storage&&navigator.storage.persist)persisted=await navigator.storage.persist()}catch(e){}
 }
-function save(){dirty=true;S.savedAt=Date.now();clearTimeout(saveT);saveT=setTimeout(flush,250)}
+function save(){dirty=true;S.savedAt=Date.now();clearTimeout(saveT);saveT=setTimeout(flush,250);if(typeof syncSoon==='function')syncSoon()}
 async function flush(){const txt=JSON.stringify(S);try{localStorage.setItem(LSKEY,txt);saveOK.ls=true}catch(e){saveOK.ls=false}
   if(IDB.db)saveOK.idb=await IDB.put('state',JSON.parse(txt));
   const el=$('#savestate');if(el)el.textContent=saveOK.ls||saveOK.idb?'· saved':'· not saved';}
@@ -254,6 +254,7 @@ function renderDash(){
   $('#v-dashboard').innerHTML=`
   <h1>${pct(A.demo)} of the MCAT outline demonstrated</h1>
   <p class="sub">Self-rated ${pct(A.self)} · ${A.mastered} of ${TOPICS.length} topics mastered · ${A.noData} still need data</p>
+  <div class="addbar">${ADD_TABS.map(([k,l])=>`<button class="btn${k==='uw'?'':' ghost'}" data-a="addOpen" data-v="${k}">+ ${l}</button>`).join('')}</div>
   <section class="card" aria-label="Finish line">
     <div class="track" role="img" aria-label="Demonstrated mastery ${pct(A.demo)}, self-rated ${pct(A.self)}">
       <div class="fill" data-w="${d}"></div><div class="flag"></div>
@@ -360,7 +361,7 @@ function pUWorld(M,A){
   return `<div class="statrow">
     <div><b>${A.uwN.toLocaleString()}</b><span>completed</span></div><div><b>${num(S.settings.uwBank)?Math.max(0,S.settings.uwBank-A.uwN).toLocaleString():'—'}</b><span>remaining</span></div>
     <div><b>${pct(A.uwN?A.uwC/A.uwN:null)}</b><span>accuracy</span></div><div><b>${A.uwC.toLocaleString()} / ${(A.uwN-A.uwC).toLocaleString()}</b><span>correct / incorrect</span></div><div><b>${A.flags}</b><span>flagged</span></div></div>
-  <div class="btns" style="margin:12px 0"><button class="btn" data-a="uwPaste">Paste test results</button><button class="btn ghost" data-a="log" data-src="uw">Log a block</button><button class="btn ghost" data-a="import" data-kind="uw">Import CSV / Excel</button>${S.lastImport?'<button class="btn ghost" data-a="undoImport">Undo last import</button>':''}</div>
+  <div class="btns" style="margin:12px 0"><button class="btn" data-a="addOpen" data-v="uw">Paste test results</button><button class="btn ghost" data-a="log" data-src="uw">Log a block</button><button class="btn ghost" data-a="import" data-kind="uw">Import CSV / Excel</button>${S.lastImport?'<button class="btn ghost" data-a="undoImport">Undo last import</button>':''}</div>
   <section class="card"><h2>Accuracy over time <span class="lbl">(weekly)</span></h2>${S.records.some(r=>r.src==='uw')?'<div class="fig sm"><svg id="uwchart" aria-label="Weekly UWorld accuracy"></svg></div>':'<p class="empty">Log or import UWorld blocks to see your trend.</p>'}</section>
   <section class="card"><h2>Weakest subjects</h2>${sa.length?sa.map(x=>hbar(esc(x.b.name),x.acc,`${pct(x.acc)} · ${x.n}`,x.acc<.6?'bad':'')).join(''):'<p class="empty">No UWorld data yet.</p>'}</section>
   <section class="card"><h2>Weakest topics <span class="lbl">(5+ questions)</span></h2>${wt.length?wt.map(s=>hbar(`<button class="tlink" data-topic="${s.id}">${esc(s.t.name)}</button>`,s.uwC/s.uwN,`${pct(s.uwC/s.uwN)} · ${s.uwN}`,s.uwC/s.uwN<.6?'bad':'')).join(''):'<p class="empty">Not enough questions on any one topic yet.</p>'}</section>
@@ -372,7 +373,7 @@ function pUWorld(M,A){
 function pAAMC(M,A){
   const sa=subjAcc(M,'aamc');
   return `<div class="statrow"><div><b>${A.aaN}</b><span>questions by topic</span></div><div><b>${pct(A.aaN?A.aaC/A.aaN:null)}</b><span>accuracy</span></div><div><b>${aamcFLs().length}</b><span>AAMC full-lengths</span></div></div>
-  <div class="btns" style="margin:12px 0"><button class="btn" data-a="log" data-src="aamc">Log AAMC questions</button><button class="btn ghost" data-a="import" data-kind="aamc">Import CSV / Excel</button><button class="btn ghost" data-pt="exams">Full-length scores</button></div>
+  <div class="btns" style="margin:12px 0"><button class="btn" data-a="addOpen" data-v="aamc">Paste AAMC results</button><button class="btn ghost" data-a="log" data-src="aamc">Log by topic</button><button class="btn ghost" data-a="import" data-kind="aamc">Import CSV / Excel</button><button class="btn ghost" data-pt="exams">Full-length scores</button></div>
   <section class="card"><h2>Materials</h2><p class="note" style="margin-top:0">Enter what you've done; totals are left blank because counts vary by product version. Pack-level scores don't say which topics you missed, so to move topic mastery also log missed questions by topic.</p>
     <div class="mats">${S.aamc.map(m=>{const d=num(m.done),t=num(m.total),c=num(m.correct);return `<div class="mat"><div class="matn"><b>${esc(m.name)}</b><small>${t?pct((d||0)/t)+' complete':'—'}${d&&c!=null?' · '+pct(c/d)+' correct':''}</small></div>
       <div class="matf"><label>Done<input type="number" min="0" inputmode="numeric" value="${esc(m.done)}" data-mat="${m.id}" data-k="done"></label><label>Total<input type="number" min="0" inputmode="numeric" value="${esc(m.total)}" data-mat="${m.id}" data-k="total"></label><label>Correct<input type="number" min="0" inputmode="numeric" value="${esc(m.correct)}" data-mat="${m.id}" data-k="correct"></label><button class="x" data-a="delMat" data-id="${m.id}" aria-label="Remove ${esc(m.name)}">×</button></div></div>`}).join('')}</div>
@@ -386,7 +387,7 @@ function pAnki(M,A){
   const ans=['again','hard','good','easy'].map(k=>wk.reduce((a,x)=>a+(+x[k]||0),0)),at=ans.reduce((a,b)=>a+b,0);
   const L=Object.values(M).filter(s=>s.t.sec!=='cars'),cov=L.filter(s=>s.anki&&s.anki.cards).sort((a,b)=>b.anki.cards-a.anki.cards),need=L.filter(s=>!s.anki||!s.anki.cards||(s.ret!=null&&s.ret<.8)).sort((a,b)=>(a.anki?a.anki.cards:0)-(b.anki?b.anki.cards:0));
   return `<div class="statrow"><div><b>${dk.total?(+dk.total).toLocaleString():'—'}</b><span>cards in deck</span></div><div><b>${dk.newC!=null&&dk.newC!==''?(+dk.newC).toLocaleString():'—'}</b><span>new (unseen)</span></div><div><b>${dk.mature!=null&&dk.mature!==''?(+dk.mature).toLocaleString():'—'}</b><span>mature</span></div><div><b>${dk.suspended!=null&&dk.suspended!==''?(+dk.suspended).toLocaleString():'—'}</b><span>suspended</span></div><div><b>${pct(ankiRecentRet())}</b><span>7-day retention</span></div></div>
-  <div class="btns" style="margin:12px 0"><button class="btn" data-a="ankiDay">Log today's reviews</button><button class="btn ghost" data-a="ankiDeck">Update deck counts</button><button class="btn ghost" data-a="import" data-kind="anki">Import card CSV</button><button class="btn ghost" data-a="ankiConnect">AnkiConnect sync</button></div>
+  <div class="btns" style="margin:12px 0"><button class="btn" data-a="addOpen" data-v="anki">Log today's reviews</button><button class="btn ghost" data-a="ankiDeck">Update deck counts</button><button class="btn ghost" data-a="import" data-kind="anki">Import card CSV</button><button class="btn ghost" data-a="ankiConnect">AnkiConnect sync</button></div>
   <section class="card"><h2>Last 14 days</h2><div class="bars">${days.map(x=>`<div class="bcol" title="${fmt(x.d)}: ${+x.reviews||0} reviews"><i style="height:${(+x.reviews||0)/mx*100}%"></i><span>${pd(x.d).getDate()}</span></div>`).join('')}</div>
     <p class="note">This week: ${wr.toLocaleString()} reviews · ${wn} new cards${at?` · Again ${pct(ans[0]/at)} · Hard ${pct(ans[1]/at)} · Good ${pct(ans[2]/at)} · Easy ${pct(ans[3]/at)}`:''}. Retention here = 1 − Again ÷ reviews.</p></section>
   <section class="card"><h2>Topic coverage <span class="lbl">${cov.length}/${L.length} topics have mapped cards</span></h2>
@@ -483,7 +484,7 @@ function suggestFor(d){
 let sheet=null;
 function openSheet(mode,arg){sheet={mode,arg,state:{}};renderSheet();$('#sheet').scrollTop=0;$('#scrim').classList.add('on');$('#sheet').classList.add('on')}
 function closeSheet(){$('#scrim').classList.remove('on');$('#sheet').classList.remove('on');sheet=null;['tsvg'].forEach(id=>{if(CH.has(id)){CH.get(id).disconnect();CH.delete(id)}})}
-function renderSheet(){if(!sheet)return;const f={topic:shTopic,settings:shSettings,calc:shCalc,log:shLog,exam:shExam,session:shSession,suggest:shSuggest,import:shImport,ankiDay:shAnkiDay,ankiDeck:shAnkiDeck,ankiConnect:shAnkiConnect,onboard:shOnboard,uwpaste:shUwPaste,gcal:shGcal}[sheet.mode];if(f)f(sheet.arg)}
+function renderSheet(){if(!sheet)return;const f={topic:shTopic,settings:shSettings,calc:shCalc,log:shLog,exam:shExam,session:shSession,suggest:shSuggest,import:shImport,ankiDay:shAnkiDay,ankiDeck:shAnkiDeck,ankiConnect:shAnkiConnect,onboard:shOnboard,uwpaste:shUwPaste,add:shAdd,gcal:shGcal}[sheet.mode];if(f)f(sheet.arg)}
 function shTopic(id){
   const s=stats(id),t=s.t,a=s.anki,p=priority(s),tagE=Object.entries(s.tags).sort((x,y)=>y[1]-x[1]),tmax=tagE.length?tagE[0][1]:1,sec=SECS.find(x=>x.id===t.sec);
   $('#sheet').innerHTML=head()+`
@@ -598,6 +599,7 @@ function shSettings(){const st=S.settings,lt=st.latest||{};
     <h3 style="margin-bottom:0">Latest official score</h3>${field('sLabel','Label',lt.label,'text','maxlength="60"')}
     <div class="fgrid">${field('sTot','Total',lt.total,'number','min="472" max="528"')}${SECKEYS.map(([k,l])=>field('sl'+k,l,lt[k],'number','min="118" max="132"')).join('')}${field('sBank','UWorld bank size (questions you plan to use)',st.uwBank,'number','min="0"')}</div>
     <p class="err" id="serr"></p><div class="btns"><button class="btn" type="submit">Save settings</button></div></form>
+  <h3>Sync between devices</h3>${syncOn()?`<p class="note" style="margin-top:0">${SY.err?`<span class="err">${esc(SY.err)}</span><br>`:''}Results, Anki stats, scores and self-ratings sync through your Google script to every device where you've connected Google Calendar with the same link and phrase.${S.sync.at?` Last synced ${new Date(S.sync.at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}.`:''}</p><div class="btns"><button class="btn ghost" data-a="syncNow">Sync now</button><button class="btn ghost" data-a="gcalSetup">Connection</button></div>`:`<p class="note" style="margin-top:0">Off. Connect Google Calendar (Planner) on each device to turn it on.</p>`}
   <p class="note">App version ${APP_V}</p>
   <h3>Sample data</h3><p class="note">${S.sample?'Sample performance data is loaded to demonstrate the interface. None of it is yours.':'No sample data loaded. Everything shown is what you entered or imported.'}</p>
   <div class="btns">${S.sample?'<button class="btn warn" data-clear-sample>Remove sample data</button>':'<button class="btn ghost" data-load-sample>Load sample data</button>'}</div>
@@ -705,7 +707,6 @@ function uwParse(text){
   rows=rows.filter(r=>r.n>0&&r.c<=r.n);
   // a subject row (e.g. "Biology") is a total of the rows under it: drop it when its subtopics are present
   return rows.filter((r,i)=>{if(!UW_SUBJ.has(uwKey(r.name)))return true;let s=0;for(let j=i+1;j<rows.length&&!UW_SUBJ.has(uwKey(rows[j].name));j++)s+=rows[j].n;return s!==r.n})}
-function uwTopics(name){const a=S.aliases[normKey(name)];if(a&&T[a])return [a];const m=UW_MAP[uwKey(name)];if(m)return m.filter(t=>T[t]);const t=matchTopic(name);return t?[t]:[]}
 function uwSplit(ids,n,c){ // whole questions only; leftovers go to the topics with the fewest UWorld questions so far
   const seen=t=>S.records.filter(r=>r.t===t&&r.src==='uw').reduce((a,r)=>a+r.n,0);
   const order=ids.map((t,i)=>({t,i,s:seen(t)})).sort((a,b)=>a.s-b.s||a.i-b.i),k=ids.length;
@@ -713,27 +714,122 @@ function uwSplit(ids,n,c){ // whole questions only; leftovers go to the topics w
   live.forEach(o=>{o.ex=c*o.n/n;o.c=Math.floor(o.ex)});let left=c-live.reduce((a,o)=>a+o.c,0);
   live.slice().sort((a,b)=>(b.ex-b.c)-(a.ex-a.c)).forEach(o=>{if(left>0&&o.c<o.n){o.c++;left--}});
   return live.map(o=>({t:o.t,n:o.n,c:o.c}))}
-function shUwPaste(){const st=sheet.state;st.d=st.d||today();
-  const rows=st.text?uwParse(st.text):[];let h=head('UWorld')+`<h2 class="tt">Paste UWorld results</h2>
-  <p>On a test's results page, open <b>Subjects</b>, expand each subject (+) so the subtopics show, then select the table and copy it. Paste below. You can also type one line per category: <code>Fluids 6 3</code> (questions, then correct).</p>
-  ${field('uwd','Test date',st.d,'date',`max="${today()}"`)}
-  <textarea id="uwtext" placeholder="Paste the Subjects table here" aria-label="UWorld results">${esc(st.text||'')}</textarea><p class="err">${esc(st.err||'')}</p>`;
-  if(st.text&&!rows.length)h+='<p class="err">No results found. Make sure the copied text includes the rows with Total Q and Correct Q numbers.</p>';
-  if(rows.length){let N=0,Cc=0,ok=0;
-    h+=`<ul class="log">${rows.map(r=>{const ids=uwTopics(r.name);N+=r.n;Cc+=r.c;if(ids.length)ok+=r.n;
-      return `<li><span><b>${esc(r.name)}</b> · ${r.c}/${r.n}<br><span class="note">${ids.length?ids.map(t=>esc(T[t].name)).join(', '):'Not matched: assign it below'}</span></span></li>`}).join('')}</ul>`;
-    const unk=rows.filter(r=>!uwTopics(r.name).length);
-    if(unk.length)h+=`<h3>Assign unmatched categories</h3>${unk.map(r=>`<div class="field"><label>${esc(r.name)}</label><select data-alias="${esc(normKey(r.name))}"><option value="">Skip</option>${topicOptions('')}</select></div>`).join('')}`;
-    h+=`<p class="note">${Cc}/${N} total (${pct(N?Cc/N:null)}). A category that covers several topics is split across them in whole questions. Your assignments are remembered.</p>
-    <div class="btns"><button class="btn" data-a="uwSave"${ok?'':' disabled'}>Add ${ok} question${ok===1?'':'s'}</button></div>`}
+
+/* ---------- Add results: one sheet for UWorld, AAMC, Jack Westin, Anki ---------- */
+const AAMC_CAT={
+  '1A':ux('bb.biochemistry','amino-acids protein-structure protein-function-and-analysis enzymes'),
+  '1B':ux('bb.molecular-biology-and-genetics','dna-replication transcription-and-rna-processing translation gene-regulation biotechnology mutations-and-dna-repair'),
+  '1C':ux('bb.molecular-biology-and-genetics','mendelian-genetics meiosis-and-genetic-variation evolution-and-population-genetics'),
+  '1D':ux('bb.biochemistry','bioenergetics glycolysis-and-gluconeogenesis citric-acid-cycle oxidative-phosphorylation glycogen-and-pentose-phosphate-pathway lipid-and-protein-metabolism metabolic-regulation'),
+  '2A':ux('bb.cell-biology','membranes-and-transport organelles-and-cytoskeleton tissues-and-stem-cells'),
+  '2B':ux('bb.cell-biology','prokaryotes-and-viruses'),
+  '2C':[...ux('bb.cell-biology','cell-cycle-and-cancer'),...ux('bb.organ-systems','reproduction-and-development')],
+  '3A':[...ux('bb.organ-systems','nervous-system endocrine-system'),...ux('bb.cell-biology','cell-signaling')],
+  '3B':ux('bb.organ-systems','cardiovascular-system respiratory-system immune-and-lymphatic-systems digestive-system renal-system musculoskeletal-system integumentary-system'),
+  '4A':ux('cp.physics','kinematics-and-vectors forces-and-newton-s-laws equilibrium-and-torque work-energy-and-power momentum'),
+  '4B':[...ux('cp.physics','fluids'),...ux('cp.general-chemistry','gas-phase')],
+  '4C':[...ux('cp.physics','electrostatics circuits magnetism'),...ux('cp.general-chemistry','electrochemistry')],
+  '4D':[...ux('cp.physics','waves-and-periodic-motion sound light-and-em-radiation geometric-optics'),...ux('cp.organic-chemistry','spectroscopy')],
+  '4E':[...ux('cp.general-chemistry','atomic-structure periodic-trends'),...ux('cp.physics','atomic-and-nuclear-phenomena')],
+  '5A':ux('cp.general-chemistry','solutions acids-and-bases'),
+  '5B':[...ux('cp.general-chemistry','chemical-bonding intermolecular-forces'),...ux('cp.organic-chemistry','isomerism-and-stereochemistry')],
+  '5C':ux('cp.organic-chemistry','separation-and-purification'),
+  '5D':ux('cp.organic-chemistry','nomenclature-and-functional-groups reactivity-principles substitution-and-elimination alcohols-and-ethers aldehydes-and-ketones carboxylic-acids-and-derivatives amines aromatic-compounds'),
+  '5E':[...ux('cp.general-chemistry','thermochemistry kinetics equilibrium phases-and-phase-diagrams'),...ux('cp.physics','thermodynamics')],
+  '6A':ux('ps.psychology','sensation perception'),
+  '6B':ux('ps.psychology','attention-and-consciousness psychoactive-drugs-and-addiction memory cognition-language-and-intelligence'),
+  '6C':ux('ps.psychology','emotion stress'),
+  '7A':ux('ps.psychology','biological-bases-of-behavior personality psychological-disorders motivation-and-attitudes'),
+  '7B':ux('ps.social-psychology','social-influence socialization'),
+  '7C':ux('ps.psychology','learning motivation-and-attitudes'),
+  '8A':[...ux('ps.social-psychology','self-concept-and-identity'),...ux('ps.psychology','developmental-psychology')],
+  '8B':ux('ps.social-psychology','social-perception-and-bias'),
+  '8C':ux('ps.social-psychology','social-interaction'),
+  '9A':ux('ps.sociology','sociological-theories social-institutions culture'),
+  '9B':ux('ps.sociology','demographics'),
+  '10A':ux('ps.sociology','social-stratification-and-inequality'),
+  'foundations of comprehension':ux('cars.foundations-of-comprehension','main-idea-and-purpose tone-and-attitude meaning-in-context passage-structure'),
+  'reasoning within the text':ux('cars.reasoning-within-the-text','argument-structure evaluating-evidence assumptions-and-implications'),
+  'reasoning beyond the text':ux('cars.reasoning-beyond-the-text','applying-to-new-contexts integrating-new-information'),
+};
+const CATRE=/(?:^|[^A-Za-z0-9])(10A|[1-9][A-E])(?![A-Za-z0-9])/;
+function parseResults(text,src){text=String(text||'');
+  if(src==='aamc'){const ag={},order=[];text.split(/\r?\n/).forEach(l=>{const m=l.match(CATRE);if(!m)return;const bad=/\bincorrect\b|\bwrong\b|✗|✘|❌/i.test(l),good=!bad&&/\bcorrect\b|\bright\b|✓|✔|✅/i.test(l);if(!bad&&!good)return;
+      const k=m[1].toUpperCase();if(!ag[k]){ag[k]={name:k,n:0,c:0};order.push(k)}ag[k].n++;if(good)ag[k].c++});if(order.length)return order.map(k=>ag[k])}
+  return uwParse(text)}
+function resTopics(name,src){const a=S.aliases[normKey(name)];if(a&&T[a])return [a];
+  if(src==='aamc'){const m=String(name).trim().match(/^(10A|[1-9][A-E])\b/i);const v=m?AAMC_CAT[m[1].toUpperCase()]:AAMC_CAT[uwKey(name)];if(v)return v.filter(t=>T[t])}
+  else{const m=UW_MAP[uwKey(name)];if(m)return m.filter(t=>T[t])}
+  const t=matchTopic(name);return t?[t]:[]}
+function uwTopics(name){return resTopics(name,'uw')}
+const ADD_TABS=[['uw','UWorld'],['aamc','AAMC'],['jw','Jack Westin'],['anki','Anki']];
+function shAdd(src){const st=sheet.state;st.src=st.src||src||S.view.addSrc||'uw';st.d=st.d||today();const s=st.src;
+  let h=head('Add results')+`<div class="seg2 wide" role="tablist" style="margin-bottom:12px">${ADD_TABS.map(([k,l])=>`<button class="${k===s?'on':''}" data-a="addTab" data-v="${k}" role="tab" aria-selected="${k===s}">${l}</button>`).join('')}</div>`;
+  const date=field('add-d','Date',st.d,'date',`max="${today()}"`);
+  if(s==='uw'||s==='aamc'){const rows=st.text?parseResults(st.text,s):[];
+    h+=s==='uw'?`<p class="note" style="margin-top:0">Results page › <b>Subjects</b> › tap + on each subject › select the table and copy. Paste below.</p>`
+      :`<p class="note" style="margin-top:0">Section Bank / Question Pack review page: select the question list (it shows each question's content category, like 1A or 5D, and whether you got it right) and copy. Or type one line per category: <code>5D 8 6</code>.</p>`;
+    h+=`<div class="fgrid">${date}${s==='aamc'?`<div class="field"><label for="add-m">Material (optional)</label><select id="add-m"><option value="">—</option>${S.aamc.map(m=>`<option value="${m.id}"${st.mat===m.id?' selected':''}>${esc(m.name)}</option>`).join('')}</select></div>`:''}</div>
+      <textarea id="add-text" placeholder="Paste results here" aria-label="Results">${esc(st.text||'')}</textarea><p class="err">${esc(st.err||'')}</p>`;
+    if(st.text&&!rows.length)h+=`<p class="err">${s==='aamc'?'No content categories found. Make sure the copy includes the category codes (1A–10A) and correct/incorrect for each question, or type lines like 5D 8 6.':'No results found. Include the rows with Total Q and Correct Q numbers.'}</p>`;
+    if(rows.length){let N=0,C=0,ok=0;h+=`<ul class="log">${rows.map(r=>{const ids=resTopics(r.name,s);N+=r.n;C+=r.c;if(ids.length)ok+=r.n;return `<li><span><b>${esc(r.name)}</b> · ${r.c}/${r.n}<br><span class="note">${ids.length?ids.map(t=>esc(T[t].name)).join(', '):'Not matched: assign it below'}</span></span></li>`}).join('')}</ul>`;
+      const unk=rows.filter(r=>!resTopics(r.name,s).length);if(unk.length)h+=`<h3>Assign unmatched</h3>${unk.map(r=>`<div class="field"><label>${esc(r.name)}</label><select data-alias="${esc(normKey(r.name))}"><option value="">Skip</option>${topicOptions('')}</select></div>`).join('')}`;
+      h+=`<p class="note">${C}/${N} (${pct(N?C/N:null)}). Categories that cover several topics are split across them in whole questions.</p><div class="btns"><button class="btn" data-a="addSave"${ok?'':' disabled'}>Add ${ok} question${ok===1?'':'s'}</button></div>`}}
+  else if(s==='jw'){h+=`<p class="note" style="margin-top:0">From Jack Westin's results screen. Takes about 10 seconds.</p><form class="form" id="jwf"><div class="fgrid">${date}
+      <div class="field"><label for="jw-t">Passage type</label><select id="jw-t">${[['hum','Humanities'],['soc','Social sciences'],['mix','Mixed / both'],['sci','Science passage (pick topic)']].map(([k,l])=>`<option value="${k}"${(st.jwt||S.view.jwt||'mix')===k?' selected':''}>${l}</option>`).join('')}</select></div>
+      ${field('jw-p','Passages',st.jwp??1,'number','min="1" max="50" inputmode="numeric"')}${field('jw-n','Questions',st.jwn??'','number','min="1" max="300" inputmode="numeric"')}${field('jw-c','Correct',st.jwc??'','number','min="0" max="300" inputmode="numeric"')}${field('jw-min','Minutes (optional)',st.jwmin??'','number','min="0" inputmode="numeric"')}</div>
+      <div class="field" id="jw-topic"${(st.jwt||S.view.jwt)==='sci'?'':' hidden'}><label for="jw-tp">Topic</label><select id="jw-tp"><option value="">Choose…</option>${topicOptions(st.jwtp||'')}</select></div>
+      <p class="err" id="jwerr"></p><div class="btns"><button class="btn" type="submit">Add</button></div></form>`}
+  else{const x=S.ankiDaily.find(a=>a.d===st.d)||{};h+=`<p class="note" style="margin-top:0">AnkiMobile: the deck list shows "Studied N cards… today". Desktop: Stats › Today. Again is optional (it gives a daily retention estimate).</p>
+    <form class="form" id="ankqf"><div class="fgrid">${date}${field('aq-r','Cards reviewed',x.reviews??'','number','min="0" inputmode="numeric"')}${field('aq-a','Again (optional)',x.again??'','number','min="0" inputmode="numeric"')}${field('aq-n','New cards (optional)',x.newCards??'','number','min="0" inputmode="numeric"')}</div>
+    <p class="err" id="aqerr"></p><div class="btns"><button class="btn" type="submit">Save</button></div></form>
+    <p class="note">Topic-level card stats come from <b>AnkiConnect sync</b> in the app on your computer (Practice › Anki). With Google sync on, they show up on your phone automatically.</p>`}
   $('#sheet').innerHTML=h}
-function uwSave(){const st=sheet.state,d=st.d,rows=uwParse(st.text);
-  if(!isDate(d)||d>today()){st.err='Pick a test date that isn\'t in the future.';return renderSheet()}
-  const sig='uwpaste|'+d+'|'+rows.map(r=>uwKey(r.name)+':'+r.n+':'+r.c).sort().join(',');
-  if(S.seenQ[sig]){st.err='This test is already added for that date. Use Undo last import first if you want to redo it.';return renderSheet()}
-  const batch=uid(),g={};rows.forEach(r=>{const ids=uwTopics(r.name);if(!ids.length)return;uwSplit(ids,r.n,r.c).forEach(p=>{const x=g[p.t]||(g[p.t]={id:uid(),t:p.t,src:'uw',d,n:0,c:0,flag:0,tags:{},imp:batch});x.n+=p.n;x.c+=p.c})});
-  const recs=Object.values(g);if(!recs.length)return;S.records.push(...recs);S.seenQ[sig]=1;S.lastImport={batch,kind:'uw',n:recs.length,d:today()};
-  const n=recs.reduce((a,r)=>a+r.n,0),c=recs.reduce((a,r)=>a+r.c,0);closeSheet();refresh();toast(`Added ${c}/${n} across ${recs.length} topics`)}
+function addRecs(src,d,parts,label,mat){const batch=uid(),g={};parts.forEach(p=>{const x=g[p.t]||(g[p.t]={id:uid(),t:p.t,src,d,n:0,c:0,flag:0,tags:{},imp:batch});x.n+=p.n;x.c+=p.c});
+  const recs=Object.values(g);if(!recs.length)return 0;S.records.push(...recs);S.lastImport={batch,kind:src,n:recs.length,d:today()};return recs}
+function addSave(){const st=sheet.state,s=st.src,d=st.d,rows=parseResults(st.text,s);
+  if(!isDate(d)||d>today()){st.err='Pick a date that isn\'t in the future.';return renderSheet()}
+  const sig=(s==='uw'?'uwpaste|':'aamcpaste|')+d+'|'+rows.map(r=>uwKey(r.name)+':'+r.n+':'+r.c).sort().join(',');
+  if(S.seenQ[sig]){st.err='Already added for that date. Use Undo last import first to redo it.';return renderSheet()}
+  const parts=[];rows.forEach(r=>{const ids=resTopics(r.name,s);if(ids.length)parts.push(...uwSplit(ids,r.n,r.c))});
+  const recs=addRecs(s==='aamc'?'aamc':'uw',d,parts);if(!recs)return;S.seenQ[sig]=1;
+  const n=recs.reduce((a,r)=>a+r.n,0),c=recs.reduce((a,r)=>a+r.c,0);
+  if(s==='aamc'&&st.mat){const m=S.aamc.find(x=>x.id===st.mat);if(m){m.done=(+m.done||0)+n;m.correct=(+m.correct||0)+c}}
+  S.view.addSrc=s;closeSheet();refresh();toast(`Added ${c}/${n} across ${recs.length} topics`)}
+function shUwPaste(){sheet.state.src='uw';shAdd('uw')}
+
+/* ---------- Sync between devices through the same Google Apps Script (additions, edits, deletions of results) ---------- */
+const SY={busy:false,err:'',at:0,timer:null,ok:null};
+function syncOn(){return !!(S.settings.gcalUrl&&S.settings.gcalKey)}
+function syncItems(){const o={};
+  S.records.forEach(r=>{if(!r.s)o['r:'+r.id]=r});S.exams.forEach(x=>{if(!x.s)o['e:'+x.id]=x});
+  Object.entries(S.anki).forEach(([t,a])=>{if(a&&!a.s)o['a:'+t]=a});S.ankiDaily.forEach(x=>{if(!x.s)o['d:'+x.d]=x});
+  if(S.ankiDeck&&Object.keys(S.ankiDeck).length)o['k:deck']=S.ankiDeck;
+  S.aamc.forEach(m=>{o['m:'+m.name]={name:m.name,done:m.done,total:m.total,correct:m.correct}});
+  Object.entries(S.self).forEach(([t,v])=>{o['s:'+t]=v});Object.entries(S.aliases).forEach(([k,v])=>{o['l:'+k]=v});Object.keys(S.seenQ).forEach(k=>{o['q:'+k]=1});return o}
+function applyItem(k,v){const i=k.indexOf(':'),p=k.slice(0,i),id=k.slice(i+1);
+  if(p==='r'){if(!v||!T[v.t])return;const j=S.records.findIndex(r=>r.id===id);if(j>=0)S.records[j]=v;else S.records.push(v)}
+  else if(p==='e'){const j=S.exams.findIndex(x=>x.id===id);if(j>=0)S.exams[j]=v;else S.exams.push(v)}
+  else if(p==='a'){if(T[id])S.anki[id]=v}else if(p==='d'){S.ankiDaily=S.ankiDaily.filter(x=>x.d!==id);S.ankiDaily.push(v)}
+  else if(p==='k')S.ankiDeck=v;else if(p==='m'){const m=S.aamc.find(x=>x.name===id);if(m)Object.assign(m,{done:v.done,total:v.total,correct:v.correct});else S.aamc.push({id:uid(),...v})}
+  else if(p==='s'){if(T[id])S.self[id]=v}else if(p==='l')S.aliases[id]=v;else if(p==='q')S.seenQ[id]=1}
+function removeItem(k){const i=k.indexOf(':'),p=k.slice(0,i),id=k.slice(i+1);
+  if(p==='r')S.records=S.records.filter(r=>r.id!==id);else if(p==='e')S.exams=S.exams.filter(x=>x.id!==id);else if(p==='a')delete S.anki[id];else if(p==='d')S.ankiDaily=S.ankiDaily.filter(x=>x.d!==id)}
+const sUrl=extra=>{const u=S.settings.gcalUrl;return u+(u.includes('?')?'&':'?')+'key='+encodeURIComponent(S.settings.gcalKey)+extra};
+async function syncNow(manual){if(!syncOn()||SY.busy||!navigator.onLine&&!manual)return;SY.busy=true;const Y=S.sync;
+  try{// pull first so we don't send back what we just received
+    const r=await fetch(sUrl('&action=pull&dev='+encodeURIComponent(Y.dev)+'&since='+Y.since));const t=await r.text();let j;try{j=JSON.parse(t)}catch(e){throw new Error('OLD')}
+    if(j.error)throw new Error(/date range|wrong/i.test(j.error)&&!/phrase/i.test(j.error)?'OLD':j.error);
+    let got=0;(j.batches||[]).forEach(b=>{Object.entries(b.set||{}).forEach(([k,v])=>{applyItem(k,v);Y.sig[k]=JSON.stringify(v);got++});(b.del||[]).forEach(k=>{removeItem(k);delete Y.sig[k];got++})});
+    if(j.now)Y.since=j.now;
+    const cur=syncItems(),set={},del=[];Object.entries(cur).forEach(([k,v])=>{const s=JSON.stringify(v);if(Y.sig[k]!==s)set[k]=v});
+    Object.keys(Y.sig).forEach(k=>{if(/^[rea]:/.test(k)&&!(k in cur))del.push(k)});
+    if(Object.keys(set).length||del.length){const pr=await fetch(sUrl(''),{method:'POST',body:JSON.stringify({key:S.settings.gcalKey,dev:Y.dev,set,del})});const pj=JSON.parse(await pr.text());if(pj.error)throw new Error(pj.error);
+      Object.entries(set).forEach(([k,v])=>{Y.sig[k]=JSON.stringify(v)});del.forEach(k=>delete Y.sig[k])}
+    SY.err='';SY.ok=true;SY.at=Date.now();Y.at=SY.at;save();if(got){render();if(sheet)renderSheet();toast(`Synced ${got} change${got===1?'':'s'} from your other device`)}else if(manual)toast('Up to date')}
+  catch(e){SY.ok=false;SY.err=e.message==='OLD'?'Your Google script needs the sync update (see Settings › Sync).':/fetch|network|load/i.test(e.message)?'Offline: will sync when you\'re back online.':e.message;if(manual)toast(SY.err)}
+  finally{SY.busy=false;const el=$('#savestate');if(el&&syncOn())el.textContent=SY.ok?'· synced':SY.ok===false?'· not synced':el.textContent;if(sheet&&sheet.mode==='settings')renderSheet()}}
+function syncSoon(){if(!syncOn())return;clearTimeout(SY.timer);SY.timer=setTimeout(()=>syncNow(false),4000)}
 
 /* ---------- Google Calendar (read-only, via the user's own Apps Script web app) ---------- */
 const GC={busy:{},tried:{},err:''},GSCRIPT_URL='https://github.com/pehrman18-cpu/mcat/blob/main/gcal-script.gs';
@@ -811,11 +907,12 @@ const ACT={
   log:el=>openSheet('log',el.dataset.src),
   delRec:el=>{S.records=S.records.filter(x=>x.id!==el.dataset.id);refresh();toast('Session removed')},
   import:el=>openSheet('import',el.dataset.kind),
-  uwPaste:()=>openSheet('uwpaste'),gcalSetup:()=>openSheet('gcal'),
+  uwPaste:()=>openSheet('add','uw'),addOpen:el=>openSheet('add',el.dataset.v||''),addSave:()=>addSave(),
+  addTab:el=>{const st=sheet.state;st.src=el.dataset.v;st.text='';st.err='';S.view.addSrc=st.src;save();renderSheet()},syncNow:()=>syncNow(true),gcalSetup:()=>openSheet('gcal'),
   gToggle:el=>{const k=el.dataset.k;if(S.gdone[k])delete S.gdone[k];else S.gdone[k]=1;refresh()},
   gRefresh:()=>{gcalFetch(weekStart(PD||today()),true);toast('Refreshing calendar…')},
   gDisconnect:()=>{S.settings.gcalUrl='';S.gcache={};GC.err='';closeSheet();refresh();toast('Google Calendar disconnected')},
-  gCopy:async()=>{const k=val('gKey')||sheet.state.key;try{const t=await (await fetch('gcal-script.gs')).text();await navigator.clipboard.writeText(t.replace('PUT-YOUR-SECRET-PHRASE-HERE',k));toast('Script copied with your phrase filled in')}catch(e){toast('Couldn\'t copy here. Open the gcal-script.gs link instead.')}},uwSave:()=>uwSave(),
+  gCopy:async()=>{const k=val('gKey')||sheet.state.key;try{const t=await (await fetch('gcal-script.gs')).text();await navigator.clipboard.writeText(t.replace('PUT-YOUR-SECRET-PHRASE-HERE',k));toast('Script copied with your phrase filled in')}catch(e){toast('Couldn\'t copy here. Open the gcal-script.gs link instead.')}},
   resetImport:el=>{sheet.state={};renderSheet()},
   doImport:el=>doImport(el.dataset.kind),
   undoImport:()=>{const L=S.lastImport;if(!L)return;S.records=S.records.filter(r=>r.imp!==L.batch);S.lastImport=null;refresh();toast('Last import removed')},
@@ -851,15 +948,20 @@ document.addEventListener('click',e=>{
   if(D.restore!=null){restore($('#rs').value);return}
   if(D.reset!=null){if(D.armed){S=blank();S.onboarded=true;refresh();toast('All data erased')}else{D.armed='1';b.textContent='Tap again to erase everything';b.classList.add('warn')}return}
 });
-function restore(text){const er=$('#rerr');try{const o=JSON.parse(text);if(!o||(o.v!==1&&o.v!==2)||!Array.isArray(o.records))throw new Error('That isn\'t a backup from this app.');S=normalize(Object.assign(blank(),o,{onboarded:true}));refresh();toast('Backup restored')}catch(x){if(er)er.textContent='Could not restore: '+(x.message||'invalid file')}}
+function restore(text){const er=$('#rerr');try{const o=JSON.parse(text);if(!o||(o.v!==1&&o.v!==2)||!Array.isArray(o.records))throw new Error('That isn\'t a backup from this app.');S=normalize(Object.assign(blank(),o,{onboarded:true}));S.sync={dev:uid(),since:0,sig:{}};refresh();toast('Backup restored')}catch(x){if(er)er.textContent='Could not restore: '+(x.message||'invalid file')}}
 let noteT=null;
 document.addEventListener('input',e=>{const t=e.target;
   if(t.id==='q'){F.q=t.value;const pos=t.selectionStart;renderContent();const q=$('#q');q.focus();try{q.setSelectionRange(pos,pos)}catch(_){};return}
-  if(t.id==='uwtext'){sheet.state.text=t.value;clearTimeout(noteT);noteT=setTimeout(()=>{const y=$('#sheet').scrollTop,pos=t.selectionStart;renderSheet();const a=$('#uwtext');if(a){a.focus();try{a.setSelectionRange(pos,pos)}catch(_){}}$('#sheet').scrollTop=y},500);return}
-  if(t.id==='uwd'){sheet.state.d=t.value;return}
+  if(t.id==='add-text'){sheet.state.text=t.value;clearTimeout(noteT);noteT=setTimeout(()=>{const y=$('#sheet').scrollTop,pos=t.selectionStart;renderSheet();const a=$('#add-text');if(a){a.focus();try{a.setSelectionRange(pos,pos)}catch(_){}}$('#sheet').scrollTop=y},500);return}
+  if(t.id==='add-d'){sheet.state.d=t.value;return}
+  if(t.id&&t.id.startsWith('jw-')&&sheet){const m={'jw-p':'jwp','jw-n':'jwn','jw-c':'jwc','jw-min':'jwmin'}[t.id];if(m)sheet.state[m]=t.value;return}
   if(t.dataset.note){S.notes[t.dataset.note]=t.value;clearTimeout(noteT);noteT=setTimeout(save,400);return}});
 document.addEventListener('change',async e=>{const t=e.target;
   if(t.dataset.mat){const m=S.aamc.find(x=>x.id===t.dataset.mat);if(m){const v=t.value===''?'':Math.max(0,+t.value);m[t.dataset.k]=v;const d=num(m.done),tot=num(m.total),c=num(m.correct);if(tot!=null&&d!=null&&d>tot){m.done=tot;toast('Done can\'t exceed total')}if(c!=null&&d!=null&&c>d){m.correct=d;toast('Correct can\'t exceed done')}refresh()}return}
+  if(t.id==='add-d'&&sheet&&sheet.state.src==='anki'){sheet.state.d=t.value;renderSheet();return}
+  if(t.id==='add-m'){sheet.state.mat=t.value;return}
+  if(t.id==='jw-t'){sheet.state.jwt=t.value;S.view.jwt=t.value;save();$('#jw-topic').hidden=t.value!=='sci';return}
+  if(t.id==='jw-tp'){sheet.state.jwtp=t.value;return}
   if(t.id==='lpick'){sheet.state.topic=t.value;$('#logf').dataset.topic=t.value;return}
   if(t.id==='ifile'&&t.files[0]){const st=sheet.state;try{setupImport(st,await readFile(t.files[0]),t.files[0].name)}catch(x){st.err=x.message||'Could not read that file.'}renderSheet();return}
   if(t.id==='ihdr'){sheet.state.hasHeader=t.checked;applyHeader(sheet.state);renderSheet();return}
@@ -886,6 +988,16 @@ document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id,f
     const rec={d,reviews:g('kr'),newCards:g('kn'),again:g('ka'),hard:g('kh'),good:g('kg'),easy:g('ke')};if(rec.reviews===''){const s=['again','hard','good','easy'].reduce((a,k)=>a+(+rec[k]||0),0);if(s)rec.reviews=s;else return er.textContent='Enter reviews (or the answer-button counts).'}
     if(rec.again!==''&&rec.again>rec.reviews)return er.textContent='Again can\'t exceed reviews.';S.ankiDaily=S.ankiDaily.filter(x=>x.d!==d);S.ankiDaily.push(rec);closeSheet();refresh();toast('Anki day saved');return}
   if(id==='ankkf'){const g=x=>{const v=num(val(x));return v==null?'':Math.max(0,Math.round(v))};S.ankiDeck={total:g('kt'),newC:g('knw'),young:g('ky'),mature:g('km'),suspended:g('ks'),d:today()};closeSheet();refresh();toast('Deck counts saved');return}
+  if(id==='jwf'){const er=$('#jwerr'),d=val('add-d'),ty=val('jw-t'),p=parseInt(val('jw-p'),10),n=parseInt(val('jw-n'),10),c=parseInt(val('jw-c'),10),mn=num(val('jw-min'));
+    if(!isDate(d)||d>today())return er.textContent='Pick a date that isn\'t in the future.';if(!(n>0))return er.textContent='Enter the number of questions.';if(!(c>=0)||c>n)return er.textContent='Correct must be between 0 and the number of questions.';
+    const ids=ty==='sci'?(T[val('jw-tp')]?[val('jw-tp')]:[]):ty==='hum'?['cars.passage-types-and-strategy.humanities-passages']:ty==='soc'?['cars.passage-types-and-strategy.social-science-passages']:['cars.passage-types-and-strategy.humanities-passages','cars.passage-types-and-strategy.social-science-passages'];
+    if(!ids.length)return er.textContent='Choose the topic for this science passage.';addRecs('other',d,uwSplit(ids,n,c));
+    if(mn>0)S.sessions.push({id:uid(),d,type:'cars',title:'Jack Westin'+(p>0?': '+p+' passage'+(p===1?'':'s'):''),topic:'',min:mn,actual:mn,done:true,notes:''});
+    S.view.addSrc='jw';closeSheet();refresh();toast(`Added Jack Westin ${c}/${n}`);return}
+  if(id==='ankqf'){const er=$('#aqerr'),d=val('add-d'),g=x=>{const v=num(val(x));return v==null?'':Math.max(0,Math.round(v))},rv=g('aq-r'),ag=g('aq-a'),nw=g('aq-n');
+    if(!isDate(d)||d>today())return er.textContent='Pick a date that isn\'t in the future.';if(rv==='')return er.textContent='Enter cards reviewed.';if(ag!==''&&ag>rv)return er.textContent='Again can\'t exceed reviews.';
+    const x=S.ankiDaily.find(a=>a.d===d)||{d,hard:'',good:'',easy:''};Object.assign(x,{reviews:rv,again:ag,newCards:nw});S.ankiDaily=S.ankiDaily.filter(a=>a.d!==d);S.ankiDaily.push(x);
+    S.view.addSrc='anki';closeSheet();refresh();toast(`Saved ${rv} Anki reviews`);return}
   if(id==='gcalf'){const er=$('#gerr'),k=val('gKey'),u=val('gUrl');sheet.state.key=k;if(k.length<8)return er.textContent='Use a secret phrase of at least 8 characters.';if(!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(u))return er.textContent='Paste the Web app URL from Apps Script (starts with https://script.google.com/).';
     S.settings.gcalKey=k;S.settings.gcalUrl=u;S.gcache={};GC.tried={};GC.err='';save();sheet.state.msg='Testing…';renderSheet();
     gcalFetch(weekStart(PD||today()),true).then(()=>{if(!sheet||sheet.mode!=='gcal')return;if(GC.err){sheet.state.msg='';renderSheet()}else{const n=(S.gcache[weekStart(PD||today())]||{events:[]}).events.length;closeSheet();refresh();toast(`Connected: ${n} events this week`)}});return}
@@ -896,9 +1008,9 @@ document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id,f
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet&&sheet.mode!=='onboard')closeSheet()});
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
-window.MCAT={get S(){return S},gEvents,gcalFetch,stats,matchTopic,parseCSV,flush,uwParse,uwTopics,uwSplit};
+window.MCAT={get S(){return S},syncNow,parseResults,resTopics,gEvents,gcalFetch,stats,matchTopic,parseCSV,flush,uwParse,uwTopics,uwSplit};
 
-(async()=>{await load();go(location.hash.slice(1)||'dashboard');if(!S.onboarded)openSheet('onboard');flush();
+(async()=>{await load();go(location.hash.slice(1)||'dashboard');if(!S.onboarded)openSheet('onboard');flush();syncNow(false);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow(false)});window.addEventListener('online',()=>syncNow(false));
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host)){const had=!!navigator.serviceWorker.controller;let reloaded=false;
     navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;reloaded=true;flush();setTimeout(()=>location.reload(),150)});
     navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})})}).catch(()=>{})}})();
