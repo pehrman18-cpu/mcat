@@ -59,10 +59,10 @@ const IDB={db:null,
   get(k){return new Promise(res=>{try{const q=this.db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}})},
   put(k,v){return new Promise(res=>{try{const tx=this.db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)}catch(e){res(false)}})}};
 const blank=()=>({v:2,onboarded:false,savedAt:0,
-  settings:{target:'',testDate:'',currentEst:'',stage:'',hoursDay:'',daysWeek:'',uwBank:2356,latest:{label:'Official MCAT, June 2026',total:492,cp:122,cars:123,bb:124,ps:123}},
+  settings:{target:'',testDate:'',currentEst:'',stage:'',hoursDay:'',daysWeek:'',uwBank:2356,gcalUrl:'',gcalKey:'',latest:{label:'Official MCAT, June 2026',total:492,cp:122,cars:123,bb:124,ps:123}},
   self:{},selfSample:{},selfHist:[],records:[],anki:{},ankiDeck:{},ankiDaily:[],exams:[],
   aamc:AAMC_NAMES.map(n=>({id:uid(),name:n,done:'',total:'',correct:''})),
-  sessions:[],notes:{},aliases:{},seenQ:{},lastImport:null,sample:false,view:{sort:'strength',dir:'weak'}});
+  sessions:[],gcache:{},gdone:{},notes:{},aliases:{},seenQ:{},lastImport:null,sample:false,view:{sort:'strength',dir:'weak'}});
 let S=blank(), saveOK={ls:true,idb:false}, persisted=false, dirty=true, saveT=null;
 function normalize(o){const b=blank();for(const k in b)if(o[k]==null)o[k]=b[k];o.settings=Object.assign(b.settings,o.settings||{});o.settings.latest=Object.assign({},o.settings.latest||{});o.view=Object.assign(b.view,o.view||{});
   o.records=(o.records||[]).filter(r=>r&&T[r.t]&&+r.n>0&&+r.c>=0&&+r.c<=+r.n&&isDate(r.d)).map(r=>({...r,id:r.id||uid(),n:+r.n,c:+r.c,src:SRC[r.src]?r.src:'uw'}));
@@ -442,8 +442,9 @@ function renderAnalytics(){
 let PD=null;
 function renderPlanner(){
   PD=PD||today();const ws=weekStart(PD),days=[...Array(7)].map((_,i)=>addDays(ws,i)),P=plan(),st=S.settings;
-  const daySess=S.sessions.filter(x=>x.d===PD),goal=(num(st.hoursDay)||0)*60,doneMin=daySess.filter(x=>x.done).reduce((a,x)=>a+(+x.actual||+x.min||0),0);
-  const wSess=S.sessions.filter(x=>x.d>=ws&&x.d<=days[6]),wPlan=wSess.reduce((a,x)=>a+(+x.min||0),0),wDone=wSess.filter(x=>x.done).reduce((a,x)=>a+(+x.actual||+x.min||0),0);
+  gcalFetch(ws);const dayEv=gEvents(PD),stM=e=>isStudy(e)?evMin(e):0,wEv=[...new Map(days.flatMap(gEvents).map(e=>[gKey(e),e])).values()].filter(isStudy);
+  const daySess=S.sessions.filter(x=>x.d===PD),goal=(num(st.hoursDay)||0)*60,doneMin=daySess.filter(x=>x.done).reduce((a,x)=>a+(+x.actual||+x.min||0),0)+dayEv.filter(e=>S.gdone[gKey(e)]).reduce((a,e)=>a+stM(e),0);
+  const wSess=S.sessions.filter(x=>x.d>=ws&&x.d<=days[6]),wPlan=wSess.reduce((a,x)=>a+(+x.min||0),0)+wEv.reduce((a,e)=>a+evMin(e),0),wDone=wSess.filter(x=>x.done).reduce((a,x)=>a+(+x.actual||+x.min||0),0)+wEv.filter(e=>S.gdone[gKey(e)]).reduce((a,e)=>a+evMin(e),0);
   const wRec=S.records.filter(r=>r.d>=ws&&r.d<=days[6]),wq=wRec.reduce((a,r)=>a+r.n,0),wc=wRec.reduce((a,r)=>a+r.c,0),wAnki=S.ankiDaily.filter(x=>x.d>=ws&&x.d<=days[6]).reduce((a,x)=>a+(+x.reviews||0),0);
   const notes=[...S.sessions.filter(x=>x.notes).map(x=>({d:x.d,t:x.title||TYPES[x.type],n:x.notes,topic:x.topic})),...Object.entries(S.notes).filter(([k,v])=>v&&T[k]).map(([k,v])=>({d:'',t:T[k].name,n:v,topic:k}))].slice(-8).reverse();
   $('#v-planner').innerHTML=`<h1>${P&&P.days>0?`${P.days} days to test day`:'Planner'}</h1>
@@ -453,12 +454,15 @@ function renderPlanner(){
     <div><b>${P.fls.length?P.fls.map(fmt).join(', '):'—'}</b><span>Full-length dates: weekly in the final stretch, last one a week out</span></div><div><b>${fmt(st.testDate)}</b><span>Test day</span></div></div>
     ${P.fls.length?`<button class="btn ghost" data-a="schedFL">Add these full-lengths to the planner</button>`:''}</section>`:''}
   <section class="card"><div class="cardh"><button class="iconbtn" data-a="week" data-v="-7" aria-label="Previous week">‹</button><h2 style="margin:0">Week of ${fmt(ws)}</h2><button class="iconbtn" data-a="week" data-v="7" aria-label="Next week">›</button></div>
-    <div class="week">${days.map(d=>{const ss=S.sessions.filter(x=>x.d===d),dn=ss.filter(x=>x.done).length;return `<button class="wd${d===PD?' on':''}${d===today()?' td':''}" data-a="pickDay" data-d="${d}"><span>${fmtW(d)}</span><b>${pd(d).getDate()}</b><small>${ss.length?dn+'/'+ss.length:'·'}</small></button>`}).join('')}</div></section>
+    <div class="week">${days.map(d=>{const ev=gEvents(d),ss=S.sessions.filter(x=>x.d===d),dn=ss.filter(x=>x.done).length+ev.filter(e=>S.gdone[gKey(e)]).length,tot=ss.length+ev.length;return `<button class="wd${d===PD?' on':''}${d===today()?' td':''}" data-a="pickDay" data-d="${d}"><span>${fmtW(d)}</span><b>${pd(d).getDate()}</b><small>${tot?dn+'/'+tot:'·'}</small></button>`}).join('')}</div></section>
   <section class="card"><div class="cardh"><h2 style="margin:0">${PD===today()?'Today':pd(PD).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}</h2></div>
     ${goal?`<div class="srh" style="margin-top:10px"><span class="lbl">${doneMin} of ${goal} min goal</span><span class="lbl">${pct(doneMin/goal)}</span></div><div class="bar"><i data-w="${Math.min(100,doneMin/goal*100)}"></i></div>`:''}
-    ${daySess.length?`<ul class="checks">${daySess.map(sessionRow).join('')}</ul>`:'<p class="empty" style="margin-top:10px">No sessions planned.</p>'}
-    <div class="btns" style="margin-top:12px"><button class="btn" data-a="editSession" data-d="${PD}">Add session</button><button class="btn ghost" data-a="suggest" data-d="${PD}">Suggest from my data</button></div></section>
-  <section class="card"><h2>This week</h2><div class="statrow in"><div><b>${Math.round(wDone/60*10)/10}h</b><span>done of ${Math.round(wPlan/60*10)/10}h planned</span></div><div><b>${wSess.filter(x=>x.done).length}/${wSess.length}</b><span>sessions done</span></div>
+    ${dayEv.length?`<ul class="checks">${dayEv.map(gRow).join('')}</ul>`:''}
+    ${daySess.length?`<ul class="checks">${daySess.map(sessionRow).join('')}</ul>`:''}
+    ${!dayEv.length&&!daySess.length?`<p class="empty" style="margin-top:10px">${st.gcalUrl?(S.gcache[ws]?'Nothing on your Google Calendar or planned in the app.':'Loading Google Calendar…'):'No sessions planned.'}</p>`:''}
+    ${st.gcalUrl?`<p class="note">${GC.err?`<span class="err">${esc(GC.err)}</span> `:''}Google Calendar${S.gcache[ws]?` · updated ${new Date(S.gcache[ws].at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}`:''} · <button class="linkbtn" data-a="gRefresh">Refresh</button> · <button class="linkbtn" data-a="gcalSetup">Settings</button></p>`:''}
+    <div class="btns" style="margin-top:12px"><button class="btn${st.gcalUrl?' ghost':''}" data-a="editSession" data-d="${PD}">Add app-only session</button><button class="btn ghost" data-a="suggest" data-d="${PD}">Suggest from my data</button></div></section>
+  ${gcalCard()}<section class="card"><h2>This week</h2><div class="statrow in"><div><b>${Math.round(wDone/60*10)/10}h</b><span>done of ${Math.round(wPlan/60*10)/10}h planned</span></div><div><b>${wSess.filter(x=>x.done).length+wEv.filter(e=>S.gdone[gKey(e)]).length}/${wSess.length+wEv.length}</b><span>${st.gcalUrl?'sessions + study events done':'sessions done'}</span></div>
     <div><b>${wq}</b><span>questions · ${pct(wq?wc/wq:null)}</span></div><div><b>${wAnki.toLocaleString()}</b><span>Anki reviews</span></div>${goal&&num(st.daysWeek)?`<div><b>${pct(wDone/(goal*st.daysWeek))}</b><span>of weekly time goal</span></div>`:''}</div></section>
   <section class="card"><h2>Difficult concepts</h2>${notes.length?`<ul class="log">${notes.map(n=>`<li><span>${n.topic&&T[n.topic]?`<button class="tlink" data-topic="${n.topic}">${esc(n.t)}</button>`:`<b>${esc(n.t)}</b>`}${n.d?` <span class="note">${fmt(n.d)}</span>`:''}<br><span class="note">${esc(n.n)}</span></span></li>`).join('')}</ul>`:'<p class="empty">Notes you add to sessions or topics collect here.</p>'}</section>`;
   animate($('#v-planner'));
@@ -478,7 +482,7 @@ function suggestFor(d){
 let sheet=null;
 function openSheet(mode,arg){sheet={mode,arg,state:{}};renderSheet();$('#sheet').scrollTop=0;$('#scrim').classList.add('on');$('#sheet').classList.add('on')}
 function closeSheet(){$('#scrim').classList.remove('on');$('#sheet').classList.remove('on');sheet=null;['tsvg'].forEach(id=>{if(CH.has(id)){CH.get(id).disconnect();CH.delete(id)}})}
-function renderSheet(){if(!sheet)return;const f={topic:shTopic,settings:shSettings,calc:shCalc,log:shLog,exam:shExam,session:shSession,suggest:shSuggest,import:shImport,ankiDay:shAnkiDay,ankiDeck:shAnkiDeck,ankiConnect:shAnkiConnect,onboard:shOnboard,uwpaste:shUwPaste}[sheet.mode];if(f)f(sheet.arg)}
+function renderSheet(){if(!sheet)return;const f={topic:shTopic,settings:shSettings,calc:shCalc,log:shLog,exam:shExam,session:shSession,suggest:shSuggest,import:shImport,ankiDay:shAnkiDay,ankiDeck:shAnkiDeck,ankiConnect:shAnkiConnect,onboard:shOnboard,uwpaste:shUwPaste,gcal:shGcal}[sheet.mode];if(f)f(sheet.arg)}
 function shTopic(id){
   const s=stats(id),t=s.t,a=s.anki,p=priority(s),tagE=Object.entries(s.tags).sort((x,y)=>y[1]-x[1]),tmax=tagE.length?tagE[0][1]:1,sec=SECS.find(x=>x.id===t.sec);
   $('#sheet').innerHTML=head()+`
@@ -729,6 +733,42 @@ function uwSave(){const st=sheet.state,d=st.d,rows=uwParse(st.text);
   const recs=Object.values(g);if(!recs.length)return;S.records.push(...recs);S.seenQ[sig]=1;S.lastImport={batch,kind:'uw',n:recs.length,d:today()};
   const n=recs.reduce((a,r)=>a+r.n,0),c=recs.reduce((a,r)=>a+r.c,0);closeSheet();refresh();toast(`Added ${c}/${n} across ${recs.length} topics`)}
 
+/* ---------- Google Calendar (read-only, via the user's own Apps Script web app) ---------- */
+const GC={busy:{},tried:{},err:''},GSCRIPT_URL='https://github.com/pehrman18-cpu/mcat/blob/main/gcal-script.gs';
+const STUDY_RE=/mcat|uworld|u-world|anki|aamc|cars|jack westin|kaplan|khan|full.?length|\bfl\s?\d|study|biochem|orgo|o-chem|physics|psych|soc\b|section bank|q-?pack/i;
+const isStudy=e=>(e.color||'').toLowerCase()==='#8e24aa'||STUDY_RE.test(e.title||'');
+const gKey=e=>e.id+'|'+e.start;
+const evDate=(s,allDay,isEnd)=>{if(allDay)return isEnd?addDays(s,-1):s;const d=new Date(isEnd?new Date(s).getTime()-1:s);return iso(d)};
+const evMin=e=>e.allDay?0:Math.max(0,Math.round((new Date(e.end)-new Date(e.start))/6e4));
+const tm=s=>new Date(s).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+function gEvents(d){const c=S.gcache[weekStart(d)];if(!c)return [];return c.events.filter(e=>{const a=evDate(e.start,e.allDay),b=evDate(e.end,e.allDay,true);return a<=d&&d<=(b<a?a:b)}).sort((x,y)=>(y.allDay-x.allDay)||(new Date(x.start)-new Date(y.start)))}
+async function gcalFetch(ws,force){const u=S.settings.gcalUrl;if(!u||!S.settings.gcalKey)return;const c=S.gcache[ws];
+  if(!force&&((c&&Date.now()-c.at<5*6e4)||(GC.tried[ws]&&Date.now()-GC.tried[ws]<6e4)))return;if(GC.busy[ws])return;GC.busy[ws]=1;GC.tried[ws]=Date.now();
+  try{const url=u+(u.includes('?')?'&':'?')+'key='+encodeURIComponent(S.settings.gcalKey)+'&start='+ws+'&end='+addDays(ws,6);
+    const r=await fetch(url);const j=await r.json();if(j.error)throw new Error(j.error);
+    S.gcache[ws]={at:Date.now(),events:Array.isArray(j.events)?j.events:[]};const old=addDays(weekStart(today()),-42);Object.keys(S.gcache).forEach(k=>{if(k<old)delete S.gcache[k]});GC.err='';save()}
+  catch(e){GC.err=/json|unexpected token/i.test(e.message)?'Google sent back a web page instead of events. Check the deployment is set to "Anyone" and the link ends in /exec.':/fetch|network|load/i.test(e.message)?'Couldn\'t reach Google (offline?). Showing the last saved copy.':e.message}
+  finally{delete GC.busy[ws];if(view==='planner')renderPlanner();if(sheet&&sheet.mode==='gcal')renderSheet()}}
+function gcalCard(){const st=S.settings;if(!st.gcalUrl)return `<section class="card"><h2>Google Calendar</h2><p class="note" style="margin-top:0">Show your Google Calendar events here instead of re-entering them. One-time setup, about 5 minutes on a computer.</p><div class="btns"><button class="btn" data-a="gcalSetup">Connect Google Calendar</button></div></section>`;return ''}
+function gRow(e){const k=gKey(e),dn=!!S.gdone[k],st=isStudy(e);const span=e.allDay?'All day':evDate(e.start,false)!==evDate(e.end,false,true)&&evDate(e.end,false,true)===PD&&evDate(e.start,false)!==PD?`Until ${tm(e.end)}`:`${tm(e.start)} – ${tm(e.end)}`;
+  return `<li class="chk${dn?' done':''}"><button class="box" data-a="gToggle" data-k="${esc(k)}" aria-pressed="${dn}" aria-label="${dn?'Mark not done':'Mark done'}">${dn?'✓':''}</button>
+  <div class="chkb"><b><span class="gdot" style="background:${esc(e.color||'var(--mute)')}"></span>${esc(e.title||'(No title)')}</b><small>${span}${!e.allDay?` · ${evMin(e)<60?evMin(e)+' min':Math.round(evMin(e)/30)/2+'h'}`:''}${st?' · counts as study':''} · ${esc(e.cal||'')}</small></div></li>`}
+function shGcal(){const st=S.settings,s=sheet.state;if(s.key==null)s.key=st.gcalKey||[...crypto.getRandomValues(new Uint8Array(4))].map(b=>['mito','ribo','krebs','atp','nadh','helix','sn2','ohm','pka','vmax','km','bohr'][b%12]).join('-')+'-'+(100+crypto.getRandomValues(new Uint8Array(1))[0]);
+  $('#sheet').innerHTML=head('Google Calendar')+`<h2 class="tt">Connect Google Calendar</h2>
+  <p>The Planner reads your calendars through a small script that runs in <b>your</b> Google account. Nothing goes through Claude or any other server. It's read-only: edit events in Google Calendar as usual.</p>
+  <h3>On a computer</h3><ol class="steps">
+  <li>Open the script file: <a href="${GSCRIPT_URL}" target="_blank" rel="noopener">gcal-script.gs</a> and copy all of it (or tap <b>Copy script</b> below).</li>
+  <li>Go to <b>script.google.com</b>, click <b>New project</b>, delete what's there and paste.</li>
+  <li>Change the KEY line to your secret phrase (below), then <b>Save</b>.</li>
+  <li><b>Deploy → New deployment</b> → gear icon → <b>Web app</b>. Execute as <b>Me</b>, Who has access <b>Anyone</b>. Click <b>Deploy</b>.</li>
+  <li>Approve access. Google warns the app isn't verified because it's your own script: <b>Advanced → Go to project (unsafe) → Allow</b>.</li>
+  <li>Copy the <b>Web app URL</b> (ends in <code>/exec</code>) and paste it below.</li></ol>
+  <form class="form" id="gcalf">${field('gKey','Secret phrase (must match KEY in the script)',s.key,'text','autocomplete="off" autocapitalize="off" spellcheck="false"')}
+  ${field('gUrl','Web app URL',st.gcalUrl||'','url','placeholder="https://script.google.com/macros/s/…/exec" autocapitalize="off"')}
+  <p class="err" id="gerr">${esc(GC.err||'')}</p>${s.msg?`<p class="note">${esc(s.msg)}</p>`:''}
+  <div class="btns"><button class="btn" type="submit">Save and test</button><button class="btn ghost" type="button" data-a="gCopy">Copy script</button>${st.gcalUrl?'<button class="btn ghost warn" type="button" data-a="gDisconnect">Disconnect</button>':''}</div></form>
+  <p class="note">Events colored Grape, or with study words in the title (MCAT, UWorld, Anki, CARS…), count toward your daily study goal when you check them off. Anyone with both the URL and the phrase could see event titles and times, so keep them private.</p>`}
+
 /* ---------- AnkiConnect ---------- */
 async function ac(action,params={}){const r=await fetch('http://127.0.0.1:8765',{method:'POST',body:JSON.stringify({action,version:6,params})});const j=await r.json();if(j.error)throw new Error(j.error);return j.result}
 async function ankiConnectSync(query){
@@ -769,7 +809,11 @@ const ACT={
   log:el=>openSheet('log',el.dataset.src),
   delRec:el=>{S.records=S.records.filter(x=>x.id!==el.dataset.id);refresh();toast('Session removed')},
   import:el=>openSheet('import',el.dataset.kind),
-  uwPaste:()=>openSheet('uwpaste'),uwSave:()=>uwSave(),
+  uwPaste:()=>openSheet('uwpaste'),gcalSetup:()=>openSheet('gcal'),
+  gToggle:el=>{const k=el.dataset.k;if(S.gdone[k])delete S.gdone[k];else S.gdone[k]=1;refresh()},
+  gRefresh:()=>{gcalFetch(weekStart(PD||today()),true);toast('Refreshing calendar…')},
+  gDisconnect:()=>{S.settings.gcalUrl='';S.gcache={};GC.err='';closeSheet();refresh();toast('Google Calendar disconnected')},
+  gCopy:async()=>{const k=val('gKey')||sheet.state.key;try{const t=await (await fetch('gcal-script.gs')).text();await navigator.clipboard.writeText(t.replace('PUT-YOUR-SECRET-PHRASE-HERE',k));toast('Script copied with your phrase filled in')}catch(e){toast('Couldn\'t copy here. Open the gcal-script.gs link instead.')}},uwSave:()=>uwSave(),
   resetImport:el=>{sheet.state={};renderSheet()},
   doImport:el=>doImport(el.dataset.kind),
   undoImport:()=>{const L=S.lastImport;if(!L)return;S.records=S.records.filter(r=>r.imp!==L.batch);S.lastImport=null;refresh();toast('Last import removed')},
@@ -840,6 +884,9 @@ document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id,f
     const rec={d,reviews:g('kr'),newCards:g('kn'),again:g('ka'),hard:g('kh'),good:g('kg'),easy:g('ke')};if(rec.reviews===''){const s=['again','hard','good','easy'].reduce((a,k)=>a+(+rec[k]||0),0);if(s)rec.reviews=s;else return er.textContent='Enter reviews (or the answer-button counts).'}
     if(rec.again!==''&&rec.again>rec.reviews)return er.textContent='Again can\'t exceed reviews.';S.ankiDaily=S.ankiDaily.filter(x=>x.d!==d);S.ankiDaily.push(rec);closeSheet();refresh();toast('Anki day saved');return}
   if(id==='ankkf'){const g=x=>{const v=num(val(x));return v==null?'':Math.max(0,Math.round(v))};S.ankiDeck={total:g('kt'),newC:g('knw'),young:g('ky'),mature:g('km'),suspended:g('ks'),d:today()};closeSheet();refresh();toast('Deck counts saved');return}
+  if(id==='gcalf'){const er=$('#gerr'),k=val('gKey'),u=val('gUrl');sheet.state.key=k;if(k.length<8)return er.textContent='Use a secret phrase of at least 8 characters.';if(!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(u))return er.textContent='Paste the Web app URL from Apps Script (starts with https://script.google.com/).';
+    S.settings.gcalKey=k;S.settings.gcalUrl=u;S.gcache={};GC.tried={};GC.err='';save();sheet.state.msg='Testing…';renderSheet();
+    gcalFetch(weekStart(PD||today()),true).then(()=>{if(!sheet||sheet.mode!=='gcal')return;if(GC.err){sheet.state.msg='';renderSheet()}else{const n=(S.gcache[weekStart(PD||today())]||{events:[]}).events.length;closeSheet();refresh();toast(`Connected: ${n} events this week`)}});return}
   if(id==='matf'){const n=val('matn');if(n){S.aamc.push({id:uid(),name:n,done:'',total:'',correct:''});refresh()}return}
   if(id==='setf'){const er=$('#serr'),msg=readSettings();if(msg)return er.textContent=msg;const g=x=>num(val(x));const tot=g('sTot');if(tot!=null&&!(tot>=472&&tot<=528))return er.textContent='Total must be 472–528.';
     const lt={label:val('sLabel'),total:tot??''};for(const [k] of SECKEYS){const v=g('sl'+k);if(v!=null&&!(v>=118&&v<=132))return er.textContent='Section scores must be 118–132.';lt[k]=v??''}S.settings.latest=lt;S.settings.uwBank=g('sBank')??'';refresh();toast('Settings saved');return}
@@ -847,7 +894,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id,f
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet&&sheet.mode!=='onboard')closeSheet()});
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
-window.MCAT={get S(){return S},stats,matchTopic,parseCSV,flush,uwParse,uwTopics,uwSplit};
+window.MCAT={get S(){return S},gEvents,gcalFetch,stats,matchTopic,parseCSV,flush,uwParse,uwTopics,uwSplit};
 
 (async()=>{await load();go(location.hash.slice(1)||'dashboard');if(!S.onboarded)openSheet('onboard');flush();
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{})})();

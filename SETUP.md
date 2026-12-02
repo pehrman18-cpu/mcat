@@ -46,6 +46,10 @@ When you get new app files: upload them to the same repository (drag in, **Commi
 
 Categories that cover several app topics (e.g. Circulation and Respiration) are split across them in whole questions. If a category isn't recognized, pick a topic once and the app remembers it. Pasting the same test twice is blocked; **Undo last import** removes the most recent paste. You can also type lines like `Fluids 6 3` (questions, then correct).
 
+## Google Calendar in the Planner (one time, about 5 minutes, on a computer)
+
+In the app: **Planner → Connect Google Calendar**, then follow the steps on screen. In short: paste `gcal-script.gs` into a new project at script.google.com, set its KEY line to the secret phrase shown in the app, deploy it as a Web app (Execute as Me, access Anyone), and paste the `/exec` URL into the app. Events from all calendars you have checked in Google Calendar appear in the Planner. It's read-only: add and edit events in Google Calendar. Check off events in the app to track them. Grape-colored events, or ones with study words in the title, count toward your daily study goal.
+
 ## Optional: AnkiConnect sync (computer only)
 
 Lets the app read your Anki cards directly and map them to topics by tag.
