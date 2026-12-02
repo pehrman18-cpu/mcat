@@ -21,7 +21,7 @@ const num=v=>v===''||v==null||isNaN(+v)?null:+v;
 const LV=['Not started','Significant gap','Weak','Developing','Proficient','Mastered'];
 const SL=['Not started','Introduced','Learning','Developing','Proficient','Mastered'];
 const TAGS={gap:'Content gap',misread:'Misread question',calc:'Calculation',data:'Figure / data',time:'Timing',second:'Second-guessed'};
-const APP_V='2.3.0';
+const APP_V='2.3.1';
 const SRC={uw:'UWorld',aamc:'AAMC',other:'Other bank'};
 const W=src=>src==='aamc'?2:1;
 const TYPES={content:'Content review',uw:'UWorld block',anki:'Anki',cars:'CARS',aamc:'AAMC practice',fl:'Full-length exam',review:'Review',other:'Other'};
@@ -254,6 +254,7 @@ function renderDash(){
   $('#v-dashboard').innerHTML=`
   <h1>${pct(A.demo)} of the MCAT outline demonstrated</h1>
   <p class="sub">Self-rated ${pct(A.self)} · ${A.mastered} of ${TOPICS.length} topics mastered · ${A.noData} still need data</p>
+  ${syncOn()&&SY.ok===false?`<div class="banner"><span><b>Not synced.</b> ${esc(SY.err)}</span><button class="linkbtn" data-a="syncNow">Retry</button></div>`:''}
   <div class="addbar">${ADD_TABS.map(([k,l])=>`<button class="btn${k==='uw'?'':' ghost'}" data-a="addOpen" data-v="${k}">+ ${l}</button>`).join('')}</div>
   <section class="card" aria-label="Finish line">
     <div class="track" role="img" aria-label="Demonstrated mastery ${pct(A.demo)}, self-rated ${pct(A.self)}">
@@ -805,13 +806,13 @@ function syncItems(){const o={};
   S.records.forEach(r=>{if(!r.s)o['r:'+r.id]=r});S.exams.forEach(x=>{if(!x.s)o['e:'+x.id]=x});
   Object.entries(S.anki).forEach(([t,a])=>{if(a&&!a.s)o['a:'+t]=a});S.ankiDaily.forEach(x=>{if(!x.s)o['d:'+x.d]=x});
   if(S.ankiDeck&&Object.keys(S.ankiDeck).length)o['k:deck']=S.ankiDeck;
-  S.aamc.forEach(m=>{o['m:'+m.name]={name:m.name,done:m.done,total:m.total,correct:m.correct}});
+  S.aamc.forEach(m=>{if(m.done!==''||m.total!==''||m.correct!=='')o['m:'+m.name]={name:m.name,done:m.done,total:m.total,correct:m.correct}});
   Object.entries(S.self).forEach(([t,v])=>{o['s:'+t]=v});Object.entries(S.aliases).forEach(([k,v])=>{o['l:'+k]=v});Object.keys(S.seenQ).forEach(k=>{o['q:'+k]=1});return o}
 function applyItem(k,v){const i=k.indexOf(':'),p=k.slice(0,i),id=k.slice(i+1);
   if(p==='r'){if(!v||!T[v.t])return;const j=S.records.findIndex(r=>r.id===id);if(j>=0)S.records[j]=v;else S.records.push(v)}
   else if(p==='e'){const j=S.exams.findIndex(x=>x.id===id);if(j>=0)S.exams[j]=v;else S.exams.push(v)}
   else if(p==='a'){if(T[id])S.anki[id]=v}else if(p==='d'){S.ankiDaily=S.ankiDaily.filter(x=>x.d!==id);S.ankiDaily.push(v)}
-  else if(p==='k')S.ankiDeck=v;else if(p==='m'){const m=S.aamc.find(x=>x.name===id);if(m)Object.assign(m,{done:v.done,total:v.total,correct:v.correct});else S.aamc.push({id:uid(),...v})}
+  else if(p==='k')S.ankiDeck=v;else if(p==='m'){if(!v||(v.done===''&&v.total===''&&v.correct===''))return;const m=S.aamc.find(x=>x.name===id);if(m)Object.assign(m,{done:v.done,total:v.total,correct:v.correct});else S.aamc.push({id:uid(),...v})}
   else if(p==='s'){if(T[id])S.self[id]=v}else if(p==='l')S.aliases[id]=v;else if(p==='q')S.seenQ[id]=1}
 function removeItem(k){const i=k.indexOf(':'),p=k.slice(0,i),id=k.slice(i+1);
   if(p==='r')S.records=S.records.filter(r=>r.id!==id);else if(p==='e')S.exams=S.exams.filter(x=>x.id!==id);else if(p==='a')delete S.anki[id];else if(p==='d')S.ankiDaily=S.ankiDaily.filter(x=>x.d!==id)}
@@ -825,8 +826,8 @@ async function syncNow(manual){if(!syncOn()||SY.busy||!navigator.onLine&&!manual
     const cur=syncItems(),set={},del=[];Object.entries(cur).forEach(([k,v])=>{const s=JSON.stringify(v);if(Y.sig[k]!==s)set[k]=v});
     Object.keys(Y.sig).forEach(k=>{if(/^[rea]:/.test(k)&&!(k in cur))del.push(k)});
     if(Object.keys(set).length||del.length){const pr=await fetch(sUrl(''),{method:'POST',body:JSON.stringify({key:S.settings.gcalKey,dev:Y.dev,set,del})});const pj=JSON.parse(await pr.text());if(pj.error)throw new Error(pj.error);
-      Object.entries(set).forEach(([k,v])=>{Y.sig[k]=JSON.stringify(v)});del.forEach(k=>delete Y.sig[k])}
-    SY.err='';SY.ok=true;SY.at=Date.now();Y.at=SY.at;save();if(got){render();if(sheet)renderSheet();toast(`Synced ${got} change${got===1?'':'s'} from your other device`)}else if(manual)toast('Up to date')}
+      Object.entries(set).forEach(([k,v])=>{Y.sig[k]=JSON.stringify(v)});del.forEach(k=>delete Y.sig[k]);SY.sent=Object.keys(set).length+del.length}
+    SY.err='';SY.ok=true;SY.at=Date.now();Y.at=SY.at;save();const sent=SY.sent||0;SY.sent=0;if(got){render();if(sheet)renderSheet();toast(`Synced ${got} change${got===1?'':'s'} from your other device`)}else if(manual)toast(sent?`Sent ${sent} item${sent===1?'':'s'} to your other devices`:'Up to date');if(!got)render()}
   catch(e){SY.ok=false;SY.err=e.message==='OLD'?'Your Google script needs the sync update (see Settings › Sync).':/fetch|network|load/i.test(e.message)?'Offline: will sync when you\'re back online.':e.message;if(manual)toast(SY.err)}
   finally{SY.busy=false;const el=$('#savestate');if(el&&syncOn())el.textContent=SY.ok?'· synced':SY.ok===false?'· not synced':el.textContent;if(sheet&&sheet.mode==='settings')renderSheet()}}
 function syncSoon(){if(!syncOn())return;clearTimeout(SY.timer);SY.timer=setTimeout(()=>syncNow(false),4000)}
