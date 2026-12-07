@@ -21,7 +21,7 @@ const num=v=>v===''||v==null||isNaN(+v)?null:+v;
 const LV=['Not started','Significant gap','Weak','Developing','Proficient','Mastered'];
 const SL=['Not started','Introduced','Learning','Developing','Proficient','Mastered'];
 const TAGS={gap:'Content gap',misread:'Misread question',calc:'Calculation',data:'Figure / data',time:'Timing',second:'Second-guessed'};
-const APP_V='3.0.0';
+const APP_V='3.1.0';
 const SRC={uw:'UWorld',aamc:'AAMC',other:'Other bank'};
 const W=src=>src==='aamc'?2:1;
 const TYPES={content:'Content review',uw:'UWorld block',anki:'Anki',cars:'CARS',aamc:'AAMC practice',fl:'Full-length exam',review:'Review',other:'Other'};
@@ -982,21 +982,37 @@ function akGroup(c,root,tags){ // the most specific subdeck if the deck has subd
 let AKNAMES=null;function akByName(seg){if(!AKNAMES){AKNAMES={};const cnt={};TOPICS.forEach(t=>{const k=normKey(t.name);cnt[k]=(cnt[k]||0)+1;AKNAMES[k]=t.id});Object.keys(cnt).forEach(k=>{if(cnt[k]>1)delete AKNAMES[k]})}
   const k=normKey(seg.replace(/^(ch(apter)?\s*)?\d+[\s.:-]*/i,''));return AKNAMES[k]||AKNAMES[k.replace(/s$/,'')]||AKNAMES[k+'s']||null}
 function akTopic(label){const a=S.aliases['ak:'+normKey(label)];if(a==='-')return null;if(a&&T[a])return a;const last=label.split(' › ').pop();return akByName(last)||matchTopic(label.replace(' › ',' '))}
+function matchIn(text,prefix){const key=normKey(text);if(!key)return null;const words=[...new Set(key.split(' '))].filter(w=>w.length>2);let best=null,bs=0,second=0;
+  MIDX.forEach(x=>{if(prefix&&!x.id.startsWith(prefix))return;let sc=0;words.forEach(w=>{if(x.m[w])sc+=x.m[w]});if(sc>bs){second=bs;bs=sc;best=x.id}else if(sc>second)second=sc});return bs>=3&&bs>second?best:null}
+const AK_SEC=[[/biochem/i,'bb.'],[/biolog|organ|cell|genetic/i,'bb.'],[/general chem|organic|ochem|physics|equation|math/i,'cp.'],[/psych|soc|behavior|pankow/i,'ps.'],[/cars/i,'cars.']];
+const akSec=s=>{for(const [re,p] of AK_SEC)if(re.test(s))return p;return ''};
+const akChap=s=>s.replace(/^(ch(apter)?|f\d*)?[\s\-_.]*\d+(\.\d+)?[\s\-_.:]*/i,'').replace(/[-_]+/g,' ').replace(/&/g,' and ').trim();
+const akText=h=>String(h||'').replace(/\{\{c\d+::(.*?)(::.*?)?\}\}/g,'$1').replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').slice(0,400);
+function akResolve(c,root,tags,text){ // → {g: group label, cand: candidate topic ids, how}
+  const sub=c.deckName.length>root.length?c.deckName.slice(root.length+2):'',sec=akSec(sub||root);
+  for(const tg of tags){const segs=tg.split('::').map(akClean).filter(Boolean);for(const s of segs){const m=s.match(/^(10A|[1-9][A-E])(?![A-Za-z0-9])[\s\-_:]*(.*)$/);if(m&&AAMC_CAT[m[1]])return {g:'AAMC '+m[1]+(m[2]?' '+m[2]:''),cand:AAMC_CAT[m[1]].filter(t=>T[t]),how:'tag'}}}
+  for(const tg of tags){const segs=tg.split('::').map(akClean).filter(s=>s&&!akIdSeg(s));for(let i=segs.length-1;i>=0;i--){if(!/^(ch(apter)?|f\d*)?[\s\-_.]*\d+/i.test(segs[i]))continue;const nm=akChap(segs[i]);if(!nm)continue;
+    const t=akByName(nm)||matchIn(nm,akSec(segs.slice(0,i).join(' '))||sec)||matchTopic(nm);if(t)return {g:(segs[i-1]?segs[i-1]+' › ':'')+nm,cand:[t],how:'tag'}}}
+  if(sub){const last=akLabelFromPath(sub).split(' › ').pop(),t=last&&akByName(last);if(t)return {g:akLabelFromPath(sub),cand:[t],how:'deck'}}
+  const t=matchIn(text,sec);if(t)return {g:'Card text › '+T[t].name,cand:[t],how:'text'};
+  return {g:(sub?akLabelFromPath(sub):root)+' (no match)',cand:[],how:'none'}}
+function akTopicOf(c){const a=S.aliases['ak:'+normKey(c.g)];if(a==='-')return null;if(a&&T[a])return a;return c.cand&&c.cand.length?c.cand[c.id%c.cand.length]:null}
 async function ankiFetch(decks){
   const query=decks.map(d=>`deck:"${d.replace(/"/g,'\\"')}"`).join(' OR ');
   const ids=await ac('findCards',{query});if(!ids.length)throw new Error('No cards in those decks.');
   const cards=[];for(let i=0;i<ids.length;i+=500)cards.push(...await ac('cardsInfo',{cards:ids.slice(i,i+500)}));
-  const nids=[...new Set(cards.map(c=>c.note))],tags={};for(let i=0;i<nids.length;i+=500)(await ac('notesInfo',{notes:nids.slice(i,i+500)})).forEach(n=>{tags[n.noteId]=n.tags||[]});
+  const nids=[...new Set(cards.map(c=>c.note))],tags={},txt={};for(let i=0;i<nids.length;i+=500)(await ac('notesInfo',{notes:nids.slice(i,i+500)})).forEach(n=>{tags[n.noteId]=n.tags||[];const f=Object.values(n.fields||{}).sort((a,b)=>a.order-b.order);txt[n.noteId]=akText((f[0]||{}).value)+' '+akText((f[1]||{}).value).slice(0,150)});
   const revs={};for(let i=0;i<ids.length;i+=500)Object.assign(revs,await ac('getReviewsOfCards',{cards:ids.slice(i,i+500).map(String)}));
   const rootOf=dn=>decks.filter(d=>dn===d||dn.startsWith(d+'::')).sort((a,b)=>b.length-a.length)[0]||dn.split('::')[0];
-  return cards.map(c=>{const root=rootOf(c.deckName);return {id:c.cardId,root,deck:c.deckName,type:c.type,queue:c.queue,ivl:c.interval,reps:c.reps||0,lapses:c.lapses||0,g:akGroup(c,root,tags[c.note]||[]),rv:(revs[String(c.cardId)]||[]).map(r=>[r.id,r.ease,r.type])}})}
-function akGroups(cards){const g={};cards.forEach(c=>{const x=g[c.g]||(g[c.g]={label:c.g,n:0,roots:new Set()});x.n++;x.roots.add(c.root)});return Object.values(g).sort((a,b)=>b.n-a.n)}
+  return cards.map(c=>{const root=rootOf(c.deckName);const R=akResolve(c,root,tags[c.note]||[],txt[c.note]||'');return {id:c.cardId,root,deck:c.deckName,type:c.type,queue:c.queue,ivl:c.interval,reps:c.reps||0,lapses:c.lapses||0,g:R.g,cand:R.cand,how:R.how,rv:(revs[String(c.cardId)]||[]).map(r=>[r.id,r.ease,r.type])}})}
+function akGroups(cards){const g={};cards.forEach(c=>{const x=g[c.g]||(g[c.g]={label:c.g,n:0,roots:new Set(),cand:c.cand||[],how:c.how});x.n++;x.roots.add(c.root)});return Object.values(g).sort((a,b)=>b.n-a.n)}
+function akGroupTopic(g){const a=S.aliases['ak:'+normKey(g.label)];if(a==='-')return null;if(a&&T[a])return a;return g.cand&&g.cand.length?g.cand[0]:null}
 function akApply(cards,decks){const per={},cut=Date.now()-90*864e5,since=addDays(today(),-29),day={};let mapped=0;const deck={total:cards.length,newC:0,young:0,mature:0,suspended:0,d:today(),decks:{}};
   cards.forEach(c=>{const dk=deck.decks[c.root]||(deck.decks[c.root]={total:0,newC:0,young:0,mature:0,suspended:0});
     const st=c.queue===-1?'suspended':c.type===0?'newC':c.ivl>=21?'mature':'young';deck[st]++;dk[st]++;dk.total++;
     let first=null;c.rv.forEach(([ts,ease,ty])=>{if(first==null||ts<first[0])first=[ts,ty];const d=iso(new Date(ts));if(d<since)return;const x=day[d]||(day[d]={reviews:0,again:0,newCards:0});x.reviews++;if(ease===1)x.again++});
     if(first&&first[1]===0){const d=iso(new Date(first[0]));if(d>=since)(day[d]||(day[d]={reviews:0,again:0,newCards:0})).newCards++}
-    const t=akTopic(c.g);if(!t)return;mapped++;const a=per[t]||(per[t]={cards:0,mature:0,suspended:0,reviews:0,lapses:0,rN:0,rP:0});a.cards++;if(c.ivl>=21)a.mature++;if(c.queue===-1)a.suspended++;a.reviews+=c.reps;a.lapses+=c.lapses;
+    const t=akTopicOf(c);if(!t)return;mapped++;const a=per[t]||(per[t]={cards:0,mature:0,suspended:0,reviews:0,lapses:0,rN:0,rP:0});a.cards++;if(c.ivl>=21)a.mature++;if(c.queue===-1)a.suspended++;a.reviews+=c.reps;a.lapses+=c.lapses;
     c.rv.forEach(([ts,ease,ty])=>{if(ty===1&&ts>=cut){a.rN++;if(ease>1)a.rP++}})});
   S.anki={};Object.entries(per).forEach(([t,a])=>{S.anki[t]={cards:a.cards,mature:a.mature,suspended:a.suspended,reviews:a.reviews,recent:a.rN,ret:a.rN>=10?+(a.rP/a.rN).toFixed(2):a.reviews?Math.max(0,+(1-a.lapses/a.reviews).toFixed(2)):null,src:'ankiconnect',d:today()}});
   S.ankiDeck=deck;for(let k=0;k<30;k++){const d=addDays(today(),-k),x=day[d]||{reviews:0,again:0,newCards:0};const e=S.ankiDaily.find(a=>a.d===d);if(e)Object.assign(e,x);else if(x.reviews)S.ankiDaily.push({d,...x,hard:'',good:'',easy:''})}
@@ -1009,16 +1025,17 @@ function shAnkiConnect(){const st=sheet.state,sel=st.sel||S.settings.ankiDecks||
   if(!st.decks)h+=`<div class="btns">${sel.length?`<button class="btn" data-a="akQuick">Sync ${sel.length} saved deck${sel.length===1?'':'s'}</button><button class="btn ghost" data-a="akDecks">Change decks</button>`:'<button class="btn" data-a="akDecks">Choose decks</button>'}</div>${sel.length?`<p class="note">Saved: ${sel.map(esc).join(', ')}</p>`:''}`;
   else if(!st.cards){h+=`<h3>Which decks should the app track?</h3><div class="checks2">${st.decks.map((d,i)=>`<label class="ck"><input type="checkbox" data-akdeck="${i}"${sel.includes(d)?' checked':''}> ${esc(d)}</label>`).join('')}</div>
     <div class="btns"><button class="btn" data-a="akFetch">Read these decks</button></div>`}
-  else{const gs=akGroups(st.cards),un=gs.filter(g=>!akTopic(g.label)),ma=gs.filter(g=>akTopic(g.label)),mc=ma.reduce((a,g)=>a+g.n,0),tot=st.cards.length;
+  else{const gs=akGroups(st.cards),un=gs.filter(g=>!akGroupTopic(g)),ma=gs.filter(g=>akGroupTopic(g)),mc=ma.reduce((a,g)=>a+g.n,0),tot=st.cards.length;
     const D={};st.cards.forEach(c=>{const x=D[c.root]||(D[c.root]={n:0,seen:0,m:0});x.n++;if(c.type!==0)x.seen++;if(c.ivl>=21)x.m++});
     h+=`<ul class="log">${Object.entries(D).map(([d,x])=>`<li><span><b>${esc(d)}</b><br><span class="note">${x.n.toLocaleString()} cards · ${x.seen.toLocaleString()} seen (${pct(x.seen/x.n)}) · ${x.m.toLocaleString()} mature</span></span></li>`).join('')}</ul>
     <p class="note"><b>${pct(mc/tot)}</b> of cards matched to topics (${mc.toLocaleString()} of ${tot.toLocaleString()}). Only matched cards feed topic mastery; review counts and retention by day use every card in these decks.</p>
+    ${(()=>{const H={tag:0,deck:0,text:0};st.cards.forEach(c=>{const t=akTopicOf(c);if(t&&c.how in H)H[c.how]++});return `<p class="note">Matched by tag (AAMC category or chapter): ${H.tag.toLocaleString()} · by subdeck name: ${H.deck.toLocaleString()} · by card text: ${H.text.toLocaleString()}. Card-text matches are a best guess; change any group below.</p>`})()}
     ${un.length?`<h3>Not matched yet (${un.length})</h3><p class="note" style="margin-top:0">Biggest groups first. Pick a topic, or "Don't count". Choices are remembered.</p>${un.slice(0,40).map(g=>akSel(g)).join('')}${un.length>40?`<p class="note">${un.length-40} smaller groups not shown.</p>`:''}`:''}
     <details class="howto"><summary>Matched groups (${ma.length})</summary>${ma.map(g=>akSel(g)).join('')}</details>
     <div class="btns"><button class="btn" data-a="akSave">Save to app</button><button class="btn ghost" data-a="akBack">Change decks</button></div>`}
   $('#sheet').innerHTML=h}
-function akSel(g){const k='ak:'+normKey(g.label),a=S.aliases[k],t=akTopic(g.label);
-  return `<div class="field"><label>${esc(g.label)} <span class="note">· ${g.n} card${g.n===1?'':'s'}</span></label><select data-alias="${esc(k)}"><option value="">${t&&!a?'Auto: '+esc(T[t].name):'Choose topic…'}</option><option value="-"${a==='-'?' selected':''}>Don't count</option>${topicOptions(a&&T[a]?a:'')}</select></div>`}
+function akSel(g){const k='ak:'+normKey(g.label),a=S.aliases[k],t=g.cand&&g.cand.length?g.cand[0]:null;
+  return `<div class="field"><label>${esc(g.label)} <span class="note">· ${g.n} card${g.n===1?'':'s'}</span></label><select data-alias="${esc(k)}"><option value="">${t&&!a?'Auto: '+esc(g.cand.length>1?g.cand.length+' topics in this category':T[t].name):'Choose topic…'}</option><option value="-"${a==='-'?' selected':''}>Don't count</option>${topicOptions(a&&T[a]?a:'')}</select></div>`}
 const AKERR=e=>/fetch|network|load/i.test(e.message)?'Couldn\'t reach Anki. Open Anki on this computer (AnkiConnect installed, this site in webCorsOriginList), and use Chrome.':'Anki said: '+e.message;
 
 /* ---------- routing + render ---------- */
