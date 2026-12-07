@@ -21,7 +21,7 @@ const num=v=>v===''||v==null||isNaN(+v)?null:+v;
 const LV=['Not started','Significant gap','Weak','Developing','Proficient','Mastered'];
 const SL=['Not started','Introduced','Learning','Developing','Proficient','Mastered'];
 const TAGS={gap:'Content gap',misread:'Misread question',calc:'Calculation',data:'Figure / data',time:'Timing',second:'Second-guessed'};
-const APP_V='2.5.0';
+const APP_V='3.0.0';
 const SRC={uw:'UWorld',aamc:'AAMC',other:'Other bank'};
 const W=src=>src==='aamc'?2:1;
 const TYPES={content:'Content review',uw:'UWorld block',anki:'Anki',cars:'CARS',aamc:'AAMC practice',fl:'Full-length exam',review:'Review',other:'Other'};
@@ -60,7 +60,7 @@ const IDB={db:null,
   get(k){return new Promise(res=>{try{const q=this.db.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}})},
   put(k,v){return new Promise(res=>{try{const tx=this.db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)}catch(e){res(false)}})}};
 const blank=()=>({v:2,onboarded:false,savedAt:0,
-  settings:{target:'',testDate:'',currentEst:'',stage:'',hoursDay:'',daysWeek:'',uwBank:2356,gcalUrl:'',gcalKey:'',latest:{label:'Official MCAT, June 2026',total:492,cp:122,cars:123,bb:124,ps:123}},
+  settings:{target:'',testDate:'',currentEst:'',stage:'',hoursDay:'',daysWeek:'',uwBank:2356,goalQ:'',goalNew:'',goalJW:'',goalMin:'',gcalUrl:'',gcalKey:'',latest:{label:'Official MCAT, June 2026',total:492,cp:122,cars:123,bb:124,ps:123}},
   self:{},selfSample:{},selfHist:[],records:[],anki:{},ankiDeck:{},ankiDaily:[],exams:[],
   aamc:AAMC_NAMES.map(n=>({id:uid(),name:n,done:'',total:'',correct:''})),
   sessions:[],sync:{dev:uid(),since:0,sig:{}},gcache:{},gdone:{},notes:{},aliases:{},seenQ:{},lastImport:null,sample:false,view:{sort:'strength',dir:'weak'}});
@@ -252,10 +252,10 @@ function renderDash(){
   const tod=S.sessions.filter(x=>x.d===today()),doneMin=tod.filter(x=>x.done).reduce((a,x)=>a+(+x.actual||+x.min||0),0),goal=(num(st.hoursDay)||0)*60;
   const nextFL=S.sessions.filter(x=>x.type==='fl'&&!x.done&&x.d>=today()).sort((a,b)=>a.d<b.d?-1:1)[0];
   $('#v-dashboard').innerHTML=`
-  <h1>${pct(A.demo)} of the MCAT outline demonstrated</h1>
-  <p class="sub">Self-rated ${pct(A.self)} · ${A.mastered} of ${TOPICS.length} topics mastered · ${A.noData} still need data</p>
   ${syncOn()&&SY.ok===false?`<div class="banner"><span><b>Not synced.</b> ${esc(SY.err)}</span><button class="linkbtn" data-a="syncNow">Retry</button></div>`:''}
-  <div class="addbar">${ADD_TABS.map(([k,l])=>`<button class="btn${k==='uw'?'':' ghost'}" data-a="addOpen" data-v="${k}">+ ${l}</button>`).join('')}</div>
+  ${gameHTML()}
+  <h2 class="part">Your numbers</h2>
+  <p class="sub">${pct(A.demo)} of the outline shown with evidence · self-rated ${pct(A.self)} · ${A.mastered} of ${TOPICS.length} topics mastered · ${A.noData} still need data</p>
   <section class="card" aria-label="Finish line">
     <div class="track" role="img" aria-label="Demonstrated mastery ${pct(A.demo)}, self-rated ${pct(A.self)}">
       <div class="fill" data-w="${d}"></div><div class="flag"></div>
@@ -485,7 +485,7 @@ function suggestFor(d){
 let sheet=null;
 function openSheet(mode,arg){sheet={mode,arg,state:{}};renderSheet();$('#sheet').scrollTop=0;$('#scrim').classList.add('on');$('#sheet').classList.add('on')}
 function closeSheet(){$('#scrim').classList.remove('on');$('#sheet').classList.remove('on');sheet=null;['tsvg'].forEach(id=>{if(CH.has(id)){CH.get(id).disconnect();CH.delete(id)}})}
-function renderSheet(){if(!sheet)return;const f={topic:shTopic,settings:shSettings,calc:shCalc,log:shLog,exam:shExam,session:shSession,suggest:shSuggest,import:shImport,ankiDay:shAnkiDay,ankiDeck:shAnkiDeck,ankiConnect:shAnkiConnect,onboard:shOnboard,uwpaste:shUwPaste,add:shAdd,uwpdf:shUwPdf,pack:shPack,gcal:shGcal}[sheet.mode];if(f)f(sheet.arg)}
+function renderSheet(){if(!sheet)return;const f={topic:shTopic,settings:shSettings,calc:shCalc,log:shLog,exam:shExam,session:shSession,suggest:shSuggest,import:shImport,ankiDay:shAnkiDay,ankiDeck:shAnkiDeck,ankiConnect:shAnkiConnect,onboard:shOnboard,uwpaste:shUwPaste,add:shAdd,badges:shBadges,goals:shGoals,uwpdf:shUwPdf,pack:shPack,gcal:shGcal}[sheet.mode];if(f)f(sheet.arg)}
 function shTopic(id){
   const s=stats(id),t=s.t,a=s.anki,p=priority(s),tagE=Object.entries(s.tags).sort((x,y)=>y[1]-x[1]),tmax=tagE.length?tagE[0][1]:1,sec=SECS.find(x=>x.id===t.sec);
   $('#sheet').innerHTML=head()+`
@@ -875,6 +875,64 @@ function packSave(){const P=sheet.state.pack;if(!P)return;const ids=new Set((P.r
   (P.exams||[]).forEach(e=>{if(!S.exams.some(x=>x.id===e.id))S.exams.push(e)});(P.seen||[]).forEach(k=>{S.seenQ[k]=1});S.lastImport=null;
   closeSheet();refresh();toast(`Update imported: ${n} records${(P.exams||[]).length?`, ${(P.exams||[]).length} exam`:''}`)}
 
+/* ---------- Game layer: XP, ranks, pulse (streak), daily rounds, badges. Everything is derived from synced data. ---------- */
+const RANKS=[['Pre-med',0],['Applicant',600],['Interviewee',1500],['MS1',3000],['MS2',5000],['MS3',7500],['MS4',10500],['Intern',14000],['Resident',18500],['Chief resident',24000],['Fellow',31000],['Attending',40000]];
+const GOALS=()=>({q:num(S.settings.goalQ)||30,nw:num(S.settings.goalNew)||75,jw:num(S.settings.goalJW)||1,min:num(S.settings.goalMin)||((num(S.settings.hoursDay)||0)*60)||120});
+function dayStats(){const D={},g=d=>D[d]||(D[d]={q:0,c:0,aq:0,jw:0,jwq:0,rev:0,nw:0,min:0,fl:0,xp:0});
+  S.records.forEach(r=>{if(r.s)return;const x=g(r.d);if(r.src==='other'&&String(r.t).startsWith('cars.')){x.jwq+=r.n}else if(r.src==='aamc')x.aq+=r.n;x.q+=r.n;x.c+=r.c;x.xp+=(r.src==='aamc'?2:1)*(2*r.n+r.c)});
+  // Jack Westin passages: logged sessions carry the passage count in the title; otherwise ~5 questions per passage
+  const pp={};S.records.forEach(r=>{if(r.src==='other'&&String(r.t).startsWith('cars.')){const k=r.imp||r.id;if(!pp[k])pp[k]={d:r.d,n:0,p:0};pp[k].n+=r.n;pp[k].p=Math.max(pp[k].p,+r.pp||0)}});Object.values(pp).forEach(b=>{g(b.d).jw+=b.p||Math.max(1,Math.round(b.n/5))});
+  S.ankiDaily.forEach(a=>{if(a.s)return;const x=g(a.d);x.rev+=+a.reviews||0;x.nw+=+a.newCards||0;x.xp+=Math.round((+a.reviews||0)/4+(+a.newCards||0)/2)});
+  S.sessions.forEach(s=>{if(!s.done)return;const x=g(s.d),m=+s.actual||+s.min||0;x.min+=m;x.xp+=Math.round(m/6)});
+  Object.entries(S.gcache||{}).forEach(([,w])=>(w.events||[]).forEach(e=>{if(!S.gdone[gKey(e)]||!isStudy(e))return;const x=g(evDate(e.start,e.allDay)),m=evMin(e);x.min+=m;x.xp+=Math.round(m/6)}));
+  S.exams.forEach(e=>{if(e.s)return;const x=g(e.d);x.fl++;x.xp+=250});
+  const G=GOALS();Object.values(D).forEach(x=>{x.done=[x.q>=G.q,x.nw>=G.nw,x.jw>=G.jw,x.min>=G.min];if(x.done.every(Boolean))x.xp+=50});return D}
+const active=x=>x&&(x.q||x.rev||x.min||x.fl);
+function pulse(D){ // consecutive active days; one missed day per 7 is forgiven (shift work); today counts once you log something
+  let n=0,rest=[],d=today();if(!active(D[d]))d=addDays(d,-1);
+  for(let k=0;k<400;k++){if(active(D[d])){n++;d=addDays(d,-1);continue}
+    const prev=addDays(d,-1);if(active(D[prev])&&!rest.some(r=>dayDiff(d,r)<7)){rest.push(d);d=prev;continue}break}
+  return {n,alive:active(D[today()]),rest:rest.length}}
+function rankOf(xp){let i=0;RANKS.forEach((r,j)=>{if(xp>=r[1])i=j});const cur=RANKS[i],nx=RANKS[i+1];return {i,name:cur[0],at:cur[1],next:nx?nx[0]:null,to:nx?nx[1]:null,p:nx?(xp-cur[1])/(nx[1]-cur[1]):1}}
+function badges(D,P){const days=Object.keys(D).sort(),tot=days.reduce((a,d)=>({q:a.q+D[d].q,rev:a.rev+D[d].rev,jwq:a.jwq+D[d].jwq}),{q:0,rev:0,jwq:0});
+  const M=all(),lv=Object.values(M),best=Math.max(0,...days.map(d=>D[d].nw)),bestDay=Math.max(0,...days.map(d=>D[d].q>=20?D[d].c/D[d].q:0));
+  const ex=S.exams.filter(e=>!e.s).sort((a,b)=>a.d<b.d?-1:1),pr=ex.some((e,i)=>i>0&&e.total>Math.max(...ex.slice(0,i).map(x=>x.total)));
+  const retDay=S.ankiDaily.some(a=>+a.reviews>=100&&a.again!==''&&(1-a.again/a.reviews)>=.9);
+  const B=(id,name,how,v,goal)=>({id,name,how,got:v>=goal,p:Math.min(1,v/goal),v,goal});
+  return [B('q100','Hundred club','Answer 100 practice questions',tot.q,100),B('q500','Question machine','Answer 500 practice questions',tot.q,500),B('q1000','Four-digit grind','Answer 1,000 practice questions',tot.q,1000),
+    B('p7','Steady pulse','Keep your pulse going 7 days',P.n,7),B('p30','Iron pulse','Keep your pulse going 30 days',P.n,30),
+    B('new75','Daily 75','Learn 75 new Anki cards in a day',best,75),B('rev5k','Spaced out','Do 5,000 Anki reviews',tot.rev,5000),B('ret90','Sharp recall','90%+ Anki retention on a 100-review day',retDay?1:0,1),
+    B('blk80','Clean block','Score 80%+ on a day with 20+ questions',Math.round(bestDay*100),80),B('jw100','CARS regular','Answer 100 Jack Westin questions',tot.jwq,100),
+    B('fl1','Full send','Take a full-length exam',ex.length,1),B('pr','New high','Beat your best full-length score',pr?1:0,1),
+    B('prof10','Solid ground','Reach Proficient on 10 topics',lv.filter(s=>s.lvl>=4).length,10),B('mast1','Mastered','Master your first topic',lv.filter(s=>s.lvl>=5).length,1)]}
+function ring(p,col,label,val,goal){const r=26,c=2*Math.PI*r,o=c*(1-Math.min(1,p));return `<div class="rnd${p>=1?' ok':''}"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="${r}" class="rbg"/><circle cx="32" cy="32" r="${r}" class="rfg" style="stroke:${col};stroke-dasharray:${c.toFixed(1)};stroke-dashoffset:${o.toFixed(1)}"/></svg><b>${p>=1?'✓':val}</b><span>${label}</span><small>${p>=1?'done':`of ${goal}`}</small></div>`}
+function ecg(D){const W=320,H=92,days=[...Array(7)].map((_,k)=>addDays(today(),k-6)),mx=Math.max(80,...days.map(d=>(D[d]||{}).xp||0)),seg=W/7;let path=`M0 ${H-26}`;
+  days.forEach((d,i)=>{const x0=i*seg,xp=(D[d]||{}).xp||0,h=xp?Math.max(10,(xp/mx)*(H-36)):0,base=H-26,m=x0+seg/2;
+    path+=` L${(m-12).toFixed(1)} ${base} L${(m-7).toFixed(1)} ${base+ (h?5:0)} L${(m-2).toFixed(1)} ${(base-h).toFixed(1)} L${(m+4).toFixed(1)} ${base+(h?8:0)} L${(m+8).toFixed(1)} ${base} L${(x0+seg).toFixed(1)} ${base}`});
+  return `<svg class="ecg" viewBox="0 0 ${W} ${H}" role="img" aria-label="XP over the last 7 days: ${days.map(d=>fmtW(d)+' '+((D[d]||{}).xp||0)).join(', ')}"><path d="${path}"/>${days.map((d,i)=>`<text x="${(i*seg+seg/2).toFixed(1)}" y="${H-4}" class="${d===today()?'td':''}">${d===today()?'Today':fmtW(d).slice(0,2)}</text>`).join('')}</svg>`}
+function gameHTML(){const D=dayStats(),P=pulse(D),xp=Object.values(D).reduce((a,x)=>a+x.xp,0),R=rankOf(xp),T0=D[today()]||{q:0,nw:0,jw:0,min:0,xp:0,done:[]},G=GOALS(),Bs=badges(D,P),got=Bs.filter(b=>b.got),next=Bs.filter(b=>!b.got).sort((a,b)=>b.p-a.p);
+  const allDone=(T0.done||[]).length&&T0.done.every(Boolean);
+  return `<section class="hero" aria-label="Your rank">
+    <div class="rk"><div class="rkb" aria-hidden="true">${R.i+1}</div><div><div class="rkn">${R.name}</div><div class="rkx">${xp.toLocaleString()} XP${R.next?` · ${(R.to-xp).toLocaleString()} to ${R.next}`:' · top rank'}</div></div>
+      <div class="pl${P.alive?'':' dim'}" title="Pulse: days in a row you've studied"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.4-9.3C1.2 8.2 3.4 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.6 0 5.8 3.7 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg><b>${P.n}</b><span>day pulse</span></div></div>
+    <div class="xpbar" role="progressbar" aria-valuenow="${Math.round(R.p*100)}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress to ${R.next||'top rank'}"><i style="width:${(R.p*100).toFixed(1)}%"></i></div>
+    ${ecg(D)}
+    <p class="hint">${P.alive?`${T0.xp} XP today. Pulse is going.`:P.n?`Log anything today to keep your ${P.n}-day pulse.`:'Log a block, Anki reviews or a passage to start your pulse.'}${P.rest?' One rest day a week never breaks it.':''}</p></section>
+  <section class="card rounds" aria-label="Today's rounds"><div class="hd"><h2>Today's rounds</h2><span class="note">${allDone?'All done: +50 XP':'+50 XP for all four'}</span></div>
+    <div class="rgrid">${ring(T0.q/G.q,'var(--g-uw)','UWorld Qs',T0.q,G.q)}${ring(T0.nw/G.nw,'var(--g-anki)','New cards',T0.nw,G.nw)}${ring(T0.jw/G.jw,'var(--g-jw)','Passages',T0.jw,G.jw)}${ring(T0.min/G.min,'var(--g-min)','Study min',T0.min,G.min)}</div>
+    <button class="linkbtn" data-a="goals">Change targets</button></section>
+  <div class="addbar">${ADD_TABS.map(([k,l])=>`<button class="btn${k==='uw'?'':' ghost'}" data-a="addOpen" data-v="${k}">+ ${l}</button>`).join('')}</div>
+  <section class="card" aria-label="Badges"><div class="hd"><h2>Badges</h2><span class="note">${got.length} of ${Bs.length}</span></div>
+    <div class="bdg">${[...got.slice(-4).reverse(),...next.slice(0,Math.max(2,6-Math.min(4,got.length)))].map(b=>`<div class="bd${b.got?' got':''}"><div class="bdi" aria-hidden="true">${b.got?'★':Math.round(b.p*100)+'%'}</div><b>${esc(b.name)}</b><small>${esc(b.how)}</small></div>`).join('')}</div>
+    <button class="linkbtn" data-a="allBadges">See all badges</button></section>`}
+function shBadges(){const D=dayStats(),Bs=badges(D,pulse(D)),xp=Object.values(D).reduce((a,x)=>a+x.xp,0),R=rankOf(xp);
+  $('#sheet').innerHTML=head('Badges')+`<h2 class="tt">Badges and ranks</h2><div class="bdg all">${Bs.map(b=>`<div class="bd${b.got?' got':''}"><div class="bdi" aria-hidden="true">${b.got?'★':Math.round(b.p*100)+'%'}</div><b>${esc(b.name)}</b><small>${esc(b.how)}${b.got?'':` · ${Math.min(b.v,b.goal).toLocaleString()} / ${b.goal.toLocaleString()}`}</small></div>`).join('')}</div>
+  <h3>Ranks</h3><ul class="log">${RANKS.map((r,i)=>`<li><span${i===R.i?' style="font-weight:700"':''}>${i+1}. ${r[0]}${i===R.i?' (you)':''}</span><span class="note">${r[1].toLocaleString()} XP</span></li>`).join('')}</ul>
+  <h3>How XP works</h3><p class="note" style="margin-top:0">Each practice question 2 XP, +1 if correct (AAMC questions count double). Anki: 1 XP per 4 reviews, +1 per 2 new cards. Checked-off study time: 1 XP per 6 minutes. Full-length exam: 250 XP. Finishing all four rounds in a day: +50.</p>`}
+function shGoals(){const G=GOALS();$('#sheet').innerHTML=head('Daily targets')+`<h2 class="tt">Daily rounds targets</h2><form class="form" id="goalf"><div class="fgrid">
+  ${field('g-q','UWorld / practice questions',G.q,'number','min="1" inputmode="numeric"')}${field('g-nw','New Anki cards',G.nw,'number','min="1" inputmode="numeric"')}${field('g-jw','Jack Westin passages',G.jw,'number','min="1" inputmode="numeric"')}${field('g-min','Study minutes (checked off in Planner)',G.min,'number','min="10" step="10" inputmode="numeric"')}</div>
+  <div class="btns"><button class="btn" type="submit">Save targets</button></div></form>`}
+
 /* ---------- Google Calendar (read-only, via the user's own Apps Script web app) ---------- */
 const GC={busy:{},tried:{},err:''},GSCRIPT_URL='https://github.com/pehrman18-cpu/mcat/blob/main/gcal-script.gs';
 const STUDY_RE=/mcat|uworld|u-world|anki|aamc|cars|jack westin|kaplan|khan|full.?length|\bfl\s?\d|study|biochem|orgo|o-chem|physics|psych|soc\b|section bank|q-?pack/i;
@@ -988,7 +1046,7 @@ const ACT={
   log:el=>openSheet('log',el.dataset.src),
   delRec:el=>{S.records=S.records.filter(x=>x.id!==el.dataset.id);refresh();toast('Session removed')},
   import:el=>openSheet('import',el.dataset.kind),
-  uwPaste:()=>openSheet('add','uw'),pdfOpen:()=>openSheet('uwpdf'),pdfSave:()=>pdfSave(),packOpen:()=>openSheet('pack'),packSave:()=>packSave(),addOpen:el=>openSheet('add',el.dataset.v||''),addSave:()=>addSave(),
+  uwPaste:()=>openSheet('add','uw'),pdfOpen:()=>openSheet('uwpdf'),allBadges:()=>openSheet('badges'),goals:()=>openSheet('goals'),pdfSave:()=>pdfSave(),packOpen:()=>openSheet('pack'),packSave:()=>packSave(),addOpen:el=>openSheet('add',el.dataset.v||''),addSave:()=>addSave(),
   addTab:el=>{const st=sheet.state;st.src=el.dataset.v;st.text='';st.err='';S.view.addSrc=st.src;save();renderSheet()},syncNow:()=>syncNow(true),gcalSetup:()=>openSheet('gcal'),
   gToggle:el=>{const k=el.dataset.k;if(S.gdone[k])delete S.gdone[k];else S.gdone[k]=1;refresh()},
   gRefresh:()=>{gcalFetch(weekStart(PD||today()),true);toast('Refreshing calendar…')},
@@ -1079,10 +1137,11 @@ document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id,f
     const rec={d,reviews:g('kr'),newCards:g('kn'),again:g('ka'),hard:g('kh'),good:g('kg'),easy:g('ke')};if(rec.reviews===''){const s=['again','hard','good','easy'].reduce((a,k)=>a+(+rec[k]||0),0);if(s)rec.reviews=s;else return er.textContent='Enter reviews (or the answer-button counts).'}
     if(rec.again!==''&&rec.again>rec.reviews)return er.textContent='Again can\'t exceed reviews.';S.ankiDaily=S.ankiDaily.filter(x=>x.d!==d);S.ankiDaily.push(rec);closeSheet();refresh();toast('Anki day saved');return}
   if(id==='ankkf'){const g=x=>{const v=num(val(x));return v==null?'':Math.max(0,Math.round(v))};S.ankiDeck={total:g('kt'),newC:g('knw'),young:g('ky'),mature:g('km'),suspended:g('ks'),d:today()};closeSheet();refresh();toast('Deck counts saved');return}
+  if(id==='goalf'){const g=x=>{const v=parseInt(val(x),10);return v>0?v:''};Object.assign(S.settings,{goalQ:g('g-q'),goalNew:g('g-nw'),goalJW:g('g-jw'),goalMin:g('g-min')});closeSheet();refresh();toast('Targets saved');return}
   if(id==='jwf'){const er=$('#jwerr'),d=val('add-d'),ty=val('jw-t'),p=parseInt(val('jw-p'),10),n=parseInt(val('jw-n'),10),c=parseInt(val('jw-c'),10),mn=num(val('jw-min'));
     if(!isDate(d)||d>today())return er.textContent='Pick a date that isn\'t in the future.';if(!(n>0))return er.textContent='Enter the number of questions.';if(!(c>=0)||c>n)return er.textContent='Correct must be between 0 and the number of questions.';
     const ids=ty==='sci'?(T[val('jw-tp')]?[val('jw-tp')]:[]):ty==='hum'?['cars.passage-types-and-strategy.humanities-passages']:ty==='soc'?['cars.passage-types-and-strategy.social-science-passages']:['cars.passage-types-and-strategy.humanities-passages','cars.passage-types-and-strategy.social-science-passages'];
-    if(!ids.length)return er.textContent='Choose the topic for this science passage.';addRecs('other',d,uwSplit(ids,n,c));
+    if(!ids.length)return er.textContent='Choose the topic for this science passage.';const jr=addRecs('other',d,uwSplit(ids,n,c));if(jr&&p>0)jr[0].pp=p;
     if(mn>0)S.sessions.push({id:uid(),d,type:'cars',title:'Jack Westin'+(p>0?': '+p+' passage'+(p===1?'':'s'):''),topic:'',min:mn,actual:mn,done:true,notes:''});
     S.view.addSrc='jw';closeSheet();refresh();toast(`Added Jack Westin ${c}/${n}`);return}
   if(id==='ankqf'){const er=$('#aqerr'),d=val('add-d'),g=x=>{const v=num(val(x));return v==null?'':Math.max(0,Math.round(v))},rv=g('aq-r'),ag=g('aq-a'),nw=g('aq-n');
