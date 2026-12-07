@@ -21,7 +21,7 @@ const num=v=>v===''||v==null||isNaN(+v)?null:+v;
 const LV=['Not started','Significant gap','Weak','Developing','Proficient','Mastered'];
 const SL=['Not started','Introduced','Learning','Developing','Proficient','Mastered'];
 const TAGS={gap:'Content gap',misread:'Misread question',calc:'Calculation',data:'Figure / data',time:'Timing',second:'Second-guessed'};
-const APP_V='2.4.0';
+const APP_V='2.5.0';
 const SRC={uw:'UWorld',aamc:'AAMC',other:'Other bank'};
 const W=src=>src==='aamc'?2:1;
 const TYPES={content:'Content review',uw:'UWorld block',anki:'Anki',cars:'CARS',aamc:'AAMC practice',fl:'Full-length exam',review:'Review',other:'Other'};
@@ -362,7 +362,7 @@ function pUWorld(M,A){
   return `<div class="statrow">
     <div><b>${A.uwN.toLocaleString()}</b><span>completed</span></div><div><b>${num(S.settings.uwBank)?Math.max(0,S.settings.uwBank-A.uwN).toLocaleString():'—'}</b><span>remaining</span></div>
     <div><b>${pct(A.uwN?A.uwC/A.uwN:null)}</b><span>accuracy</span></div><div><b>${A.uwC.toLocaleString()} / ${(A.uwN-A.uwC).toLocaleString()}</b><span>correct / incorrect</span></div><div><b>${A.flags}</b><span>flagged</span></div></div>
-  <div class="btns" style="margin:12px 0"><button class="btn" data-a="addOpen" data-v="uw">Paste test results</button><button class="btn ghost" data-a="log" data-src="uw">Log a block</button><button class="btn ghost" data-a="import" data-kind="uw">Import CSV / Excel</button>${S.lastImport?'<button class="btn ghost" data-a="undoImport">Undo last import</button>':''}</div>
+  <div class="btns" style="margin:12px 0"><button class="btn" data-a="addOpen" data-v="uw">Paste test results</button><button class="btn ghost" data-a="pdfOpen">Import PDFs</button><button class="btn ghost" data-a="log" data-src="uw">Log a block</button><button class="btn ghost" data-a="import" data-kind="uw">Import CSV / Excel</button>${S.lastImport?'<button class="btn ghost" data-a="undoImport">Undo last import</button>':''}</div>
   <section class="card"><h2>Accuracy over time <span class="lbl">(weekly)</span></h2>${S.records.some(r=>r.src==='uw')?'<div class="fig sm"><svg id="uwchart" aria-label="Weekly UWorld accuracy"></svg></div>':'<p class="empty">Log or import UWorld blocks to see your trend.</p>'}</section>
   <section class="card"><h2>Weakest subjects</h2>${sa.length?sa.map(x=>hbar(esc(x.b.name),x.acc,`${pct(x.acc)} · ${x.n}`,x.acc<.6?'bad':'')).join(''):'<p class="empty">No UWorld data yet.</p>'}</section>
   <section class="card"><h2>Weakest topics <span class="lbl">(5+ questions)</span></h2>${wt.length?wt.map(s=>hbar(`<button class="tlink" data-topic="${s.id}">${esc(s.t.name)}</button>`,s.uwC/s.uwN,`${pct(s.uwC/s.uwN)} · ${s.uwN}`,s.uwC/s.uwN<.6?'bad':'')).join(''):'<p class="empty">Not enough questions on any one topic yet.</p>'}</section>
@@ -485,7 +485,7 @@ function suggestFor(d){
 let sheet=null;
 function openSheet(mode,arg){sheet={mode,arg,state:{}};renderSheet();$('#sheet').scrollTop=0;$('#scrim').classList.add('on');$('#sheet').classList.add('on')}
 function closeSheet(){$('#scrim').classList.remove('on');$('#sheet').classList.remove('on');sheet=null;['tsvg'].forEach(id=>{if(CH.has(id)){CH.get(id).disconnect();CH.delete(id)}})}
-function renderSheet(){if(!sheet)return;const f={topic:shTopic,settings:shSettings,calc:shCalc,log:shLog,exam:shExam,session:shSession,suggest:shSuggest,import:shImport,ankiDay:shAnkiDay,ankiDeck:shAnkiDeck,ankiConnect:shAnkiConnect,onboard:shOnboard,uwpaste:shUwPaste,add:shAdd,gcal:shGcal}[sheet.mode];if(f)f(sheet.arg)}
+function renderSheet(){if(!sheet)return;const f={topic:shTopic,settings:shSettings,calc:shCalc,log:shLog,exam:shExam,session:shSession,suggest:shSuggest,import:shImport,ankiDay:shAnkiDay,ankiDeck:shAnkiDeck,ankiConnect:shAnkiConnect,onboard:shOnboard,uwpaste:shUwPaste,add:shAdd,uwpdf:shUwPdf,pack:shPack,gcal:shGcal}[sheet.mode];if(f)f(sheet.arg)}
 function shTopic(id){
   const s=stats(id),t=s.t,a=s.anki,p=priority(s),tagE=Object.entries(s.tags).sort((x,y)=>y[1]-x[1]),tmax=tagE.length?tagE[0][1]:1,sec=SECS.find(x=>x.id===t.sec);
   $('#sheet').innerHTML=head()+`
@@ -599,7 +599,7 @@ function shSettings(){const st=S.settings,lt=st.latest||{};
   <div class="btns">${S.sample?'<button class="btn warn" data-clear-sample>Remove sample data</button>':'<button class="btn ghost" data-load-sample>Load sample data</button>'}</div>
   <h3>Your data</h3>
   <p class="note">Saved automatically on this device (${saveOK.idb?'database':''}${saveOK.idb&&saveOK.ls?' + ':''}${saveOK.ls?'local storage':''}${!saveOK.idb&&!saveOK.ls?'storage is blocked here, so copy a backup':''})${persisted?', protected from automatic cleanup':''}. Back up weekly: data lives only on this device until accounts and sync are added.</p>
-  <div class="btns"><button class="btn ghost" data-a="exportFile">Download backup</button><button class="btn ghost" data-copy>Copy backup</button><button class="btn ghost" data-a="exportCSV">Download mastery table (CSV)</button></div>
+  <div class="btns"><button class="btn ghost" data-a="packOpen">Import update file</button><button class="btn ghost" data-a="exportFile">Download backup</button><button class="btn ghost" data-copy>Copy backup</button><button class="btn ghost" data-a="exportCSV">Download mastery table (CSV)</button></div>
   <h3>Restore</h3><label class="btn ghost filebtn">Choose backup file<input type="file" accept=".json,application/json" id="rfile" hidden></label>
   <textarea id="rs" placeholder="…or paste backup text here" aria-label="Restore JSON" style="margin-top:8px"></textarea><p class="err" id="rerr"></p>
   <div class="btns" style="margin-top:8px"><button class="btn ghost" data-restore>Restore pasted backup</button><button class="btn ghost" data-reset>Erase all data</button></div>
@@ -688,13 +688,20 @@ const UW_MAP={
   'separation techniques spectroscopy and analytical methods':ux('cp.organic-chemistry','separation-and-purification spectroscopy'),
   'mechanics and energy':ux('cp.physics','kinematics-and-vectors forces-and-newton-s-laws equilibrium-and-torque work-energy-and-power momentum'),
   'fluids':ux('cp.physics','fluids'),
+  'musculoskeletal system':ux('bb.organ-systems','musculoskeletal-system'),
+  'identity and social interaction':ux('ps.social-psychology','self-concept-and-identity social-perception-and-bias social-interaction social-influence socialization'),
+  'sensation perception and consciousness':ux('ps.psychology','sensation perception attention-and-consciousness psychoactive-drugs-and-addiction'),
+  'learning memory and cognition':ux('ps.psychology','learning memory cognition-language-and-intelligence'),
+  'motivation emotion attitudes personality and stress':ux('ps.psychology','motivation-and-attitudes emotion personality stress'),
+  'psychological disorders and treatment':ux('ps.psychology','psychological-disorders biological-bases-of-behavior'),
+  'demographics and social structure':ux('ps.sociology','sociological-theories social-institutions culture demographics social-stratification-and-inequality'),
   'electrostatics and circuits':ux('cp.physics','electrostatics circuits'),
   'light and sound':ux('cp.physics','sound light-and-em-radiation geometric-optics waves-and-periodic-motion'),
   'thermodynamics':ux('cp.physics','thermodynamics'),
   'atomic and nuclear phenomena':ux('cp.physics','atomic-and-nuclear-phenomena'),
 };
 function uwParse(text){
-  const flat=String(text||'').replace(/\b(name|total q|correct q|incorrect q|omitted q)\b/gi,' ').replace(/[ \t\r\n]+/g,' ');
+  const flat=String(text||'').replace(/about:blank(\s*\d+\s*\/\s*\d+)?/gi,' ').replace(/\d{1,3}\s*%\s*Correct\b/gi,' ').replace(/\d{1,2}\/\d{1,2}\/\d{2,4},?\s*\d{1,2}:\d{2}\s*[AP]M/gi,' ').replace(/\b(name|total q|correct q|incorrect q|omitted q)\b/gi,' ').replace(/[ \t\r\n]+/g,' ');
   const re=/([A-Za-z][A-Za-z0-9 ,&'’\/.\-]*?)\s+(\d+)\s+(\d+)\s*\(\s*\d+\s*%\s*\)\s+(\d+)\s*\(\s*\d+\s*%\s*\)(?:\s+(\d+)\s*\(\s*\d+\s*%\s*\))?/g;
   let rows=[],m;while((m=re.exec(flat)))rows.push({name:m[1].replace(/^.*\b(subjects|show|all|correct only|incorrect only|omitted only)\b[\s:]*/i,'').trim(),n:+m[2],c:+m[3]});
   if(!rows.length)String(text||'').split(/\r?\n/).forEach(l=>{const x=l.trim().match(/^(.*?[A-Za-z].*?)[\s,;\t]+(\d+)[\s,;\t]+(\d+)\s*$/);if(x)rows.push({name:x[1].replace(/[,;\t]+$/,'').trim(),n:+x[2],c:+x[3]})});
@@ -825,6 +832,49 @@ async function syncNow(manual){if(!syncOn()||SY.busy||!navigator.onLine&&!manual
   finally{SY.busy=false;const el=$('#savestate');if(el&&syncOn())el.textContent=SY.ok?'· synced':SY.ok===false?'· not synced':el.textContent;if(sheet&&sheet.mode==='settings')renderSheet()}}
 function syncSoon(){if(!syncOn())return;clearTimeout(SY.timer);SY.timer=setTimeout(()=>syncNow(false),4000)}
 
+/* ---------- UWorld PDF import: pick saved results PDFs; date comes from the filename (e.g. "30 Chem Phys 11.10.26.pdf") ---------- */
+let PDFJS=null;async function pdfLib(){if(!PDFJS){PDFJS=await import('./lib/pdf.min.mjs');PDFJS.GlobalWorkerOptions.workerSrc='./lib/pdf.worker.min.mjs'}return PDFJS}
+async function pdfText(file){const lib=await pdfLib(),doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;let t='';
+  for(let i=1;i<=doc.numPages;i++){const c=await (await doc.getPage(i)).getTextContent();t+=c.items.map(it=>it.str+(it.hasEOL?'\n':' ')).join('')+'\n'}return t}
+function fileDate(name){const m=String(name).match(/(\d{1,2})[.\-_ ](\d{1,2})[.\-_ ](\d{2,4})(?!\d)/);if(!m)return '';let [_,mo,da,y]=m;y=y.length===2?'20'+y:y;const d=`${y}-${mo.padStart(2,'0')}-${da.padStart(2,'0')}`;return isDate(d)&&d<=today()?d:''}
+const uwSig=(d,rows)=>'uwpaste|'+d+'|'+rows.map(r=>uwKey(r.name)+':'+r.n+':'+r.c).sort().join(',');
+function uwOld(through){return S.records.filter(r=>r.src==='uw'&&!r.pdf&&r.d<=through)}
+function shUwPdf(){const st=sheet.state,F=st.files||[];
+  let h=head('UWorld PDFs')+`<h2 class="tt">Import UWorld PDFs</h2><p class="note" style="margin-top:0">On a computer: on a block's results page, print › Save as PDF, named with the date (like <code>30 Chem Phys 12.08.26.pdf</code>). Then pick one or many PDFs here. Blocks already in the app are skipped automatically.</p>
+  <label class="btn" style="display:inline-flex">Choose PDFs<input type="file" id="pdffile" accept="application/pdf,.pdf" multiple hidden></label>
+  <p class="err">${esc(st.err||'')}</p>${st.msg?`<p class="note">${esc(st.msg)}</p>`:''}`;
+  if(F.length){let N=0,C=0,ok=0,unk=new Set();
+    h+=`<ul class="log">${F.map((f,i)=>{const dup=f.d&&S.seenQ[uwSig(f.d,f.rows)];f.rows.forEach(r=>{if(!resTopics(r.name,'uw').length)unk.add(r.name)});const n=f.rows.reduce((a,r)=>a+r.n,0),c=f.rows.reduce((a,r)=>a+r.c,0);
+      const use=!dup&&f.d&&f.rows.length;if(use){N+=n;C+=c;ok++}
+      return `<li><span><b>${esc(f.name)}</b><br><span class="note">${f.rows.length?`${c}/${n} · ${f.rows.length} categories`:'No results table found'}${dup?' · already in the app':''}</span></span><input type="date" data-pdfd="${i}" value="${f.d||''}" max="${today()}" aria-label="Date for ${esc(f.name)}" style="width:150px"></li>`}).join('')}</ul>`;
+    if(unk.size)h+=`<h3>Assign unmatched categories</h3>${[...unk].map(nm=>`<div class="field"><label>${esc(nm)}</label><select data-alias="${esc(normKey(nm))}"><option value="">Skip</option>${topicOptions('')}</select></div>`).join('')}`;
+    const lastD=F.map(f=>f.d).filter(Boolean).sort().pop(),old=lastD?uwOld(lastD):[],oldN=old.reduce((a,r)=>a+r.n,0);
+    if(old.length)h+=`<label class="ck" style="margin-top:10px"><input type="checkbox" id="pdfrep"${st.rep?' checked':''}> <span>These files are my full UWorld history through ${fmt(lastD)}. Replace the ${oldN} UWorld questions already logged up to that date (earlier estimates and manual entries).</span></label>`;
+    if(F.some(f=>!f.d))h+='<p class="err">Set a date for files without one in the name.</p>';
+    h+=`<p class="note">${ok} block${ok===1?'':'s'} to add: ${C}/${N} (${pct(N?C/N:null)}).</p><div class="btns"><button class="btn" data-a="pdfSave"${ok?'':' disabled'}>Add ${ok} block${ok===1?'':'s'}</button></div>`}
+  $('#sheet').innerHTML=h}
+function pdfSave(){const st=sheet.state,F=(st.files||[]).filter(f=>f.d&&f.rows.length&&!S.seenQ[uwSig(f.d,f.rows)]);if(!F.length)return;
+  const lastD=F.map(f=>f.d).sort().pop();let removed=0;if(st.rep){const old=new Set(uwOld(lastD).map(r=>r.id));removed=old.size;S.records=S.records.filter(r=>!old.has(r.id))}
+  const batch=uid();let n=0,c=0,k=0;F.sort((a,b)=>a.d<b.d?-1:1).forEach(f=>{const g={};f.rows.forEach(r=>{const ids=resTopics(r.name,'uw');if(!ids.length)return;uwSplit(ids,r.n,r.c).forEach(p=>{const x=g[p.t]||(g[p.t]={id:uid(),t:p.t,src:'uw',d:f.d,n:0,c:0,flag:0,tags:{},imp:batch,pdf:1});x.n+=p.n;x.c+=p.c})});
+    const recs=Object.values(g);S.records.push(...recs);recs.forEach(r=>{n+=r.n;c+=r.c;k++});S.seenQ[uwSig(f.d,f.rows)]=1});
+  if(!removed)S.lastImport={batch,kind:'uw',n:k,d:today()};else{S.lastImport=null;S.view.uwRepDone=1}
+  closeSheet();refresh();toast(`Added ${F.length} block${F.length===1?'':'s'} (${c}/${n})${removed?`, replaced ${removed} older entries`:''}`)}
+
+/* ---------- Update file: a .json Claude prepares from the MCAT Stats folder (records, exams, optional replace rule) ---------- */
+function shPack(){const st=sheet.state,P=st.pack;let h=head('Update file')+`<h2 class="tt">Import an update file</h2><p class="note" style="margin-top:0">For files Claude prepares from your MCAT Stats folder (they end in <code>.mcat-update.json</code>). Anything already in the app is skipped.</p>
+  <label class="btn" style="display:inline-flex">Choose file<input type="file" id="packfile" accept=".json,application/json" hidden></label><p class="err">${esc(st.err||'')}</p>`;
+  if(P){const nr=(P.records||[]).filter(r=>!S.records.some(x=>x.id===r.id)&&T[r.t]&&!(r.qk&&S.seenQ[r.qk])),ne=(P.exams||[]).filter(e=>!S.exams.some(x=>x.id===e.id)),old=P.replaceUw?uwOld(P.replaceUw).filter(r=>!(P.records||[]).some(x=>x.id===r.id)):[];
+    h+=`${P.note?`<p>${esc(P.note)}</p>`:''}<ul class="log"><li><span><b>${nr.length}</b> topic records to add (${nr.reduce((a,r)=>a+r.c,0)}/${nr.reduce((a,r)=>a+r.n,0)} questions)</span></li>
+      ${ne.map(e=>`<li><span><b>${esc(e.name)}</b> · ${fmt(e.d)} · ${e.total} (${e.cp}/${e.cars}/${e.bb}/${e.ps})</span></li>`).join('')}
+      ${old.length?`<li><span>Replaces <b>${old.reduce((a,r)=>a+r.n,0)}</b> older UWorld questions logged through ${fmt(P.replaceUw)} (the earlier estimate and manual entries), so nothing is counted twice.</span></li>`:''}</ul>
+      <div class="btns"><button class="btn" data-a="packSave"${nr.length||ne.length||old.length?'':' disabled'}>Import</button></div>`}
+  $('#sheet').innerHTML=h}
+function packSave(){const P=sheet.state.pack;if(!P)return;const ids=new Set((P.records||[]).map(r=>r.id));
+  if(P.replaceUw){const old=new Set(uwOld(P.replaceUw).filter(r=>!ids.has(r.id)).map(r=>r.id));S.records=S.records.filter(r=>!old.has(r.id))}
+  let n=0;(P.records||[]).forEach(r=>{if(T[r.t]&&!S.records.some(x=>x.id===r.id)&&!(r.qk&&S.seenQ[r.qk])){const{qk,...x}=r;S.records.push({flag:0,tags:{},...x});if(qk)S.seenQ[qk]=1;n++}});
+  (P.exams||[]).forEach(e=>{if(!S.exams.some(x=>x.id===e.id))S.exams.push(e)});(P.seen||[]).forEach(k=>{S.seenQ[k]=1});S.lastImport=null;
+  closeSheet();refresh();toast(`Update imported: ${n} records${(P.exams||[]).length?`, ${(P.exams||[]).length} exam`:''}`)}
+
 /* ---------- Google Calendar (read-only, via the user's own Apps Script web app) ---------- */
 const GC={busy:{},tried:{},err:''},GSCRIPT_URL='https://github.com/pehrman18-cpu/mcat/blob/main/gcal-script.gs';
 const STUDY_RE=/mcat|uworld|u-world|anki|aamc|cars|jack westin|kaplan|khan|full.?length|\bfl\s?\d|study|biochem|orgo|o-chem|physics|psych|soc\b|section bank|q-?pack/i;
@@ -938,7 +988,7 @@ const ACT={
   log:el=>openSheet('log',el.dataset.src),
   delRec:el=>{S.records=S.records.filter(x=>x.id!==el.dataset.id);refresh();toast('Session removed')},
   import:el=>openSheet('import',el.dataset.kind),
-  uwPaste:()=>openSheet('add','uw'),addOpen:el=>openSheet('add',el.dataset.v||''),addSave:()=>addSave(),
+  uwPaste:()=>openSheet('add','uw'),pdfOpen:()=>openSheet('uwpdf'),pdfSave:()=>pdfSave(),packOpen:()=>openSheet('pack'),packSave:()=>packSave(),addOpen:el=>openSheet('add',el.dataset.v||''),addSave:()=>addSave(),
   addTab:el=>{const st=sheet.state;st.src=el.dataset.v;st.text='';st.err='';S.view.addSrc=st.src;save();renderSheet()},syncNow:()=>syncNow(true),gcalSetup:()=>openSheet('gcal'),
   gToggle:el=>{const k=el.dataset.k;if(S.gdone[k])delete S.gdone[k];else S.gdone[k]=1;refresh()},
   gRefresh:()=>{gcalFetch(weekStart(PD||today()),true);toast('Refreshing calendar…')},
@@ -994,6 +1044,12 @@ document.addEventListener('input',e=>{const t=e.target;
 document.addEventListener('change',async e=>{const t=e.target;
   if(t.dataset.mat){const m=S.aamc.find(x=>x.id===t.dataset.mat);if(m){const v=t.value===''?'':Math.max(0,+t.value);m[t.dataset.k]=v;const d=num(m.done),tot=num(m.total),c=num(m.correct);if(tot!=null&&d!=null&&d>tot){m.done=tot;toast('Done can\'t exceed total')}if(c!=null&&d!=null&&c>d){m.correct=d;toast('Correct can\'t exceed done')}refresh()}return}
   if(t.id==='add-d'&&sheet&&sheet.state.src==='anki'){sheet.state.d=t.value;renderSheet();return}
+  if(t.id==='pdffile'){const st=sheet.state,fs=[...t.files];if(!fs.length)return;st.err='';st.msg='Reading '+fs.length+' PDF'+(fs.length===1?'':'s')+'…';renderSheet();
+    try{const out=[];for(const f of fs){out.push({name:f.name,d:fileDate(f.name),rows:uwParse(await pdfText(f))})}st.files=out.sort((a,b)=>(a.d||'')<(b.d||'')?-1:1);st.msg='';
+      if(st.rep==null){const lastD=st.files.map(f=>f.d).filter(Boolean).sort().pop();st.rep=!S.view.uwRepDone&&out.length>=5&&!!lastD&&uwOld(lastD).length>0}}catch(x){st.msg='';st.err='Couldn\'t read those PDFs: '+x.message}renderSheet();return}
+  if(t.dataset.pdfd!=null){const f=sheet.state.files[+t.dataset.pdfd];if(f){f.d=t.value;renderSheet()}return}
+  if(t.id==='pdfrep'){sheet.state.rep=t.checked;return}
+  if(t.id==='packfile'){const st=sheet.state,f=t.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o||o.type!=='mcat-update')throw new Error('Not an update file.');st.pack=o;st.err=''}catch(x){st.pack=null;st.err=x.message}renderSheet();return}
   if(t.id==='add-m'){sheet.state.mat=t.value;return}
   if(t.id==='jw-t'){sheet.state.jwt=t.value;S.view.jwt=t.value;save();$('#jw-topic').hidden=t.value!=='sci';return}
   if(t.id==='jw-tp'){sheet.state.jwtp=t.value;return}
