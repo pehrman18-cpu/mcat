@@ -174,3 +174,4 @@ code{font-size:13px;overflow-wrap:anywhere}
 .gdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
 ol.steps{padding-left:20px;margin:6px 0 12px}ol.steps li{margin:4px 0;line-height:1.4}
 .addbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}.addbar .btn{width:100%;white-space:nowrap}
+.checks2{display:grid;gap:6px;margin:6px 0 12px}.ck{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px}.ck input{width:20px;height:20px}

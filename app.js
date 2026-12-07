@@ -21,7 +21,7 @@ const num=v=>v===''||v==null||isNaN(+v)?null:+v;
 const LV=['Not started','Significant gap','Weak','Developing','Proficient','Mastered'];
 const SL=['Not started','Introduced','Learning','Developing','Proficient','Mastered'];
 const TAGS={gap:'Content gap',misread:'Misread question',calc:'Calculation',data:'Figure / data',time:'Timing',second:'Second-guessed'};
-const APP_V='2.3.1';
+const APP_V='2.4.0';
 const SRC={uw:'UWorld',aamc:'AAMC',other:'Other bank'};
 const W=src=>src==='aamc'?2:1;
 const TYPES={content:'Content review',uw:'UWorld block',anki:'Anki',cars:'CARS',aamc:'AAMC practice',fl:'Full-length exam',review:'Review',other:'Other'};
@@ -559,13 +559,6 @@ function shAnkiDeck(){const x=S.ankiDeck||{};
   $('#sheet').innerHTML=head('Anki')+`<h2 class="tt">Deck counts</h2><p class="note">From Anki's Browse screen or Stats › Card Counts.</p>
   <form class="form" id="ankkf"><div class="fgrid">${[['kt','Total cards','total'],['knw','New (unseen)','newC'],['ky','Young','young'],['km','Mature','mature'],['ks','Suspended','suspended']].map(([i,l,k])=>field(i,l,x[k]??'','number','min="0" inputmode="numeric"')).join('')}</div>
   <p class="err" id="kkerr"></p><div class="btns"><button class="btn" type="submit">Save</button></div></form>`}
-function shAnkiConnect(){const st=sheet.state;
-  $('#sheet').innerHTML=head('AnkiConnect')+`<h2 class="tt">Sync from Anki (desktop)</h2>
-  <p>Reads your cards straight from Anki on a computer and maps them to topics by tag. Doesn't work on iPhone, and doesn't work inside the claude.ai preview. Use the hosted app in Chrome, Edge or Firefox.</p>
-  <details class="howto"><summary>One-time setup</summary><ol><li>In Anki: Tools › Add-ons › Get Add-ons, code <b>2055492159</b> (AnkiConnect). Restart Anki.</li><li>Tools › Add-ons › AnkiConnect › Config: add this app's address (<code>${esc(location.origin)}</code>) to <code>webCorsOriginList</code>. Restart Anki.</li><li>Keep Anki open, then sync here.</li></ol></details>
-  ${field('acq','Which cards',st.q||'deck:*MCAT*','text','placeholder="Anki search, e.g. deck:AnKing* or tag:#AK_MCAT*"')}
-  <p class="err" id="acerr">${esc(st.err||'')}</p><p class="note" id="acmsg">${esc(st.msg||'')}</p>
-  <div class="btns"><button class="btn" data-a="runAnkiConnect">Sync now</button></div>`}
 function shCalc(){
   $('#sheet').innerHTML=head()+`<h2 class="tt">How mastery is calculated</h2><div class="calc">
   <p><b>Every resource feeds one topic record.</b> UWorld blocks, AAMC sets, other question banks and Anki stats are all saved against the same topic, so they combine in one place.</p>
@@ -868,20 +861,57 @@ function shGcal(){const st=S.settings,s=sheet.state;if(s.key==null)s.key=st.gcal
   <div class="btns"><button class="btn" type="submit">Save and test</button><button class="btn ghost" type="button" data-a="gCopy">Copy script</button>${st.gcalUrl?'<button class="btn ghost warn" type="button" data-a="gDisconnect">Disconnect</button>':''}</div></form>
   <p class="note">Events colored Grape, or with study words in the title (MCAT, UWorld, Anki, CARS…), count toward your daily study goal when you check them off. Anyone with both the URL and the phrase could see event titles and times, so keep them private.</p>`}
 
-/* ---------- AnkiConnect ---------- */
+/* ---------- AnkiConnect: chosen decks only, topic mapping you approve, true retention from review history ---------- */
 async function ac(action,params={}){const r=await fetch('http://127.0.0.1:8765',{method:'POST',body:JSON.stringify({action,version:6,params})});const j=await r.json();if(j.error)throw new Error(j.error);return j.result}
-async function ankiConnectSync(query){
-  const ids=await ac('findCards',{query});if(!ids.length)throw new Error('No cards matched that search.');
+const akClean=s=>String(s||'').replace(/^#+/,'').replace(/[_]+/g,' ').replace(/#/g,'').trim();
+const akIdSeg=s=>/^\d+$/.test(s)||/^(uworld|uw|kaplan|aamc|q?id|anking|ak mcat.*|mcat|captain ?hook.*|milesdown.*|jack ?sparrow.*|pankow.*|v\d+)$/i.test(akClean(s));
+function akLabelFromPath(p){const seg=p.split('::').map(akClean).filter(s=>s&&!akIdSeg(s));return seg.slice(-2).join(' › ')}
+function akGroup(c,root,tags){ // the most specific subdeck if the deck has subdecks, else the best content tag
+  const sub=c.deckName.length>root.length?c.deckName.slice(root.length+2):'';
+  if(sub){const l=akLabelFromPath(sub);if(l)return l}
+  let best='',bestT=null;for(const tg of tags){const l=akLabelFromPath(tg);if(!l)continue;const t=matchTopic(l.replace(' › ',' '));if(t&&!bestT){best=l;bestT=t}else if(!best)best=l}
+  return best||'(no subdeck or tag)'}
+let AKNAMES=null;function akByName(seg){if(!AKNAMES){AKNAMES={};const cnt={};TOPICS.forEach(t=>{const k=normKey(t.name);cnt[k]=(cnt[k]||0)+1;AKNAMES[k]=t.id});Object.keys(cnt).forEach(k=>{if(cnt[k]>1)delete AKNAMES[k]})}
+  const k=normKey(seg.replace(/^(ch(apter)?\s*)?\d+[\s.:-]*/i,''));return AKNAMES[k]||AKNAMES[k.replace(/s$/,'')]||AKNAMES[k+'s']||null}
+function akTopic(label){const a=S.aliases['ak:'+normKey(label)];if(a==='-')return null;if(a&&T[a])return a;const last=label.split(' › ').pop();return akByName(last)||matchTopic(label.replace(' › ',' '))}
+async function ankiFetch(decks){
+  const query=decks.map(d=>`deck:"${d.replace(/"/g,'\\"')}"`).join(' OR ');
+  const ids=await ac('findCards',{query});if(!ids.length)throw new Error('No cards in those decks.');
   const cards=[];for(let i=0;i<ids.length;i+=500)cards.push(...await ac('cardsInfo',{cards:ids.slice(i,i+500)}));
   const nids=[...new Set(cards.map(c=>c.note))],tags={};for(let i=0;i<nids.length;i+=500)(await ac('notesInfo',{notes:nids.slice(i,i+500)})).forEach(n=>{tags[n.noteId]=n.tags||[]});
-  const per={};let mapped=0;const deck={total:cards.length,newC:0,young:0,mature:0,suspended:0,d:today()};
-  cards.forEach(c=>{if(c.queue===-1)deck.suspended++;if(c.type===0)deck.newC++;else if(c.interval>=21)deck.mature++;else deck.young++;
-    let t=null;for(const tg of tags[c.note]||[]){t=matchTopic(tg.replace(/::|_/g,' '));if(t)break}if(!t)return;mapped++;
-    const a=per[t]||(per[t]={cards:0,mature:0,suspended:0,reviews:0,lapses:0});a.cards++;if(c.interval>=21)a.mature++;if(c.queue===-1)a.suspended++;a.reviews+=c.reps||0;a.lapses+=c.lapses||0});
-  Object.entries(per).forEach(([t,a])=>{S.anki[t]={cards:a.cards,mature:a.mature,suspended:a.suspended,reviews:a.reviews,ret:a.reviews?Math.max(0,+(1-a.lapses/a.reviews).toFixed(2)):null,src:'ankiconnect',d:today()}});
-  S.ankiDeck=deck;
-  try{const byDay=await ac('getNumCardsReviewedByDay');byDay.slice(0,30).forEach(([d,n])=>{const k=toDate(d);if(!k)return;const e=S.ankiDaily.find(x=>x.d===k);if(e)e.reviews=n;else S.ankiDaily.push({d:k,reviews:n,newCards:'',again:'',hard:'',good:'',easy:''})})}catch(e){}
-  return `Synced ${cards.length.toLocaleString()} cards; ${mapped.toLocaleString()} mapped to ${Object.keys(per).length} topics by tag.`}
+  const revs={};for(let i=0;i<ids.length;i+=500)Object.assign(revs,await ac('getReviewsOfCards',{cards:ids.slice(i,i+500).map(String)}));
+  const rootOf=dn=>decks.filter(d=>dn===d||dn.startsWith(d+'::')).sort((a,b)=>b.length-a.length)[0]||dn.split('::')[0];
+  return cards.map(c=>{const root=rootOf(c.deckName);return {id:c.cardId,root,deck:c.deckName,type:c.type,queue:c.queue,ivl:c.interval,reps:c.reps||0,lapses:c.lapses||0,g:akGroup(c,root,tags[c.note]||[]),rv:(revs[String(c.cardId)]||[]).map(r=>[r.id,r.ease,r.type])}})}
+function akGroups(cards){const g={};cards.forEach(c=>{const x=g[c.g]||(g[c.g]={label:c.g,n:0,roots:new Set()});x.n++;x.roots.add(c.root)});return Object.values(g).sort((a,b)=>b.n-a.n)}
+function akApply(cards,decks){const per={},cut=Date.now()-90*864e5,since=addDays(today(),-29),day={};let mapped=0;const deck={total:cards.length,newC:0,young:0,mature:0,suspended:0,d:today(),decks:{}};
+  cards.forEach(c=>{const dk=deck.decks[c.root]||(deck.decks[c.root]={total:0,newC:0,young:0,mature:0,suspended:0});
+    const st=c.queue===-1?'suspended':c.type===0?'newC':c.ivl>=21?'mature':'young';deck[st]++;dk[st]++;dk.total++;
+    let first=null;c.rv.forEach(([ts,ease,ty])=>{if(first==null||ts<first[0])first=[ts,ty];const d=iso(new Date(ts));if(d<since)return;const x=day[d]||(day[d]={reviews:0,again:0,newCards:0});x.reviews++;if(ease===1)x.again++});
+    if(first&&first[1]===0){const d=iso(new Date(first[0]));if(d>=since)(day[d]||(day[d]={reviews:0,again:0,newCards:0})).newCards++}
+    const t=akTopic(c.g);if(!t)return;mapped++;const a=per[t]||(per[t]={cards:0,mature:0,suspended:0,reviews:0,lapses:0,rN:0,rP:0});a.cards++;if(c.ivl>=21)a.mature++;if(c.queue===-1)a.suspended++;a.reviews+=c.reps;a.lapses+=c.lapses;
+    c.rv.forEach(([ts,ease,ty])=>{if(ty===1&&ts>=cut){a.rN++;if(ease>1)a.rP++}})});
+  S.anki={};Object.entries(per).forEach(([t,a])=>{S.anki[t]={cards:a.cards,mature:a.mature,suspended:a.suspended,reviews:a.reviews,recent:a.rN,ret:a.rN>=10?+(a.rP/a.rN).toFixed(2):a.reviews?Math.max(0,+(1-a.lapses/a.reviews).toFixed(2)):null,src:'ankiconnect',d:today()}});
+  S.ankiDeck=deck;for(let k=0;k<30;k++){const d=addDays(today(),-k),x=day[d]||{reviews:0,again:0,newCards:0};const e=S.ankiDaily.find(a=>a.d===d);if(e)Object.assign(e,x);else if(x.reviews)S.ankiDaily.push({d,...x,hard:'',good:'',easy:''})}
+  S.settings.ankiDecks=decks;return {mapped,topics:Object.keys(per).length}}
+function shAnkiConnect(){const st=sheet.state,sel=st.sel||S.settings.ankiDecks||[];st.sel=sel;
+  let h=head('AnkiConnect')+`<h2 class="tt">Sync from Anki (computer)</h2>
+  <p class="note" style="margin-top:0">Reads your chosen decks from Anki on this computer. Results sync to your phone. Needs Anki open with AnkiConnect, in Chrome.</p>
+  <details class="howto"><summary>One-time setup</summary><ol><li>Anki: Tools › Add-ons › Get Add-ons, code <b>2055492159</b>. Restart Anki.</li><li>AnkiConnect › Config: add <code>${esc(location.origin)}</code> to <code>webCorsOriginList</code>. Restart Anki.</li></ol></details>
+  <p class="err">${esc(st.err||'')}</p>${st.msg?`<p class="note">${esc(st.msg)}</p>`:''}`;
+  if(!st.decks)h+=`<div class="btns">${sel.length?`<button class="btn" data-a="akQuick">Sync ${sel.length} saved deck${sel.length===1?'':'s'}</button><button class="btn ghost" data-a="akDecks">Change decks</button>`:'<button class="btn" data-a="akDecks">Choose decks</button>'}</div>${sel.length?`<p class="note">Saved: ${sel.map(esc).join(', ')}</p>`:''}`;
+  else if(!st.cards){h+=`<h3>Which decks should the app track?</h3><div class="checks2">${st.decks.map((d,i)=>`<label class="ck"><input type="checkbox" data-akdeck="${i}"${sel.includes(d)?' checked':''}> ${esc(d)}</label>`).join('')}</div>
+    <div class="btns"><button class="btn" data-a="akFetch">Read these decks</button></div>`}
+  else{const gs=akGroups(st.cards),un=gs.filter(g=>!akTopic(g.label)),ma=gs.filter(g=>akTopic(g.label)),mc=ma.reduce((a,g)=>a+g.n,0),tot=st.cards.length;
+    const D={};st.cards.forEach(c=>{const x=D[c.root]||(D[c.root]={n:0,seen:0,m:0});x.n++;if(c.type!==0)x.seen++;if(c.ivl>=21)x.m++});
+    h+=`<ul class="log">${Object.entries(D).map(([d,x])=>`<li><span><b>${esc(d)}</b><br><span class="note">${x.n.toLocaleString()} cards · ${x.seen.toLocaleString()} seen (${pct(x.seen/x.n)}) · ${x.m.toLocaleString()} mature</span></span></li>`).join('')}</ul>
+    <p class="note"><b>${pct(mc/tot)}</b> of cards matched to topics (${mc.toLocaleString()} of ${tot.toLocaleString()}). Only matched cards feed topic mastery; review counts and retention by day use every card in these decks.</p>
+    ${un.length?`<h3>Not matched yet (${un.length})</h3><p class="note" style="margin-top:0">Biggest groups first. Pick a topic, or "Don't count". Choices are remembered.</p>${un.slice(0,40).map(g=>akSel(g)).join('')}${un.length>40?`<p class="note">${un.length-40} smaller groups not shown.</p>`:''}`:''}
+    <details class="howto"><summary>Matched groups (${ma.length})</summary>${ma.map(g=>akSel(g)).join('')}</details>
+    <div class="btns"><button class="btn" data-a="akSave">Save to app</button><button class="btn ghost" data-a="akBack">Change decks</button></div>`}
+  $('#sheet').innerHTML=h}
+function akSel(g){const k='ak:'+normKey(g.label),a=S.aliases[k],t=akTopic(g.label);
+  return `<div class="field"><label>${esc(g.label)} <span class="note">· ${g.n} card${g.n===1?'':'s'}</span></label><select data-alias="${esc(k)}"><option value="">${t&&!a?'Auto: '+esc(T[t].name):'Choose topic…'}</option><option value="-"${a==='-'?' selected':''}>Don't count</option>${topicOptions(a&&T[a]?a:'')}</select></div>`}
+const AKERR=e=>/fetch|network|load/i.test(e.message)?'Couldn\'t reach Anki. Open Anki on this computer (AnkiConnect installed, this site in webCorsOriginList), and use Chrome.':'Anki said: '+e.message;
 
 /* ---------- routing + render ---------- */
 const VIEWS=['dashboard','content','practice','analytics','planner'];let view=null;
@@ -921,8 +951,12 @@ const ACT={
   delExam:el=>{S.exams=S.exams.filter(x=>x.id!==el.dataset.id);closeSheet();refresh();toast('Exam deleted')},
   delMat:el=>{S.aamc=S.aamc.filter(m=>m.id!==el.dataset.id);refresh()},
   ankiDay:()=>openSheet('ankiDay'),ankiDeck:()=>openSheet('ankiDeck'),ankiConnect:()=>openSheet('ankiConnect'),
-  runAnkiConnect:async el=>{const q=val('acq')||'deck:*';sheet.state.q=q;sheet.state.err='';sheet.state.msg='Connecting to Anki…';renderSheet();
-    try{sheet.state.msg=await ankiConnectSync(q);refresh()}catch(e){sheet.state.msg='';sheet.state.err=/fetch|network|load/i.test(e.message)?'Couldn\'t reach Anki. Is Anki open with AnkiConnect installed, and this site in webCorsOriginList? (Not possible on iPhone or inside the claude.ai preview.)':'Anki said: '+e.message;renderSheet()}},
+  akDecks:async()=>{const st=sheet.state;st.err='';st.msg='Connecting to Anki…';renderSheet();try{const all=await ac('deckNames');st.decks=all.filter(d=>!d.includes('::')).sort();st.msg='';renderSheet()}catch(e){st.msg='';st.err=AKERR(e);renderSheet()}},
+  akFetch:async()=>{const st=sheet.state;st.sel=$$('[data-akdeck]').filter(c=>c.checked).map(c=>st.decks[+c.dataset.akdeck]);if(!st.sel.length){st.err='Pick at least one deck.';return renderSheet()}
+    st.err='';st.msg='Reading cards and review history… (a few seconds for big decks)';renderSheet();try{st.cards=await ankiFetch(st.sel);st.msg='';renderSheet()}catch(e){st.msg='';st.err=AKERR(e);renderSheet()}},
+  akQuick:async()=>{const st=sheet.state;st.decks=st.sel.slice();st.err='';st.msg='Reading cards and review history… (a few seconds for big decks)';renderSheet();try{st.cards=await ankiFetch(st.sel);st.msg='';renderSheet()}catch(e){st.msg='';st.decks=null;st.err=AKERR(e);renderSheet()}},
+  akBack:async()=>{const st=sheet.state;st.cards=null;st.decks=null;await ACT.akDecks()},
+  akSave:()=>{const st=sheet.state,r=akApply(st.cards,st.sel);closeSheet();refresh();toast(`Anki saved: ${r.mapped.toLocaleString()} cards across ${r.topics} topics`)},
   exportFile:()=>{download(`mcat-backup-${today()}.json`,JSON.stringify(S),'application/json');toast('Backup downloaded (if your browser allows downloads here)')},
   exportCSV:()=>{const M=all(),rows=[['Section','Subject','Topic','Overall','Evidence','Self (0-5)','Questions','Weighted accuracy','UWorld Qs','UWorld acc','AAMC Qs','AAMC acc','Anki cards','Anki retention','Last studied']];
     TOPICS.forEach(t=>{const s=M[t.id];rows.push([t.secShort,t.subj,t.name,LV[s.lvl],s.ev?LV[s.ev]:'Insufficient data',s.self,s.qN,s.acc!=null?Math.round(s.acc*100)+'%':'',s.uwN,s.uwN?Math.round(s.uwC/s.uwN*100)+'%':'',s.aaN,s.aaN?Math.round(s.aaC/s.aaN*100)+'%':'',s.anki?s.anki.cards:'',s.anki&&s.anki.ret!=null?Math.round(s.anki.ret*100)+'%':'',s.last||''])});
