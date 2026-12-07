@@ -21,7 +21,7 @@ const num=v=>v===''||v==null||isNaN(+v)?null:+v;
 const LV=['Not started','Significant gap','Weak','Developing','Proficient','Mastered'];
 const SL=['Not started','Introduced','Learning','Developing','Proficient','Mastered'];
 const TAGS={gap:'Content gap',misread:'Misread question',calc:'Calculation',data:'Figure / data',time:'Timing',second:'Second-guessed'};
-const APP_V='3.1.1';
+const APP_V='3.1.2';
 const SRC={uw:'UWorld',aamc:'AAMC',other:'Other bank'};
 const W=src=>src==='aamc'?2:1;
 const TYPES={content:'Content review',uw:'UWorld block',anki:'Anki',cars:'CARS',aamc:'AAMC practice',fl:'Full-length exam',review:'Review',other:'Other'};
@@ -79,8 +79,16 @@ async function load(){
   try{if(navigator.storage&&navigator.storage.persist)persisted=await navigator.storage.persist()}catch(e){}
 }
 function save(){dirty=true;S.savedAt=Date.now();clearTimeout(saveT);saveT=setTimeout(flush,250);if(typeof syncSoon==='function')syncSoon()}
-async function flush(){const txt=JSON.stringify(S);try{localStorage.setItem(LSKEY,txt);saveOK.ls=true}catch(e){saveOK.ls=false}
+/* several open tabs: whoever saves tells the others, and they reload instead of writing an old copy back */
+const TAB=Math.random().toString(36).slice(2);let BC=null;try{BC=new BroadcastChannel('mcat-state')}catch(e){}
+const storedAt=()=>{try{const t=localStorage.getItem(LSKEY);if(!t)return 0;const m=t.match(/"savedAt":(\d+)/);return m?+m[1]:0}catch(e){return 0}};
+async function reloadState(){let a=IDB.db?await IDB.get('state'):null,b=null;try{b=JSON.parse(localStorage.getItem(LSKEY)||'null')}catch(e){}
+  const o=a&&b?((a.savedAt||0)>=(b.savedAt||0)?a:b):(a||b);if(o&&(o.savedAt||0)>(S.savedAt||0)){clearTimeout(saveT);saveT=null;S=normalize(o);dirty=false;if(typeof render==='function')render();if(sheet&&typeof renderSheet==='function'&&!/^(ankiConnect|add|uwpdf|pack)$/.test(sheet.mode))renderSheet()}}
+if(BC)BC.onmessage=e=>{if(e.data&&e.data.tab!==TAB&&(e.data.at||0)>(S.savedAt||0))reloadState()};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&storedAt()>(S.savedAt||0))reloadState()});
+async function flush(){if(storedAt()>(S.savedAt||0)){return reloadState()}const txt=JSON.stringify(S);try{localStorage.setItem(LSKEY,txt);saveOK.ls=true}catch(e){saveOK.ls=false}
   if(IDB.db)saveOK.idb=await IDB.put('state',JSON.parse(txt));
+  try{BC&&BC.postMessage({tab:TAB,at:S.savedAt})}catch(e){}
   const el=$('#savestate');if(el)el.textContent=saveOK.ls||saveOK.idb?'· saved':'· not saved';}
 window.addEventListener('pagehide',()=>{if(saveT){clearTimeout(saveT);try{localStorage.setItem(LSKEY,JSON.stringify(S))}catch(e){}}});
 
@@ -817,7 +825,7 @@ function applyItem(k,v){const i=k.indexOf(':'),p=k.slice(0,i),id=k.slice(i+1);
 function removeItem(k){const i=k.indexOf(':'),p=k.slice(0,i),id=k.slice(i+1);
   if(p==='r')S.records=S.records.filter(r=>r.id!==id);else if(p==='e')S.exams=S.exams.filter(x=>x.id!==id);else if(p==='a')delete S.anki[id];else if(p==='d')S.ankiDaily=S.ankiDaily.filter(x=>x.d!==id)}
 const sUrl=extra=>{const u=S.settings.gcalUrl;return u+(u.includes('?')?'&':'?')+'key='+encodeURIComponent(S.settings.gcalKey)+extra};
-async function syncNow(manual){if(!syncOn()||SY.busy||!navigator.onLine&&!manual)return;SY.busy=true;const Y=S.sync;
+async function syncNow(manual){if(!syncOn()||SY.busy||!navigator.onLine&&!manual)return;if(storedAt()>(S.savedAt||0))await reloadState();if(document.visibilityState==='hidden'&&!manual)return;SY.busy=true;const Y=S.sync;
   try{// pull first so we don't send back what we just received
     const r=await fetch(sUrl('&action=pull&dev='+encodeURIComponent(Y.dev)+'&since='+Y.since));const t=await r.text();let j;try{j=JSON.parse(t)}catch(e){throw new Error('OLD')}
     if(j.error)throw new Error(/date range|wrong/i.test(j.error)&&!/phrase/i.test(j.error)?'OLD':j.error);
