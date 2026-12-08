@@ -21,7 +21,7 @@ const num=v=>v===''||v==null||isNaN(+v)?null:+v;
 const LV=['Not started','Significant gap','Weak','Developing','Proficient','Mastered'];
 const SL=['Not started','Introduced','Learning','Developing','Proficient','Mastered'];
 const TAGS={gap:'Content gap',misread:'Misread question',calc:'Calculation',data:'Figure / data',time:'Timing',second:'Second-guessed'};
-const APP_V='3.2.0';
+const APP_V='3.2.1';
 const SRC={uw:'UWorld',aamc:'AAMC',other:'Other bank'};
 const W=src=>src==='aamc'?2:1;
 const TYPES={content:'Content review',uw:'UWorld block',anki:'Anki',cars:'CARS',aamc:'AAMC practice',fl:'Full-length exam',review:'Review',other:'Other'};
@@ -1021,7 +1021,7 @@ function akGroupTopic(g){const a=S.aliases['ak:'+normKey(g.label)];if(a==='-')re
 function akApply(cards,decks){const per={},cut=Date.now()-90*864e5,since=addDays(today(),-29),day={};let mapped=0;const deck={total:cards.length,newC:0,young:0,mature:0,suspended:0,d:today(),decks:{}};
   cards.forEach(c=>{const dk=deck.decks[c.root]||(deck.decks[c.root]={total:0,newC:0,young:0,mature:0,suspended:0});
     const st=c.queue===-1?'suspended':c.type===0?'newC':c.ivl>=21?'mature':'young';deck[st]++;dk[st]++;dk.total++;
-    let first=null;c.rv.forEach(([ts,ease,ty])=>{if(ty!==4&&(first==null||ts<first[0]))first=[ts,ty];const d=iso(new Date(ts));if(d<since)return;const x=day[d]||(day[d]={reviews:0,again:0,newCards:0});x.reviews++;if(ease===1)x.again++});
+    let first=null;c.rv.forEach(([ts,ease,ty])=>{if(ty!==4&&(first==null||ts<first[0]))first=[ts,ty];const d=iso(new Date(ts));if(d<since||ty===4)return;const x=day[d]||(day[d]={reviews:0,again:0,newCards:0});x.reviews++;if(ease===1)x.again++});
     if(first){const d=iso(new Date(first[0]));if(d>=since)(day[d]||(day[d]={reviews:0,again:0,newCards:0})).newCards++}
     const t=akTopicOf(c);if(!t)return;mapped++;const a=per[t]||(per[t]={cards:0,mature:0,suspended:0,reviews:0,lapses:0,rN:0,rP:0});a.cards++;if(c.ivl>=21)a.mature++;if(c.queue===-1)a.suspended++;a.reviews+=c.reps;a.lapses+=c.lapses;
     c.rv.forEach(([ts,ease,ty])=>{if(ty===1&&ts>=cut){a.rN++;if(ease>1)a.rP++}})});
