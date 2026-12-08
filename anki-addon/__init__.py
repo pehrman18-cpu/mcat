@@ -1,14 +1,16 @@
-"""MCAT Tracker Live Sync: sends your daily Anki counts (reviews, Again, new cards) for the decks you
-choose to your MCAT Mastery Tracker, through the same Google Apps Script the tracker already uses.
-Only daily counts leave Anki: no card text, no deck contents."""
-import json, threading, urllib.request
+"""MCAT Tracker Live Sync: sends your Anki progress for the decks you choose to your MCAT Mastery Tracker,
+through the same Google Apps Script the tracker already uses: daily counts (reviews, Again, new cards),
+per-topic stats (cards, mature, retention) and deck totals. No card text leaves Anki.
+Topic assignments come from _mcat_tracker_map.json, which the tracker writes into Anki's media folder
+whenever it syncs with Anki on your computer."""
+import json, os, threading, time, urllib.request
 from datetime import datetime
 
 from aqt import mw, gui_hooks
 from aqt.qt import QTimer
 
 ADDON = __name__
-_last_sent = {}          # date -> stats already sent this session
+_last_sent = {}          # sync key -> value already sent this session
 _timer = None
 DEBOUNCE_MS = 3 * 60 * 1000   # while studying: at most one send every 3 minutes
 
@@ -66,16 +68,83 @@ def compute(db, dids, days=7, now=None):
     return out
 
 
-def push(days=2, force=False):
+def topic_stats(db, dids, cmap, deck_names, now_ms=None):
+    """Per-topic stats in the tracker's format, plus deck totals. cmap: {"topics": [...], "cards": {cid: idx}}."""
+    if not dids:
+        return {}, None
+    ds = ",".join(str(int(i)) for i in dids)
+    cards = db.all(f"select id, ivl, queue, type, reps, lapses, did, odid from cards where did in ({ds}) or odid in ({ds})")
+    cut = (now_ms or int(time.time() * 1000)) - 90 * 86400 * 1000
+    rec = {cid: (n, p) for cid, n, p in db.all(
+        f"select r.cid, count(*), sum(case when r.ease > 1 then 1 else 0 end) from revlog r join cards c on c.id = r.cid "
+        f"where r.type = 1 and r.id >= ? and (c.did in ({ds}) or c.odid in ({ds})) group by r.cid", cut)}
+    topics, idx = cmap.get("topics") or [], cmap.get("cards") or {}
+    per, deck = {}, {"total": 0, "newC": 0, "young": 0, "mature": 0, "suspended": 0, "d": time.strftime("%Y-%m-%d"), "decks": {}}
+    for cid, ivl, queue, ctype, reps, lapses, did, odid in cards:
+        root = deck_names.get(odid or did, "Other")
+        dk = deck["decks"].setdefault(root, {"total": 0, "newC": 0, "young": 0, "mature": 0, "suspended": 0})
+        st = "suspended" if queue == -1 else "newC" if ctype == 0 else "mature" if ivl >= 21 else "young"
+        for x in (deck, dk):
+            x[st] += 1
+            x["total"] += 1
+        i = idx.get(str(cid))
+        if i is None or i >= len(topics):
+            continue
+        a = per.setdefault(topics[i], {"cards": 0, "mature": 0, "suspended": 0, "reviews": 0, "lapses": 0, "rN": 0, "rP": 0})
+        a["cards"] += 1
+        a["mature"] += 1 if ivl >= 21 else 0
+        a["suspended"] += 1 if queue == -1 else 0
+        a["reviews"] += reps or 0
+        a["lapses"] += lapses or 0
+        n, p = rec.get(cid, (0, 0))
+        a["rN"] += n
+        a["rP"] += p or 0
+    out = {}
+    for t, a in per.items():
+        ret = round(a["rP"] / a["rN"], 2) if a["rN"] >= 10 else (max(0, round(1 - a["lapses"] / a["reviews"], 2)) if a["reviews"] else None)
+        out[t] = {"cards": a["cards"], "mature": a["mature"], "suspended": a["suspended"], "reviews": a["reviews"],
+                  "recent": a["rN"], "ret": ret, "src": "ankiconnect", "d": time.strftime("%Y-%m-%d")}
+    return out, deck
+
+
+def _load_map(col):
+    try:
+        with open(os.path.join(col.media.dir(), "_mcat_tracker_map.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def _root_names(col, names):
+    roots = {}
+    for name in names:
+        d = col.decks.by_name(name)
+        if not d:
+            continue
+        roots[d["id"]] = name
+        for _, child_id in col.decks.children(d["id"]):
+            roots[child_id] = name
+    return roots
+
+
+def push(days=2, force=False, topics=False):
     c = _cfg()
     url, key, decks = (c.get("web_app_url") or "").strip(), (c.get("secret_phrase") or "").strip(), c.get("decks") or []
     if not url or not key or not decks or not mw.col:
         return
-    stats = compute(mw.col.db, _deck_ids(mw.col, decks), days=days)
-    changed = {d: v for d, v in stats.items() if force or _last_sent.get(d) != v}
+    dids = _deck_ids(mw.col, decks)
+    items = {f"d:{d}": v for d, v in compute(mw.col.db, dids, days=days).items()}
+    if topics:
+        cmap = _load_map(mw.col)
+        if cmap:
+            per, deck = topic_stats(mw.col.db, dids, cmap, _root_names(mw.col, decks))
+            items.update({f"a:{t}": v for t, v in per.items()})
+            if deck:
+                items["k:deck"] = deck
+    changed = {k: v for k, v in items.items() if force or _last_sent.get(k) != v}
     if not changed:
         return
-    body = json.dumps({"key": key, "dev": "anki-addon", "set": {f"d:{d}": v for d, v in changed.items()}, "del": []}).encode()
+    body = json.dumps({"key": key, "dev": "anki-addon", "set": changed, "del": []}).encode()
 
     def send():
         try:
@@ -102,10 +171,10 @@ def _debounced(*_args):
 
 def _state_changed(new_state, old_state):
     if old_state == "review" and new_state != "review":   # finished or paused a study session
-        push()
+        push(topics=True)
 
 
 gui_hooks.reviewer_did_answer_card.append(lambda *a: _debounced())
 gui_hooks.state_did_change.append(_state_changed)
-gui_hooks.sync_did_finish.append(lambda: push(days=7))           # picks up reviews done on your phone
-gui_hooks.profile_did_open.append(lambda: QTimer.singleShot(5000, lambda: push(days=7)))
+gui_hooks.sync_did_finish.append(lambda: push(days=7, topics=True))   # picks up reviews done on your phone
+gui_hooks.profile_did_open.append(lambda: QTimer.singleShot(5000, lambda: push(days=7, topics=True)))

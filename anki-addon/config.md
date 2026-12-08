@@ -4,4 +4,4 @@
 - `secret_phrase`: the same secret phrase as in the tracker.
 - `decks`: the decks to count (subdecks included).
 
-Sends daily counts only (reviews, Again, new cards) when you finish studying, every few minutes while you study, and after each AnkiWeb sync. No card content leaves Anki.
+Sends daily counts (reviews, Again, new cards) every few minutes while you study; when you finish a session or sync with AnkiWeb it also sends per-topic stats and deck totals. Topic assignments come from a small file the tracker writes into Anki whenever it syncs on your computer. No card content leaves Anki.

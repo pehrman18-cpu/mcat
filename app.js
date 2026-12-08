@@ -21,7 +21,7 @@ const num=v=>v===''||v==null||isNaN(+v)?null:+v;
 const LV=['Not started','Significant gap','Weak','Developing','Proficient','Mastered'];
 const SL=['Not started','Introduced','Learning','Developing','Proficient','Mastered'];
 const TAGS={gap:'Content gap',misread:'Misread question',calc:'Calculation',data:'Figure / data',time:'Timing',second:'Second-guessed'};
-const APP_V='3.2.1';
+const APP_V='3.3.0';
 const SRC={uw:'UWorld',aamc:'AAMC',other:'Other bank'};
 const W=src=>src==='aamc'?2:1;
 const TYPES={content:'Content review',uw:'UWorld block',anki:'Anki',cars:'CARS',aamc:'AAMC practice',fl:'Full-length exam',review:'Review',other:'Other'};
@@ -1018,6 +1018,8 @@ async function ankiFetch(decks){
   return cards.map(c=>{const root=rootOf(c.deckName);const R=akResolve(c,root,tags[c.note]||[],txt[c.note]||'');return {id:c.cardId,root,deck:c.deckName,type:c.type,queue:c.queue,ivl:c.interval,reps:c.reps||0,lapses:c.lapses||0,g:R.g,cand:R.cand,how:R.how,rv:(revs[String(c.cardId)]||[]).map(r=>[r.id,r.ease,r.type])}})}
 function akGroups(cards){const g={};cards.forEach(c=>{const x=g[c.g]||(g[c.g]={label:c.g,n:0,roots:new Set(),cand:c.cand||[],how:c.how});x.n++;x.roots.add(c.root)});return Object.values(g).sort((a,b)=>b.n-a.n)}
 function akGroupTopic(g){const a=S.aliases['ak:'+normKey(g.label)];if(a==='-')return null;if(a&&T[a])return a;return g.cand&&g.cand.length?g.cand[0]:null}
+async function akStoreMap(cards){try{const topics=[],ix={},m={};cards.forEach(c=>{const t=akTopicOf(c);if(!t)return;if(!(t in ix)){ix[t]=topics.length;topics.push(t)}m[c.id]=ix[t]});
+  const json=JSON.stringify({v:1,made:new Date().toISOString(),topics,cards:m});const data=btoa(unescape(encodeURIComponent(json)));await ac('storeMediaFile',{filename:'_mcat_tracker_map.json',data})}catch(e){}}
 function akApply(cards,decks){const per={},cut=Date.now()-90*864e5,since=addDays(today(),-29),day={};let mapped=0;const deck={total:cards.length,newC:0,young:0,mature:0,suspended:0,d:today(),decks:{}};
   cards.forEach(c=>{const dk=deck.decks[c.root]||(deck.decks[c.root]={total:0,newC:0,young:0,mature:0,suspended:0});
     const st=c.queue===-1?'suspended':c.type===0?'newC':c.ivl>=21?'mature':'young';deck[st]++;dk[st]++;dk.total++;
@@ -1052,7 +1054,7 @@ let AKAUTO=false;
 async function ankiAuto(force){const decks=S.settings.ankiDecks||[];if(AKAUTO||!decks.length||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||document.visibilityState==='hidden')return;
   let last=0;try{last=+localStorage.getItem('mcat-anki-at')||0}catch(e){}if(!force&&Date.now()-last<36e5)return;
   AKAUTO=true;try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),1500);const r=await fetch('http://127.0.0.1:8765',{method:'POST',body:JSON.stringify({action:'version',version:6}),signal:ctl.signal});clearTimeout(tm);if(!r.ok)throw 0;
-    const cards=await ankiFetch(decks);const res=akApply(cards,decks);try{localStorage.setItem('mcat-anki-at',String(Date.now()))}catch(e){}save();refresh();toast(`Anki synced: ${res.mapped.toLocaleString()} cards across ${res.topics} topics`)}
+    const cards=await ankiFetch(decks);const res=akApply(cards,decks);akStoreMap(cards);try{localStorage.setItem('mcat-anki-at',String(Date.now()))}catch(e){}save();refresh();toast(`Anki synced: ${res.mapped.toLocaleString()} cards across ${res.topics} topics`)}
   catch(e){}finally{AKAUTO=false}}
 const AKERR=e=>/fetch|network|load/i.test(e.message)?'Couldn\'t reach Anki. Open Anki on this computer (AnkiConnect installed, this site in webCorsOriginList), and use Chrome.':'Anki said: '+e.message;
 
@@ -1099,7 +1101,7 @@ const ACT={
     st.err='';st.msg='Reading cards and review history… (a few seconds for big decks)';renderSheet();try{st.cards=await ankiFetch(st.sel);st.msg='';renderSheet()}catch(e){st.msg='';st.err=AKERR(e);renderSheet()}},
   akQuick:async()=>{const st=sheet.state;st.decks=st.sel.slice();st.err='';st.msg='Reading cards and review history… (a few seconds for big decks)';renderSheet();try{st.cards=await ankiFetch(st.sel);st.msg='';renderSheet()}catch(e){st.msg='';st.decks=null;st.err=AKERR(e);renderSheet()}},
   akBack:async()=>{const st=sheet.state;st.cards=null;st.decks=null;await ACT.akDecks()},
-  akSave:()=>{const st=sheet.state,r=akApply(st.cards,st.sel);try{localStorage.setItem('mcat-anki-at',String(Date.now()))}catch(e){}closeSheet();refresh();toast(`Anki saved: ${r.mapped.toLocaleString()} cards across ${r.topics} topics`)},
+  akSave:()=>{const st=sheet.state,r=akApply(st.cards,st.sel);akStoreMap(st.cards);try{localStorage.setItem('mcat-anki-at',String(Date.now()))}catch(e){}closeSheet();refresh();toast(`Anki saved: ${r.mapped.toLocaleString()} cards across ${r.topics} topics`)},
   exportFile:()=>{download(`mcat-backup-${today()}.json`,JSON.stringify(S),'application/json');toast('Backup downloaded (if your browser allows downloads here)')},
   exportCSV:()=>{const M=all(),rows=[['Section','Subject','Topic','Overall','Evidence','Self (0-5)','Questions','Weighted accuracy','UWorld Qs','UWorld acc','AAMC Qs','AAMC acc','Anki cards','Anki retention','Last studied']];
     TOPICS.forEach(t=>{const s=M[t.id];rows.push([t.secShort,t.subj,t.name,LV[s.lvl],s.ev?LV[s.ev]:'Insufficient data',s.self,s.qN,s.acc!=null?Math.round(s.acc*100)+'%':'',s.uwN,s.uwN?Math.round(s.uwC/s.uwN*100)+'%':'',s.aaN,s.aaN?Math.round(s.aaC/s.aaN*100)+'%':'',s.anki?s.anki.cards:'',s.anki&&s.anki.ret!=null?Math.round(s.anki.ret*100)+'%':'',s.last||''])});
