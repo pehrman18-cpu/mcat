@@ -21,7 +21,7 @@ const num=v=>v===''||v==null||isNaN(+v)?null:+v;
 const LV=['Not started','Significant gap','Weak','Developing','Proficient','Mastered'];
 const SL=['Not started','Introduced','Learning','Developing','Proficient','Mastered'];
 const TAGS={gap:'Content gap',misread:'Misread question',calc:'Calculation',data:'Figure / data',time:'Timing',second:'Second-guessed'};
-const APP_V='3.1.2';
+const APP_V='3.2.0';
 const SRC={uw:'UWorld',aamc:'AAMC',other:'Other bank'};
 const W=src=>src==='aamc'?2:1;
 const TYPES={content:'Content review',uw:'UWorld block',anki:'Anki',cars:'CARS',aamc:'AAMC practice',fl:'Full-length exam',review:'Review',other:'Other'};
@@ -65,6 +65,8 @@ const blank=()=>({v:2,onboarded:false,savedAt:0,
   aamc:AAMC_NAMES.map(n=>({id:uid(),name:n,done:'',total:'',correct:''})),
   sessions:[],sync:{dev:uid(),since:0,sig:{}},gcache:{},gdone:{},notes:{},aliases:{},seenQ:{},lastImport:null,sample:false,view:{sort:'strength',dir:'weak'}});
 let S=blank(), saveOK={ls:true,idb:false}, persisted=false, dirty=true, saveT=null;
+const isFL=r=>!!(r.fl||String(r.id||'').startsWith('pk1-uwfl'));
+const qbankDone=()=>S.records.reduce((a,r)=>a+(r.src==='uw'&&!r.s&&!isFL(r)?r.n:0),0);
 function normalize(o){const b=blank();for(const k in b)if(o[k]==null)o[k]=b[k];o.settings=Object.assign(b.settings,o.settings||{});o.settings.latest=Object.assign({},o.settings.latest||{});o.view=Object.assign(b.view,o.view||{});
   o.records=(o.records||[]).filter(r=>r&&T[r.t]&&+r.n>0&&+r.c>=0&&+r.c<=+r.n&&isDate(r.d)).map(r=>({...r,id:r.id||uid(),n:+r.n,c:+r.c,src:SRC[r.src]?r.src:'uw'}));
   o.exams=(o.exams||[]).filter(x=>x&&isDate(x.d));o.sessions=(o.sessions||[]).filter(x=>x&&isDate(x.d));o.ankiDaily=(o.ankiDaily||[]).filter(x=>x&&isDate(x.d));
@@ -207,7 +209,7 @@ function readiness(){
 }
 function plan(){
   const st=S.settings;if(!isDate(st.testDate))return null;const td=today(),days=dayDiff(td,st.testDate);if(days<=0)return {days};
-  let uwDone=0;S.records.forEach(r=>{if(r.src==='uw')uwDone+=r.n});
+  const uwDone=qbankDone();
   const contentBy=addDays(td,Math.round(days*.45)),uwBy=addDays(td,Math.round(days*.8));
   const flWeeks=Math.max(1,Math.min(8,Math.floor(days/7*.4)));const fls=[];
   for(let i=flWeeks;i>=1;i--){const d=addDays(st.testDate,-7*i);if(d>td)fls.push(d)}
@@ -288,7 +290,7 @@ function renderDash(){
     <p class="note" style="margin:8px 0 0">Bar = demonstrated · tick = self-rated.</p>
   </section>
   <section class="res row3">
-    <button class="card" data-pt="uworld"><b>${A.uwN.toLocaleString()}</b><small>UWorld questions · ${pct(A.uwN?A.uwC/A.uwN:null)} correct${num(st.uwBank)?` · ${Math.max(0,st.uwBank-A.uwN).toLocaleString()} left`:''}</small></button>
+    <button class="card" data-pt="uworld"><b>${A.uwN.toLocaleString()}</b><small>UWorld questions · ${pct(A.uwN?A.uwC/A.uwN:null)} correct${num(st.uwBank)?` · ${Math.max(0,st.uwBank-qbankDone()).toLocaleString()} QBank left`:''}</small></button>
     <button class="card" data-pt="aamc"><b>${A.aaN.toLocaleString()}</b><small>AAMC questions · ${pct(A.aaN?A.aaC/A.aaN:null)} correct · ${aamcFLs().length} FLs</small></button>
     <button class="card" data-pt="anki"><b>${pct(ankiRecentRet()??A.ret)}</b><small>Anki retention · ${A.cards.toLocaleString()} cards mapped to ${A.covered}/${A.nonCars} topics</small></button>
   </section>
@@ -368,7 +370,7 @@ function recentList(src,max=15){const r=S.records.filter(x=>x.src===src).sort((a
 function pUWorld(M,A){
   const sa=subjAcc(M,'uw'),wt=Object.values(M).filter(s=>s.uwN>=5).sort((a,b)=>a.uwC/a.uwN-b.uwC/b.uwN).slice(0,8),rep=repeated('uw'),rt=Object.values(M).filter(s=>s.missSessions>=3).sort((a,b)=>b.missSessions-a.missSessions);
   return `<div class="statrow">
-    <div><b>${A.uwN.toLocaleString()}</b><span>completed</span></div><div><b>${num(S.settings.uwBank)?Math.max(0,S.settings.uwBank-A.uwN).toLocaleString():'—'}</b><span>remaining</span></div>
+    <div><b>${qbankDone().toLocaleString()}</b><span>QBank done</span></div><div><b>${num(S.settings.uwBank)?Math.max(0,S.settings.uwBank-qbankDone()).toLocaleString():'—'}</b><span>QBank left of ${(+S.settings.uwBank).toLocaleString()}</span></div>
     <div><b>${pct(A.uwN?A.uwC/A.uwN:null)}</b><span>accuracy</span></div><div><b>${A.uwC.toLocaleString()} / ${(A.uwN-A.uwC).toLocaleString()}</b><span>correct / incorrect</span></div><div><b>${A.flags}</b><span>flagged</span></div></div>
   <div class="btns" style="margin:12px 0"><button class="btn" data-a="addOpen" data-v="uw">Paste test results</button><button class="btn ghost" data-a="pdfOpen">Import PDFs</button><button class="btn ghost" data-a="log" data-src="uw">Log a block</button><button class="btn ghost" data-a="import" data-kind="uw">Import CSV / Excel</button>${S.lastImport?'<button class="btn ghost" data-a="undoImport">Undo last import</button>':''}</div>
   <section class="card"><h2>Accuracy over time <span class="lbl">(weekly)</span></h2>${S.records.some(r=>r.src==='uw')?'<div class="fig sm"><svg id="uwchart" aria-label="Weekly UWorld accuracy"></svg></div>':'<p class="empty">Log or import UWorld blocks to see your trend.</p>'}</section>
@@ -808,6 +810,7 @@ function addSave(){const st=sheet.state,s=st.src,d=st.d,rows=parseResults(st.tex
 function shUwPaste(){sheet.state.src='uw';shAdd('uw')}
 
 /* ---------- Sync between devices through the same Google Apps Script (additions, edits, deletions of results) ---------- */
+const SYNC_SET=['uwBank','goalQ','goalNew','goalJW','goalMin','hoursDay','daysWeek','target','testDate','latest','ankiDecks'];
 const SY={busy:false,err:'',at:0,timer:null,ok:null};
 function syncOn(){return !!(S.settings.gcalUrl&&S.settings.gcalKey)}
 function syncItems(){const o={};
@@ -815,13 +818,13 @@ function syncItems(){const o={};
   Object.entries(S.anki).forEach(([t,a])=>{if(a&&!a.s)o['a:'+t]=a});S.ankiDaily.forEach(x=>{if(!x.s)o['d:'+x.d]=x});
   if(S.ankiDeck&&Object.keys(S.ankiDeck).length)o['k:deck']=S.ankiDeck;
   S.aamc.forEach(m=>{if(m.done!==''||m.total!==''||m.correct!=='')o['m:'+m.name]={name:m.name,done:m.done,total:m.total,correct:m.correct}});
-  Object.entries(S.self).forEach(([t,v])=>{o['s:'+t]=v});Object.entries(S.aliases).forEach(([k,v])=>{o['l:'+k]=v});Object.keys(S.seenQ).forEach(k=>{o['q:'+k]=1});return o}
+  Object.entries(S.self).forEach(([t,v])=>{o['s:'+t]=v});SYNC_SET.forEach(k=>{o['g:'+k]=S.settings[k]});Object.entries(S.aliases).forEach(([k,v])=>{o['l:'+k]=v});Object.keys(S.seenQ).forEach(k=>{o['q:'+k]=1});return o}
 function applyItem(k,v){const i=k.indexOf(':'),p=k.slice(0,i),id=k.slice(i+1);
   if(p==='r'){if(!v||!T[v.t])return;const j=S.records.findIndex(r=>r.id===id);if(j>=0)S.records[j]=v;else S.records.push(v)}
   else if(p==='e'){const j=S.exams.findIndex(x=>x.id===id);if(j>=0)S.exams[j]=v;else S.exams.push(v)}
   else if(p==='a'){if(T[id])S.anki[id]=v}else if(p==='d'){S.ankiDaily=S.ankiDaily.filter(x=>x.d!==id);S.ankiDaily.push(v)}
   else if(p==='k')S.ankiDeck=v;else if(p==='m'){if(!v||(v.done===''&&v.total===''&&v.correct===''))return;const m=S.aamc.find(x=>x.name===id);if(m)Object.assign(m,{done:v.done,total:v.total,correct:v.correct});else S.aamc.push({id:uid(),...v})}
-  else if(p==='s'){if(T[id])S.self[id]=v}else if(p==='l')S.aliases[id]=v;else if(p==='q')S.seenQ[id]=1}
+  else if(p==='s'){if(T[id])S.self[id]=v}else if(p==='g'){if(SYNC_SET.includes(id))S.settings[id]=v}else if(p==='l')S.aliases[id]=v;else if(p==='q')S.seenQ[id]=1}
 function removeItem(k){const i=k.indexOf(':'),p=k.slice(0,i),id=k.slice(i+1);
   if(p==='r')S.records=S.records.filter(r=>r.id!==id);else if(p==='e')S.exams=S.exams.filter(x=>x.id!==id);else if(p==='a')delete S.anki[id];else if(p==='d')S.ankiDaily=S.ankiDaily.filter(x=>x.d!==id)}
 const sUrl=extra=>{const u=S.settings.gcalUrl;return u+(u.includes('?')?'&':'?')+'key='+encodeURIComponent(S.settings.gcalKey)+extra};
@@ -1044,6 +1047,13 @@ function shAnkiConnect(){const st=sheet.state,sel=st.sel||S.settings.ankiDecks||
   $('#sheet').innerHTML=h}
 function akSel(g){const k='ak:'+normKey(g.label),a=S.aliases[k],t=g.cand&&g.cand.length?g.cand[0]:null;
   return `<div class="field"><label>${esc(g.label)} <span class="note">· ${g.n} card${g.n===1?'':'s'}</span></label><select data-alias="${esc(k)}"><option value="">${t&&!a?'Auto: '+esc(g.cand.length>1?g.cand.length+' topics in this category':T[t].name):'Choose topic…'}</option><option value="-"${a==='-'?' selected':''}>Don't count</option>${topicOptions(a&&T[a]?a:'')}</select></div>`}
+/* automatic Anki sync on a computer: when the app is open and Anki is running, refresh at most once an hour */
+let AKAUTO=false;
+async function ankiAuto(force){const decks=S.settings.ankiDecks||[];if(AKAUTO||!decks.length||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||document.visibilityState==='hidden')return;
+  let last=0;try{last=+localStorage.getItem('mcat-anki-at')||0}catch(e){}if(!force&&Date.now()-last<36e5)return;
+  AKAUTO=true;try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),1500);const r=await fetch('http://127.0.0.1:8765',{method:'POST',body:JSON.stringify({action:'version',version:6}),signal:ctl.signal});clearTimeout(tm);if(!r.ok)throw 0;
+    const cards=await ankiFetch(decks);const res=akApply(cards,decks);try{localStorage.setItem('mcat-anki-at',String(Date.now()))}catch(e){}save();refresh();toast(`Anki synced: ${res.mapped.toLocaleString()} cards across ${res.topics} topics`)}
+  catch(e){}finally{AKAUTO=false}}
 const AKERR=e=>/fetch|network|load/i.test(e.message)?'Couldn\'t reach Anki. Open Anki on this computer (AnkiConnect installed, this site in webCorsOriginList), and use Chrome.':'Anki said: '+e.message;
 
 /* ---------- routing + render ---------- */
@@ -1089,7 +1099,7 @@ const ACT={
     st.err='';st.msg='Reading cards and review history… (a few seconds for big decks)';renderSheet();try{st.cards=await ankiFetch(st.sel);st.msg='';renderSheet()}catch(e){st.msg='';st.err=AKERR(e);renderSheet()}},
   akQuick:async()=>{const st=sheet.state;st.decks=st.sel.slice();st.err='';st.msg='Reading cards and review history… (a few seconds for big decks)';renderSheet();try{st.cards=await ankiFetch(st.sel);st.msg='';renderSheet()}catch(e){st.msg='';st.decks=null;st.err=AKERR(e);renderSheet()}},
   akBack:async()=>{const st=sheet.state;st.cards=null;st.decks=null;await ACT.akDecks()},
-  akSave:()=>{const st=sheet.state,r=akApply(st.cards,st.sel);closeSheet();refresh();toast(`Anki saved: ${r.mapped.toLocaleString()} cards across ${r.topics} topics`)},
+  akSave:()=>{const st=sheet.state,r=akApply(st.cards,st.sel);try{localStorage.setItem('mcat-anki-at',String(Date.now()))}catch(e){}closeSheet();refresh();toast(`Anki saved: ${r.mapped.toLocaleString()} cards across ${r.topics} topics`)},
   exportFile:()=>{download(`mcat-backup-${today()}.json`,JSON.stringify(S),'application/json');toast('Backup downloaded (if your browser allows downloads here)')},
   exportCSV:()=>{const M=all(),rows=[['Section','Subject','Topic','Overall','Evidence','Self (0-5)','Questions','Weighted accuracy','UWorld Qs','UWorld acc','AAMC Qs','AAMC acc','Anki cards','Anki retention','Last studied']];
     TOPICS.forEach(t=>{const s=M[t.id];rows.push([t.secShort,t.subj,t.name,LV[s.lvl],s.ev?LV[s.ev]:'Insufficient data',s.self,s.qN,s.acc!=null?Math.round(s.acc*100)+'%':'',s.uwN,s.uwN?Math.round(s.uwC/s.uwN*100)+'%':'',s.aaN,s.aaN?Math.round(s.aaC/s.aaN*100)+'%':'',s.anki?s.anki.cards:'',s.anki&&s.anki.ret!=null?Math.round(s.anki.ret*100)+'%':'',s.last||''])});
@@ -1183,9 +1193,9 @@ document.addEventListener('submit',e=>{e.preventDefault();const id=e.target.id,f
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet&&sheet.mode!=='onboard')closeSheet()});
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
-window.MCAT={get S(){return S},syncNow,parseResults,resTopics,gEvents,gcalFetch,stats,matchTopic,parseCSV,flush,uwParse,uwTopics,uwSplit};
+window.MCAT={get S(){return S},ankiAuto,qbankDone,syncNow,parseResults,resTopics,gEvents,gcalFetch,stats,matchTopic,parseCSV,flush,uwParse,uwTopics,uwSplit};
 
-(async()=>{await load();go(location.hash.slice(1)||'dashboard');if(!S.onboarded)openSheet('onboard');flush();syncNow(false);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow(false)});window.addEventListener('online',()=>syncNow(false));
+(async()=>{await load();go(location.hash.slice(1)||'dashboard');if(!S.onboarded)openSheet('onboard');flush();syncNow(false);setTimeout(()=>ankiAuto(false),4000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){syncNow(false);setTimeout(()=>ankiAuto(false),2000)}});setInterval(()=>ankiAuto(false),15*6e4);window.addEventListener('online',()=>syncNow(false));
   if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host)){const had=!!navigator.serviceWorker.controller;let reloaded=false;
     navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||reloaded)return;reloaded=true;flush();setTimeout(()=>location.reload(),150)});
     navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{reg.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})})}).catch(()=>{})}})();
