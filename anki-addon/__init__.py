@@ -10,7 +10,23 @@ from aqt import mw, gui_hooks
 from aqt.qt import QTimer
 
 ADDON = __name__
-_last_sent = {}          # sync key -> value already sent this session
+# What was already sent, kept across restarts (user_files survives add-on updates), so nothing is sent twice.
+_SENT_FILE = os.path.join(os.path.dirname(__file__), "user_files", "sent.json")
+try:
+    with open(_SENT_FILE, encoding="utf-8") as _f:
+        _last_sent = json.load(_f)
+except Exception:
+    _last_sent = {}
+_lock = threading.Lock()
+
+
+def _save_sent():
+    try:
+        os.makedirs(os.path.dirname(_SENT_FILE), exist_ok=True)
+        with open(_SENT_FILE, "w", encoding="utf-8") as f:
+            json.dump(_last_sent, f)
+    except Exception:
+        pass
 _timer = None
 DEBOUNCE_MS = 3 * 60 * 1000   # while studying: at most one send every 3 minutes
 
@@ -127,11 +143,18 @@ def _root_names(col, names):
     return roots
 
 
+def _trim_sent():
+    cut = time.strftime("%Y-%m-%d", time.localtime(time.time() - 10 * 86400))
+    for k in [k for k in _last_sent if k.startswith("d:") and k[2:] < cut]:
+        _last_sent.pop(k, None)
+
+
 def push(days=2, force=False, topics=False):
     c = _cfg()
     url, key, decks = (c.get("web_app_url") or "").strip(), (c.get("secret_phrase") or "").strip(), c.get("decks") or []
     if not url or not key or not decks or not mw.col:
         return
+    _trim_sent()
     dids = _deck_ids(mw.col, decks)
     items = {f"d:{d}": v for d, v in compute(mw.col.db, dids, days=days).items()}
     if topics:
@@ -141,9 +164,12 @@ def push(days=2, force=False, topics=False):
             items.update({f"a:{t}": v for t, v in per.items()})
             if deck:
                 items["k:deck"] = deck
-    changed = {k: v for k, v in items.items() if force or _last_sent.get(k) != v}
-    if not changed:
-        return
+    with _lock:
+        changed = {k: v for k, v in items.items() if force or _last_sent.get(k) != v}
+        if not changed:
+            return
+        previous = {k: _last_sent.get(k) for k in changed}
+        _last_sent.update(changed)          # mark now so a second trigger moments later sends nothing
     body = json.dumps({"key": key, "dev": "anki-addon", "set": changed, "del": []}).encode()
 
     def send():
@@ -151,9 +177,16 @@ def push(days=2, force=False, topics=False):
             req = urllib.request.Request(url, data=body, headers={"Content-Type": "text/plain;charset=utf-8"})
             with urllib.request.urlopen(req, timeout=25) as r:
                 resp = json.loads(r.read().decode() or "{}")
-            if resp.get("ok"):
-                _last_sent.update(changed)
-        except Exception as e:  # offline or script error: try again on the next trigger
+            if not resp.get("ok"):
+                raise RuntimeError(resp.get("error") or "no ok")
+            _save_sent()
+        except Exception as e:  # offline or script error: forget the mark so the next trigger retries
+            with _lock:
+                for k, v in previous.items():
+                    if v is None:
+                        _last_sent.pop(k, None)
+                    else:
+                        _last_sent[k] = v
             print("MCAT Tracker Live Sync:", e)
 
     threading.Thread(target=send, daemon=True).start()
