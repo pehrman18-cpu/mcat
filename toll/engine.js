@@ -19,7 +19,12 @@ export const DEFAULTS = {
   mix: {weak: 40, due: 30, fresh: 20, mastered: 10},
   dailyGoal: 20, weeklyGoal: 120, timer: false,
   apps: {instagram: {name: 'Instagram', per: 5, url: 'instagram://'}, tiktok: {name: 'TikTok', per: 5, url: 'tiktok://'}, snapchat: {name: 'Snapchat', per: 5, url: 'snapchat://'},
-    reddit: {name: 'Reddit', per: 10, url: 'reddit://'}, youtube: {name: 'YouTube', per: 10, url: 'youtube://'}},
+    reddit: {name: 'Reddit', per: 10, url: 'reddit://'}, youtube: {name: 'YouTube', per: 10, url: 'youtube://'},
+    // Web links are used where no app link is published. If one opens the website instead, the app itself is still unlocked.
+    netflix: {name: 'Netflix', per: 10, url: 'nflx://', stream: true}, hulu: {name: 'Hulu', per: 10, url: 'hulu://', stream: true},
+    disney: {name: 'Disney+', per: 10, url: 'https://www.disneyplus.com', stream: true}, prime: {name: 'Prime Video', per: 10, url: 'aiv://', stream: true},
+    hbomax: {name: 'HBO Max', per: 10, url: 'https://play.hbomax.com', stream: true}, peacock: {name: 'Peacock', per: 10, url: 'peacock://', stream: true},
+    paramount: {name: 'Paramount+', per: 10, url: 'https://www.paramountplus.com', stream: true}, appletv: {name: 'Apple TV', per: 10, url: 'https://tv.apple.com', stream: true}},
 };
 
 /* ---------- topics: ids must match the tracker's app.js ---------- */
