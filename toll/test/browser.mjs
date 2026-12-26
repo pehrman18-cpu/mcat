@@ -6,7 +6,7 @@ const type = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css'
 const srv = http.createServer((q, r) => { let f = path.join(root, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (f.endsWith('/') || (fs.existsSync(f) && fs.statSync(f).isDirectory())) f = path.join(f, 'index.html');
   if (!f.startsWith(root) || !fs.existsSync(f)) return r.writeHead(404).end(); r.writeHead(200, {'content-type': type[path.extname(f)] || 'text/plain'}).end(fs.readFileSync(f)); });
 await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); const url = `http://127.0.0.1:${srv.address().port}/toll/`;
-const b = await chromium.launch(), ctx = await b.newContext({...devices['iPhone 15 Pro'], defaultBrowserType: undefined, colorScheme: 'light'}), errors = [];
+const b = await chromium.launch(), ctx = await b.newContext({...devices['iPhone 15 Pro'], defaultBrowserType: undefined, reducedMotion: 'reduce'}), errors = [];
 const watch = p => { p.on('pageerror', e => errors.push(e.message)); p.on('console', m => m.type() === 'error' && errors.push(m.text())); return p; };
 const Q = new Map(packs[0].questions.map(q => [q.q, q])), shot = (p, n, full = true) => shots && p.screenshot({path: path.join(shots, n + '.png'), fullPage: full});
 const pick = async (p, ok) => { const q = Q.get(await p.locator('legend').innerText()), want = ok ? q.c[q.a] : q.c[(q.a + 1) % 4]; await p.locator('.opt', {has: p.getByText(want, {exact: true})}).click(); return q; };
@@ -26,7 +26,7 @@ try {
   await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(async () => (await caches.keys()).some(k => k.startsWith('toll-'))); await p.reload(); await ctx.setOffline(true);
   await p.goto(url + '?app=reddit'); await p.locator('legend').waitFor(); assert.match(await p.locator('main').innerText(), /earn time for Reddit/);
   await pick(p, false); await p.locator('#go').click(); await p.getByRole('button', {name: 'Next question'}).click(); await p.getByText('Next question in').waitFor(); await p.locator('legend').waitFor({timeout: 20000});
-  let cars = false; for (let i = 0; i < 40 && !cars; i++) { cars = await p.locator('article.passage').count() > 0; if (cars) { await p.emulateMedia({colorScheme: 'dark'}); await shot(p, 'passage-dark'); break; } await pick(p, true); await p.locator('#go').click(); await p.getByRole('button', {name: 'Next question'}).click(); await p.locator('legend').waitFor(); }
+  let cars = false; for (let i = 0; i < 40 && !cars; i++) { cars = await p.locator('article.passage').count() > 0; if (cars) { await shot(p, 'passage'); break; } await pick(p, true); await p.locator('#go').click(); await p.getByRole('button', {name: 'Next question'}).click(); await p.locator('legend').waitFor(); }
   assert.ok(cars, 'a CARS passage appeared');
   for (const w of [320, 430]) { await p.setViewportSize({width: w, height: 700}); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no sideways scroll at ${w}`); }
   await p.getByRole('button', {name: 'Done'}).click(); assert.ok(await mins(p) <= 30, 'balance limit holds'); assert.deepEqual(errors, []); console.log('browser checks passed');
