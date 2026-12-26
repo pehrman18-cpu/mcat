@@ -1,5 +1,7 @@
 # MCAT Scroll Toll: Phase 1 feasibility and architecture
 
+> **Superseded in part, 2026-12-26.** The app must be free, and Apple doesn't offer its blocking tools to free accounts. We chose a **web app plus Apple Shortcuts** instead (see [STATUS.md](STATUS.md)). Sections 2-5, 9 and 10 describe the paid native route and are kept for reference. The rules in section 6, tracker notes in section 7 and question-bank notes in section 8 still apply.
+
 Researched 2026-12-26. Evidence labels: **[Apple]** Apple documentation, read directly. **[Forum]** Apple Developer Forums, partly via search excerpts. **[Community]** third-party reports. **[General]** background knowledge, not checked for this document. **[Device test]** unknown until run on a real iPhone.
 
 ## 1. Verdict
