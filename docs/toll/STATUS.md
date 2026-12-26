@@ -24,6 +24,7 @@ Tested with automated tests and in desktop Chromium at iPhone size. **Not yet tr
 - [ ] Question pack import
 
 ## Known limitations
+- Links that open Disney+, HBO Max, Paramount+ and Apple TV are web links and may open the website instead of the app. No app link has been tried on a phone.
 - It interrupts, it does not block. You can leave the question or switch the shortcut off.
 - An app that is already open stays open when time runs out. A timer goes off, and the next opening is stopped.
 - iOS 27 Shortcuts details came from published guides, not from Apple's manual or a phone, so wording may differ.

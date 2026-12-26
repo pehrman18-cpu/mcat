@@ -30,10 +30,11 @@ function home() {
   <p class="mute">${s.today} of ${qs(st.dailyGoal, 'question')} today</p>
   <dl><dt>Accuracy today</dt><dd>${pct == null ? '–' : pct + '%'}</dd><dt>Correct in a row</dt><dd>${s.run}</dd><dt>Study streak</dt><dd>${qs(s.streak, 'day')}</dd><dt>Ready to review</dt><dd>${s.due}</dd><dt>Answered in total</dt><dd>${s.total}</dd></dl>
   <button class="btn" data-a="next">${E.S.pending ? 'Continue question' : 'Answer a question'}</button>
-  <h2 class="gap">Your apps</h2><ul class="apps">${Object.entries(st.apps).map(([k, a]) => { const u = E.until(k, Date.now());
-    return `<li><span>${esc(a.name)}<small>${u ? `Open until ${at(u)}` : `${a.per} min per correct answer`}</small></span><button class="link" data-a="app" data-app="${esc(k)}">${u ? 'Manage' : 'Use time'}<span class="sr"> for ${esc(a.name)}</span></button></li>`; }).join('')}</ul>
+  <h2 class="gap">Your apps</h2>${appList(st.apps, false)}<details${Object.keys(E.openApps(Date.now())).some(k => st.apps[k]?.stream) ? ' open' : ''}><summary>Streaming</summary>${appList(st.apps, true)}</details>
   <p><button class="link" data-a="setup">Set up Shortcuts</button></p><p><button class="link" data-a="link">${tracker.load() ? 'Tracker connection' : 'Connect to MCAT tracker'}</button></p>`;
 }
+const appList = (apps, stream) => `<ul class="apps">${Object.entries(apps).filter(([, a]) => !!a.stream === stream).map(([k, a]) => { const u = E.until(k, Date.now());
+    return `<li><span>${esc(a.name)}<small>${u ? `Open until ${at(u)}` : `${a.per} min per correct answer`}</small></span><button class="link" data-a="app" data-app="${esc(k)}">${u ? 'Manage' : 'Use time'}<span class="sr"> for ${esc(a.name)}</span></button></li>`; }).join('')}</ul>`;
 // Results go to the tracker; its UWorld, AAMC and Anki results steer which topics come up.
 function linkScreen(msg = '', found = null) {
   screen = 'link'; const c = tracker.load(), n = Object.keys(c?.priors || {}).length;
