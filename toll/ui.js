@@ -54,7 +54,7 @@ async function appScreen(k) {
   ${u ? `<p class="mute">The clock keeps running if you leave ${esc(a.name)}. Lock it to keep unused minutes.</p><button class="btn" data-a="again">Go to ${esc(a.name)}</button><button class="btn alt" data-a="lock">Lock now</button>` : ''}
   ${left ? `<fieldset class="sizes"><legend>${u ? 'Add time' : 'How long?'}</legend>${sizes.map(m => `<button class="btn${u ? ' alt' : ''}" data-a="unlock" data-min="${m}">${m} min</button>`).join('')}</fieldset>` : u ? '' : '<p>You have no earned time.</p>'}
   <button class="btn${left || u ? ' alt' : ''}" data-a="next">Answer a question</button>
-  ${u ? '<p class="mute gap">Sent back here while it is still open? The Toll Unlock shortcut may not be working. <button class="link" data-a="setup">Check setup</button></p>' : ''}`;
+  ${u ? '<p class="mute gap">Did it say the file does not exist, or send you back here? The shortcuts are not set up yet. Tap Lock now to keep your minutes. <button class="link" data-a="setup">Check setup</button></p>' : ''}`;
   scrollTo(0, 0);
 }
 // Hands over to the Toll Unlock shortcut, which remembers the closing time, starts a timer and opens the app.

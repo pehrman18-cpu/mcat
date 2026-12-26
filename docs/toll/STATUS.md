@@ -11,7 +11,7 @@ Tested with automated tests and in desktop Chromium at iPhone size. **Not yet tr
 - Rewards: 5/15/25 ladder, per-app rates, daily cap, maximum balance, midnight expiry
 - Screens: basic home, question, explanation; flag, note, report an error
 - Spending minutes: unlock an app for a chosen time, add time, lock early and keep the rest
-- Shortcuts setup screen for iOS 27. The link it sends is tested; **the shortcuts themselves have never been run**
+- Ready-made shortcut files, signed on a Mac by `toll/install.sh`. Their logic passes in a stand-in for the Shortcuts app; **they have never been signed, imported or run on real devices**
 - Tracker connection, tested against the real `gcal-script.gs` in a simulated Google environment: daily results by topic go to the tracker; UWorld, AAMC and Anki results steer question choice here
 - Progress saved on the device; works offline; a question can't be swapped by leaving, or paid twice
 
@@ -36,4 +36,5 @@ Tested with automated tests and in desktop Chromium at iPhone size. **Not yet tr
 
 ## For development
 - Tests: `node --test toll/test/*.test.mjs`, `node toll/test/browser.mjs` and `node toll/test/browser-tracker.mjs` (the last two need Playwright)
+- `python3 toll/test/shortcuts_test.py` checks the shortcut files. After changing the app list, run `python3 toll/tools/shortcuts.py`
 - After changing any file in `toll/`: `node toll/tools/stamp.mjs`, so phones pick up the update

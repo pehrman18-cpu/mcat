@@ -1,0 +1,14 @@
+unlock|Toll Unlock
+instagram|Toll Instagram
+tiktok|Toll TikTok
+snapchat|Toll Snapchat
+reddit|Toll Reddit
+youtube|Toll YouTube
+netflix|Toll Netflix
+hulu|Toll Hulu
+disney|Toll Disney+
+prime|Toll Prime Video
+hbomax|Toll HBO Max
+peacock|Toll Peacock
+paramount|Toll Paramount+
+appletv|Toll Apple TV
