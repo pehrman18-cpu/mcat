@@ -1114,7 +1114,7 @@ const ACT={
   akBack:async()=>{const st=sheet.state;st.cards=null;st.decks=null;await ACT.akDecks()},
   akSave:()=>{const st=sheet.state,r=akApply(st.cards,st.sel);akStoreMap(st.cards);try{localStorage.setItem('mcat-anki-at',String(Date.now()))}catch(e){}closeSheet();refresh();toast(`Anki saved: ${r.mapped.toLocaleString()} cards across ${r.topics} topics`)},
   exportFile:()=>{download(`mcat-backup-${today()}.json`,JSON.stringify(S),'application/json');toast('Backup downloaded (if your browser allows downloads here)')},
-  exportCSV:()=>{const M=all(),rows=[['Section','Subject','Topic','Overall','Evidence','Self (0-5)','Questions','Weighted accuracy','Questions','UWorld acc','AAMC Qs','AAMC acc','Anki cards','Anki retention','Last studied']];
+  exportCSV:()=>{const M=all(),rows=[['Section','Subject','Topic','Overall','Evidence','Self (0-5)','Questions','Weighted accuracy','UWorld Qs','UWorld acc','AAMC Qs','AAMC acc','Anki cards','Anki retention','Last studied']];
     TOPICS.forEach(t=>{const s=M[t.id];rows.push([t.secShort,t.subj,t.name,LV[s.lvl],s.ev?LV[s.ev]:'Insufficient data',s.self,s.qN,s.acc!=null?Math.round(s.acc*100)+'%':'',s.uwN,s.uwN?Math.round(s.uwC/s.uwN*100)+'%':'',s.aaN,s.aaN?Math.round(s.aaC/s.aaN*100)+'%':'',s.anki?s.anki.cards:'',s.anki&&s.anki.ret!=null?Math.round(s.anki.ret*100)+'%':'',s.last||''])});
     download(`mcat-mastery-${today()}.csv`,rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n'),'text/csv');toast('Mastery table downloaded')},
 };
