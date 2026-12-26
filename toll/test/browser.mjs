@@ -9,24 +9,32 @@ await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); const url = `http://127
 const b = await chromium.launch(), ctx = await b.newContext({...devices['iPhone 15 Pro'], defaultBrowserType: undefined, reducedMotion: 'reduce'}), errors = [];
 const watch = p => { p.on('pageerror', e => errors.push(e.message)); p.on('console', m => m.type() === 'error' && errors.push(m.text())); return p; };
 const Q = new Map(packs[0].questions.map(q => [q.q, q])), shot = (p, n, full = true) => shots && p.screenshot({path: path.join(shots, n + '.png'), fullPage: full});
-const pick = async (p, ok) => { const q = Q.get(await p.locator('legend').innerText()), want = ok ? q.c[q.a] : q.c[(q.a + 1) % 4]; await p.locator('.opt', {has: p.getByText(want, {exact: true})}).click(); return q; };
+const pick = async (p, ok) => { const q = Q.get(await p.locator('legend.stem').innerText()), want = ok ? q.c[q.a] : q.c[(q.a + 1) % 4]; await p.locator('.opt', {has: p.getByText(want, {exact: true})}).click(); return q; };
 const mins = p => p.locator('.time').innerText().then(parseFloat);
 try {
   const p = watch(await ctx.newPage()); await p.goto(url); assert.equal(await mins(p), 0); await shot(p, 'home-empty');
-  await p.getByRole('button', {name: 'Answer a question'}).click(); const stem = await p.locator('legend').innerText();
+  await p.getByRole('button', {name: 'Answer a question'}).click(); const stem = await p.locator('legend.stem').innerText();
   assert.ok(await p.getByRole('button', {name: 'Submit answer'}).isDisabled()); await shot(p, 'question');
-  await p.reload(); await p.getByRole('button', {name: 'Continue question'}).click(); assert.equal(await p.locator('legend').innerText(), stem, 'same question after reload');
-  const p2 = watch(await ctx.newPage()); await p2.goto(url); await p2.getByRole('button', {name: 'Continue question'}).click(); assert.equal(await p2.locator('legend').innerText(), stem);
+  await p.reload(); await p.getByRole('button', {name: 'Continue question'}).click(); assert.equal(await p.locator('legend.stem').innerText(), stem, 'same question after reload');
+  const p2 = watch(await ctx.newPage()); await p2.goto(url); await p2.getByRole('button', {name: 'Continue question'}).click(); assert.equal(await p2.locator('legend.stem').innerText(), stem);
   await pick(p, true); await p.locator('#go').dblclick(); await p.getByRole('heading', {name: 'Correct', exact: true}).waitFor(); assert.match(await p.locator('.result').innerText(), /\+5 min/); await shot(p, 'correct');
-  await pick(p2, true); await p2.locator('#go').click(); await p2.waitForFunction(s => document.querySelector('legend')?.innerText !== s, stem); assert.match(await p2.locator('.bar').innerText(), /^Done\s+5 min/, 'second tab earns nothing extra'); await p2.close();
+  await pick(p2, true); await p2.locator('#go').click(); await p2.waitForFunction(s => document.querySelector('legend.stem')?.innerText !== s, stem); assert.match(await p2.locator('.bar').innerText(), /^Done\s+5 min/, 'second tab earns nothing extra'); await p2.close();
   await p.getByRole('button', {name: 'Add note'}).click(); await p.getByLabel('Your note').fill('<img src=x onerror=alert(1)>'); await p.getByRole('button', {name: 'Save note'}).click(); await p.getByRole('button', {name: 'Edit note'}).waitFor();
   await p.getByRole('button', {name: 'Next question'}).click(); await pick(p, false); await p.locator('#go').click(); await p.getByRole('heading', {name: 'Not quite'}).waitFor(); await shot(p, 'wrong');
   assert.equal(await p.locator('.opt small').count(), 4); assert.equal(await p.locator('.opt.good').count(), 1);
   await p.getByRole('button', {name: 'Done'}).click(); await p.reload(); assert.equal(await mins(p), 5); assert.match(await p.locator('dl').innerText(), /50%/); await shot(p, 'home');
+  // spend: the link carries the closing time; coming back shows the app as open; locking returns the time
+  const sent = async () => { await p.waitForFunction(() => document.documentElement.dataset.link); return p.evaluate(() => { const d = document.documentElement.dataset, m = JSON.parse(new URL(d.link).searchParams.get('text')); delete d.link; return m; }); };
+  await p.goto(url + '?app=instagram'); await p.getByRole('heading', {name: 'Open Instagram'}).waitFor(); await shot(p, 'unlock');
+  await p.getByRole('button', {name: '5 min', exact: true}).click(); await p.getByRole('heading', {name: /Instagram is open until/}).waitFor();
+  let m = await sent(); assert.equal(m.min, 5); assert.equal(m.open, 'instagram://'); assert.match(m.state.instagram, /^\d{14}$/); await shot(p, 'open');
+  await p.goto(url + '?app=instagram'); await p.getByRole('heading', {name: /is open until/}).waitFor(); assert.match(await p.locator('.bar').innerText(), /0 min/);
+  await p.getByRole('button', {name: 'Lock now'}).click(); await p.getByRole('heading', {name: 'Open Instagram'}).waitFor(); assert.deepEqual(await sent(), {state: {}, min: 0, open: ''}); assert.match(await p.locator('.bar').innerText(), /4 min/);
+  await p.getByRole('button', {name: 'Done'}).click(); await p.getByRole('button', {name: 'Set up Shortcuts'}).click(); await shot(p, 'setup'); await p.getByRole('button', {name: 'Run a 1-minute test'}).click(); assert.equal((await sent()).min, 1); await p.goto(url);
   await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(async () => (await caches.keys()).some(k => k.startsWith('toll-'))); await p.reload(); await ctx.setOffline(true);
-  await p.goto(url + '?app=reddit'); await p.locator('legend').waitFor(); assert.match(await p.locator('main').innerText(), /earn time for Reddit/);
-  await pick(p, false); await p.locator('#go').click(); await p.getByRole('button', {name: 'Next question'}).click(); await p.getByText('Next question in').waitFor(); await p.locator('legend').waitFor({timeout: 20000});
-  let cars = false; for (let i = 0; i < 40 && !cars; i++) { cars = await p.locator('article.passage').count() > 0; if (cars) { await shot(p, 'passage'); break; } await pick(p, true); await p.locator('#go').click(); await p.getByRole('button', {name: 'Next question'}).click(); await p.locator('legend').waitFor(); }
+  await p.goto(url + '?app=reddit'); await p.getByRole('button', {name: 'Answer a question'}).click(); await p.locator('legend.stem').waitFor(); assert.match(await p.locator('main').innerText(), /earn time for Reddit/);
+  await pick(p, false); await p.locator('#go').click(); await p.getByRole('button', {name: 'Next question'}).click(); await p.getByText('Next question in').waitFor(); await p.locator('legend.stem').waitFor({timeout: 20000});
+  let cars = false; for (let i = 0; i < 40 && !cars; i++) { cars = await p.locator('article.passage').count() > 0; if (cars) { await shot(p, 'passage'); break; } await pick(p, true); await p.locator('#go').click(); await p.getByRole('button', {name: 'Next question'}).click(); await p.locator('legend.stem').waitFor(); }
   assert.ok(cars, 'a CARS passage appeared');
   for (const w of [320, 430]) { await p.setViewportSize({width: w, height: 700}); assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `no sideways scroll at ${w}`); }
   await p.getByRole('button', {name: 'Done'}).click(); assert.ok(await mins(p) <= 30, 'balance limit holds'); assert.deepEqual(errors, []); console.log('browser checks passed');

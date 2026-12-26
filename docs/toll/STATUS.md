@@ -10,10 +10,12 @@ Tested with automated tests and in desktop Chromium at iPhone size. **Not yet tr
 - First pack: 60 original questions (9 CARS on 3 passages), using the tracker's 124 topic IDs
 - Rewards: 5/15/25 ladder, per-app rates, daily cap, maximum balance, midnight expiry
 - Screens: basic home, question, explanation; flag, note, report an error
+- Spending minutes: unlock an app for a chosen time, add time, lock early and keep the rest
+- Shortcuts setup screen for iOS 27. The link it sends is tested; **the shortcuts themselves have never been run**
 - Progress saved on the device; works offline; a question can't be swapped by leaving, or paid twice
 
 ## Outstanding, in order
-- [ ] Shortcuts link: open question, spend minutes, reopen the app, timer at expiry (needs testing on your iPhone)
+- [ ] Try the Shortcuts setup on a real iPhone
 - [ ] Settings screen (limits, rates, subjects, CARS, difficulty; the engine already supports these)
 - [ ] Backup and restore
 - [ ] Analytics and mastery map
@@ -21,8 +23,10 @@ Tested with automated tests and in desktop Chromium at iPhone size. **Not yet tr
 - [ ] Question pack import, tracker sync and starting from your UWorld/Anki weak areas
 
 ## Known limitations
-- Nothing restricts any app yet: earned minutes can't be spent until the Shortcuts step exists.
-- Without a paid account, no version can lock an app that is already open.
+- It interrupts, it does not block. You can leave the question or switch the shortcut off.
+- An app that is already open stays open when time runs out. A timer goes off, and the next opening is stopped.
+- iOS 27 Shortcuts details came from published guides, not from Apple's manual or a phone, so wording may differ.
+- Each stop may open a new Safari tab.
 - Progress lives in one browser on one device. Clearing Safari's website data deletes it, and there is no backup yet.
 - 60 questions is about three days at 20 a day before repeats. They cover 54 of 124 topics.
 - Calculations were recomputed by script. The rest of the science has had no independent expert review; use *Report an error* on anything doubtful.

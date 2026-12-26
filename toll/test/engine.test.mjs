@@ -1,5 +1,6 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import vm from 'node:vm';
 import {Engine, Bank, validatePack, replay, balance, schedule, selectQuestion, topicStats, dayKey, DAY, MIN} from '../engine.js';
+import {stamp, unlockLink} from '../shortcuts.js';
 import {bank, topics, packs, read, seeded} from './load.mjs';
 
 const T0 = new Date(2026, 11, 28, 9, 0).getTime();
@@ -67,13 +68,28 @@ test('app rates scale the ladder; daily cap and maximum balance hold', () => {
   const f = make(); for (let i = 0; i < 6; i++) answer(f, T0 + i * MIN, true); assert.equal(f.summary(T0 + 10 * MIN).balance / 60, 30);
 });
 
-test('minutes lapse at midnight, and refunds keep the original expiry', () => {
-  const e = make(); answer(e, T0, true); const now = T0 + MIN;
-  const [sp] = e.spend(300, 'instagram', now); e.load([...e.events, sp]); assert.equal(balance(e.S, now), 0);
-  assert.throws(() => e.spend(1, 'instagram', now));
-  e.load([...e.events, ...e.refund(sp.id, 120, now + 1)]); assert.equal(balance(e.S, now + 2), 120);
-  e.load([...e.events, ...e.refund(sp.id, 9999, now + 3)]); assert.equal(balance(e.S, now + 4), 300, 'never returns more than was spent');
-  const midnight = new Date(2026, 11, 29).getTime(); assert.equal(balance(e.S, midnight - 1), 300); assert.equal(balance(e.S, midnight), 0);
+test('unlocking spends minutes, extends time left, and locking early gives back only what is unused', () => {
+  const e = make(); setTo(e, {dailyCap: 0, maxBalance: 60}); answer(e, T0, true); answer(e, T0 + 2000, true); const now = T0 + MIN, put = ev => e.load([...e.events, ...ev]);
+  put(e.unlock('instagram', 300, now)); assert.equal(e.until('instagram', now), now + 5 * MIN); assert.equal(balance(e.S, now), 600);
+  put(e.unlock('instagram', 300, now + MIN)); assert.equal(e.until('instagram', now + MIN), now + 10 * MIN);
+  assert.throws(() => e.unlock('reddit', 301, now + MIN)); assert.deepEqual(Object.keys(e.openApps(now + MIN)), ['instagram']);
+  put(e.lock('instagram', now + 3 * MIN)); assert.equal(balance(e.S, now + 3 * MIN), 300 + 7 * 60); assert.equal(e.until('instagram', now + 3 * MIN), 0);
+  assert.deepEqual(e.lock('instagram', now + 3 * MIN), []); assert.deepEqual(e.openApps(now + 4 * MIN), {});
+  put(e.unlock('instagram', 60, now + 4 * MIN)); put(e.lock('instagram', now + 4 * MIN + 30000)); assert.equal(balance(e.S, now + 5 * MIN), 300 + 7 * 60 - 30, 'an earlier, already locked unlock is not paid back again');
+});
+
+test('minutes lapse at midnight, and returned minutes keep the original expiry', () => {
+  const e = make(); answer(e, T0, true); const midnight = new Date(2026, 11, 29).getTime();
+  e.load([...e.events, ...e.unlock('instagram', 300, midnight - 2 * MIN)]); e.load([...e.events, ...e.lock('instagram', midnight - MIN)]);
+  assert.equal(balance(e.S, midnight - 1), 240); assert.equal(balance(e.S, midnight), 0);
+});
+
+test('the message to Shortcuts matches what the check shortcut compares', () => {
+  const t = new Date(2026, 0, 5, 9, 7, 3).getTime(); assert.equal(stamp(t), '20260105090703');
+  const link = unlockLink({instagram: t}, 5, 'instagram://'), q = new URL(link).searchParams;
+  assert.ok(link.startsWith('shortcuts://run-shortcut?name=Toll%20Unlock&input=text&text=')); assert.equal(q.get('name'), 'Toll Unlock');
+  assert.deepEqual(JSON.parse(q.get('text')), {state: {instagram: '20260105090703'}, min: 5, open: 'instagram://'});
+  assert.ok(Number(stamp(t)) < Number(stamp(t + 1000)) && Number.isSafeInteger(Number(stamp(t))));
 });
 
 test('spaced repetition: misses return soon, intervals grow, early repeats change nothing', () => {

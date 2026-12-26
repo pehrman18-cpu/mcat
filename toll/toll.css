@@ -28,3 +28,7 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}legend{pa
 .result{margin-bottom:18px}.result h2{font-size:26px;line-height:1.2}.result.no h2{color:var(--bad)}.result.yes h2{color:var(--good)}
 .tools{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}textarea{width:100%;min-height:88px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
 @media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}.result{animation:in .2s ease-out}@keyframes in{from{opacity:0;translate:0 6px}}}
+.gap{margin-top:28px}.big{font-size:26px;line-height:1.2;margin-bottom:12px}.btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}.btn+.btn{margin-top:10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .btn{margin:0}
+.apps{list-style:none;margin:0 0 12px;padding:0}.apps li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.apps small{display:block;color:var(--mute);font-size:15px}
+.sizes{margin:20px 0;grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}.sizes legend{margin-bottom:10px;font-weight:600}.sizes .btn{margin:0}
+.setup li{margin-bottom:10px}.setup ol{padding-left:22px}.say{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0 0;overflow-wrap:anywhere}.setup h2{margin-top:28px}summary{min-height:44px;padding:10px 0;color:var(--acc);font-weight:600;cursor:pointer}

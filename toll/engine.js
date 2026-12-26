@@ -3,7 +3,7 @@
 //   show  {q, ord, m, app}            a question was put on screen (ord = display order of its choices)
 //   ans   {show, q, pick, ok, sec}    it was answered (id is derived from the show id, so it can only be stored once)
 //   earn  {ans, s, exp}               seconds credited; exp = when they lapse (null = never)
-//   spend {s, app} / refund {spend, s}   minutes used / given back after locking early
+//   spend {s, app, until} / refund {spend, s, app}   an app was unlocked until that time / locked early, unused time given back
 //   flag {q, on} / note {q, text} / report {q, on, text} / set {v}
 
 export const DAY = 864e5, MIN = 6e4;
@@ -18,7 +18,8 @@ export const DEFAULTS = {
   cars: true, offSubjects: [],  // subject ids switched off, e.g. 'cp.physics'
   mix: {weak: 40, due: 30, fresh: 20, mastered: 10},
   dailyGoal: 20, weeklyGoal: 120, timer: false,
-  apps: {instagram: {name: 'Instagram', per: 5}, tiktok: {name: 'TikTok', per: 5}, reddit: {name: 'Reddit', per: 10}, youtube: {name: 'YouTube', per: 10}},
+  apps: {instagram: {name: 'Instagram', per: 5, url: 'instagram://'}, tiktok: {name: 'TikTok', per: 5, url: 'tiktok://'},
+    reddit: {name: 'Reddit', per: 10, url: 'reddit://'}, youtube: {name: 'YouTube', per: 10, url: 'youtube://'}},
 };
 
 /* ---------- topics: ids must match the tracker's app.js ---------- */
@@ -104,7 +105,7 @@ export function schedule(r, ok, slow, t) {
 }
 
 export function replay(events) {
-  const S = {settings: {...DEFAULTS}, answers: [], reviews: new Map(), flags: new Set(), notes: new Map(), reports: new Map(), lots: [], spends: new Map(), earnedByDay: {}, pending: null, recentShown: []};
+  const S = {settings: {...DEFAULTS}, answers: [], reviews: new Map(), flags: new Set(), notes: new Map(), reports: new Map(), lots: [], spends: new Map(), earnedByDay: {}, until: {}, opened: [], pending: null, recentShown: []};
   for (const e of [...events].sort((a, b) => a.t - b.t || (a.n || 0) - (b.n || 0))) {
     if (e.k === 'set') S.settings = {...S.settings, ...e.v};
     else if (e.k === 'show') { S.pending = e; S.recentShown.push(e.q); }
@@ -118,10 +119,12 @@ export function replay(events) {
       let need = e.s; const used = [];
       for (const l of live(S.lots, e.t)) { const x = Math.min(l.left, need); if (x > 0) { l.left -= x; need -= x; used.push([l, x]); } }
       S.spends.set(e.id, used);
+      if (e.app) { S.until[e.app] = e.until; S.opened.push(e); }
     }
     else if (e.k === 'refund') { // goes back into the minutes it came from, so it keeps their expiry
       let back = e.s;
       for (const u of (S.spends.get(e.spend) || []).slice().reverse()) { const x = Math.min(u[1], back); u[0].left += x; u[1] -= x; back -= x; }
+      if (e.app) { S.until[e.app] = e.t; S.opened = S.opened.filter(o => o.app !== e.app); } // settled: a later lock must not pay these back again
     }
     else if (e.k === 'flag') e.on ? S.flags.add(e.q) : S.flags.delete(e.q);
     else if (e.k === 'note') e.text ? S.notes.set(e.q, e.text) : S.notes.delete(e.q);
@@ -247,12 +250,20 @@ export class Engine {
     if (ok) { r = reward(this.S, app || p.app, now); if (r.s > 0) events.push({id: 'e-' + p.id, n: 1, k: 'earn', t: now, ans: id, s: r.s, exp: r.exp}); }
     return {ok, events, reward: r, correctSlot: p.ord.indexOf(q.a), slot, explain: q.x, reasons: p.ord.map(i => q.w[i])};
   }
-  // Take minutes out of the balance to open an app; give unused ones back after locking early.
-  spend(seconds, app, now) {
+  // Unlocking takes minutes out of the balance and runs on the clock. Unlocking again adds to the time left.
+  until(app, now) { const u = this.S.until[app] || 0; return u > now ? u : 0; }
+  unlock(app, seconds, now) {
     const s = Math.round(seconds); if (!(s > 0) || s > balance(this.S, now)) throw new Error('Not enough earned time.');
-    return [this.ev('spend', now, {s, app})];
+    return [this.ev('spend', now, {s, app, until: (this.until(app, now) || now) + s * 1000})];
   }
-  refund(spendId, seconds, now) { return [this.ev('refund', now, {spend: spendId, s: Math.max(0, Math.round(seconds))})]; }
+  // Locking early gives back the part of each unlock that is still ahead.
+  lock(app, now) {
+    if (!this.until(app, now)) return [];
+    return this.S.opened.filter(e => e.app === app && e.until > now)
+      .map((e, n) => this.ev('refund', now, {n, spend: e.id, app, s: Math.floor(Math.min(e.s, (e.until - now) / 1000))}));
+  }
+  // What the phone needs to remember: every app that is open now and when it closes.
+  openApps(now) { return Object.fromEntries(Object.keys(this.S.until).filter(a => this.until(a, now)).map(a => [a, this.until(a, now)])); }
   summary(now) {
     const S = this.S, today = dayKey(now), A = S.answers, td = A.filter(a => dayKey(a.t) === today), days = new Set(A.map(a => dayKey(a.t)));
     let streak = 0, d = days.has(today) ? now : addDays(now, -1); while (days.has(dayKey(d))) { streak++; d = addDays(d, -1); }

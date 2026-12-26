@@ -1,10 +1,12 @@
 import {Engine, Bank, buildTopics, LETTERS} from './engine.js';
 import * as store from './store.js';
+import {unlockLink, setupHTML, texts} from './shortcuts.js';
 
 const main = document.getElementById('main'), live = document.getElementById('live');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
 const mins = s => Math.floor(s / 60), qs = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
-const app = new URLSearchParams(location.search).get('app'), channel = 'BroadcastChannel' in self ? new BroadcastChannel('scroll-toll') : null;
+let app = new URLSearchParams(location.search).get('app');
+const channel = 'BroadcastChannel' in self ? new BroadcastChannel('scroll-toll') : null;
 let E, view = null, result = null, screen = 'home', busy = false, secs = 0, tick = 0, waitTimer;
 
 // Time counts only while the question is visible.
@@ -12,12 +14,13 @@ const clock = () => { const now = performance.now(); if (tick) secs += (now - ti
 const refresh = async () => E.load(await store.all());
 const save = async events => { await store.append(events); await refresh(); if (events.length) channel?.postMessage('changed'); };
 const say = t => { live.textContent = ''; setTimeout(() => { live.textContent = t; }, 50); };
+const at = t => new Date(t).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}), here = () => new URL('./', location.href.split(/[?#]/)[0]).href;
 const gate = () => app ? {mode: 'gate', app} : {mode: 'practice'};
 const appName = () => E.S.settings.apps[app]?.name;
 function fail(e) { console.error(e); main.innerHTML = `<h1>Something went wrong</h1><p>${esc(e.message)}</p><button class="btn" data-a="reload">Reload</button>`; }
 
 function home() {
-  clearTimeout(waitTimer); screen = 'home'; view = result = null;
+  clearTimeout(waitTimer); screen = 'home'; view = result = app = null;
   const s = E.summary(Date.now()), st = E.S.settings, pct = s.today ? Math.round(100 * s.todayCorrect / s.today) : null;
   main.innerHTML = `<h1>Scroll Toll</h1>
   <p class="time">${mins(s.balance)}<small>min earned</small></p>
@@ -25,8 +28,27 @@ function home() {
   <div class="goal" role="progressbar" aria-label="Daily question goal" aria-valuemin="0" aria-valuemax="${st.dailyGoal}" aria-valuenow="${Math.min(s.today, st.dailyGoal)}"><i style="width:${Math.min(100, 100 * s.today / st.dailyGoal)}%"></i></div>
   <p class="mute">${s.today} of ${qs(st.dailyGoal, 'question')} today</p>
   <dl><dt>Accuracy today</dt><dd>${pct == null ? '–' : pct + '%'}</dd><dt>Correct in a row</dt><dd>${s.run}</dd><dt>Study streak</dt><dd>${qs(s.streak, 'day')}</dd><dt>Ready to review</dt><dd>${s.due}</dd><dt>Answered in total</dt><dd>${s.total}</dd></dl>
-  <button class="btn" data-a="next">${E.S.pending ? 'Continue question' : 'Answer a question'}</button>`;
+  <button class="btn" data-a="next">${E.S.pending ? 'Continue question' : 'Answer a question'}</button>
+  <h2 class="gap">Your apps</h2><ul class="apps">${Object.entries(st.apps).map(([k, a]) => { const u = E.until(k, Date.now());
+    return `<li><span>${esc(a.name)}<small>${u ? `Open until ${at(u)}` : `${a.per} min per correct answer`}</small></span><button class="link" data-a="app" data-app="${esc(k)}">${u ? 'Manage' : 'Use time'}<span class="sr"> for ${esc(a.name)}</span></button></li>`; }).join('')}</ul>
+  <p><button class="link" data-a="setup">Set up Shortcuts</button></p>`;
 }
+// Spend minutes on one app, or manage it while it is open.
+async function appScreen(k) {
+  await refresh(); app = k; screen = 'app'; view = result = null;
+  const a = E.S.settings.apps[k], now = Date.now(), u = E.until(k, now), left = mins(E.summary(now).balance); if (!a) return home();
+  const sizes = [...new Set([5, 10, 15, left].filter(m => m <= left && m > 0))].sort((x, y) => x - y);
+  main.innerHTML = `${bar()}<h2 class="big">${u ? `${esc(a.name)} is open until ${at(u)}` : `Open ${esc(a.name)}`}</h2>
+  ${u ? `<p class="mute">The clock keeps running if you leave ${esc(a.name)}. Lock it to keep unused minutes.</p><button class="btn" data-a="again">Go to ${esc(a.name)}</button><button class="btn alt" data-a="lock">Lock now</button>` : ''}
+  ${left ? `<fieldset class="sizes"><legend>${u ? 'Add time' : 'How long?'}</legend>${sizes.map(m => `<button class="btn${u ? ' alt' : ''}" data-a="unlock" data-min="${m}">${m} min</button>`).join('')}</fieldset>` : u ? '' : '<p>You have no earned time.</p>'}
+  <button class="btn${left || u ? ' alt' : ''}" data-a="next">Answer a question</button>
+  ${u ? '<p class="mute gap">Sent back here while it is still open? The Toll Unlock shortcut may not be working. <button class="link" data-a="setup">Check setup</button></p>' : ''}`;
+  scrollTo(0, 0);
+}
+// Hands over to the Toll Unlock shortcut, which remembers the closing time, starts a timer and opens the app.
+function launch(openApps, min, open) { const link = unlockLink(openApps, min, open); document.documentElement.dataset.link = link; location.href = link; }
+const goTo = k => { const now = Date.now(); launch(E.openApps(now), Math.max(1, Math.round((E.until(k, now) - now) / 6e4)), E.S.settings.apps[k].url); };
+function setup() { screen = 'setup'; main.innerHTML = `${bar()}${setupHTML(E.S.settings.apps, here())}`; scrollTo(0, 0); }
 const bar = () => `<div class="bar"><button class="link" data-a="home">Done</button><span class="mute">${mins(E.summary(Date.now()).balance)} min earned</span></div>`;
 
 async function next() {
@@ -59,7 +81,7 @@ function answered() {
   <p class="stem">${esc(view.text)}</p><fieldset>${view.choices.map((c, i) => { const g = i === r.correctSlot, m = i === r.slot && !g;
     return `<div class="opt done ${g ? 'good' : m ? 'miss' : ''}"><b>${LETTERS[i]}</b><div>${g ? `<em>Correct answer${i === r.slot ? ', your choice' : ''}</em><br>` : m ? '<em>Your choice</em><br>' : ''}${esc(c)}<small>${esc(r.reasons[i])}</small></div></div>`; }).join('')}</fieldset>
   <div class="tools"><button class="link" data-a="flag" aria-pressed="${view.flagged}">${view.flagged ? 'Remove flag' : 'Flag as difficult'}</button><button class="link" data-a="note">${view.note ? 'Edit note' : 'Add note'}</button><button class="link" data-a="report">Report an error</button></div><div id="extra"></div>
-  <div class="foot"><button class="btn" data-a="next">Next question</button></div>`;
+  <div class="foot">${appName() && mins(E.summary(Date.now()).balance) ? `<div class="two"><button class="btn alt" data-a="next">Next question</button><button class="btn" data-a="app" data-app="${esc(app)}">Open ${esc(appName())}</button></div>` : '<button class="btn" data-a="next">Next question</button>'}</div>`;
   scrollTo(0, 0); document.getElementById('rh').focus({preventScroll: true});
 }
 async function submit() {
@@ -71,16 +93,21 @@ async function submit() {
   result = r; answered();
 }
 const actions = {
-  home, next, reload: () => location.reload(),
+  home, next, setup, app: el => appScreen(el.dataset.app),
+  async unlock(el) { const k = app; await refresh(); await save(E.unlock(k, Number(el.dataset.min) * 60, Date.now())); await appScreen(k); goTo(k); },
+  async again() { await refresh(); if (E.until(app, Date.now())) goTo(app); else await appScreen(app); },
+  async lock() { const k = app; await refresh(); await save(E.lock(k, Date.now())); await appScreen(k); launch(E.openApps(Date.now()), 0, ''); },
+  test() { const [k, a] = Object.entries(E.S.settings.apps)[0], now = Date.now(); launch({[k]: now + 6e4, ...E.openApps(now)}, 1, a.url); },
+  async copy(el) { await navigator.clipboard.writeText(texts(here(), E.S.settings.apps)[el.dataset.t]); el.textContent = 'Copied'; setTimeout(() => { el.textContent = 'Copy'; }, 1500); }, reload: () => location.reload(),
   async flag() { const on = !view.flagged; await save([E.ev('flag', Date.now(), {q: view.id, on})]); view.flagged = on; const b = main.querySelector('[data-a=flag]'); b.textContent = on ? 'Remove flag' : 'Flag as difficult'; b.setAttribute('aria-pressed', on); },
   note() { document.getElementById('extra').innerHTML = `<label for="nt">Your note</label><textarea id="nt">${esc(view.note)}</textarea><button class="link" data-a="saveNote">Save note</button>`; document.getElementById('nt').focus(); },
   async saveNote() { const t = document.getElementById('nt').value.trim(); await save([E.ev('note', Date.now(), {q: view.id, text: t})]); view.note = t; document.getElementById('extra').innerHTML = ''; main.querySelector('[data-a=note]').textContent = t ? 'Edit note' : 'Add note'; say('Note saved'); },
   report() { document.getElementById('extra').innerHTML = `<label for="rt">What is wrong with this question?</label><textarea id="rt"></textarea><button class="link" data-a="sendReport">Remove it from my questions</button>`; document.getElementById('rt').focus(); },
   async sendReport() { await save([E.ev('report', Date.now(), {q: view.id, on: true, text: document.getElementById('rt').value.trim()})]); document.getElementById('extra').innerHTML = '<p class="mute">Removed. You won\'t see this question again.</p>'; main.querySelector('[data-a=report]').remove(); },
 };
-async function act(name) { if (busy) return; busy = true; clearTimeout(waitTimer); try { await (name === 'submit' ? submit() : actions[name]()); } catch (e) { fail(e); } finally { busy = false; } }
+async function act(name, el) { if (busy) return; busy = true; clearTimeout(waitTimer); try { await (name === 'submit' ? submit() : actions[name](el)); } catch (e) { fail(e); } finally { busy = false; } }
 
-main.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) act(b.dataset.a); });
+main.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) act(b.dataset.a, b); });
 main.addEventListener('change', e => { if (e.target.name === 'c') document.getElementById('go').disabled = false; });
 main.addEventListener('submit', e => { e.preventDefault(); act('submit'); });
 document.addEventListener('visibilitychange', async () => { clock(); if (E && document.visibilityState === 'visible' && screen === 'home' && !busy) { await refresh(); if (screen === 'home') home(); } });
@@ -90,6 +117,6 @@ try {
   await store.open();
   const pack = await fetch('packs/core-1.json').then(r => { if (!r.ok) throw new Error('The questions could not be loaded.'); return r.json(); });
   E = new Engine(new Bank(buildTopics(window.OUTLINE), [pack])); await refresh();
-  if (app) await act('next'); else home();
+  if (appName()) { const n = Date.now(); if (E.until(app, n) || (!E.S.pending && mins(E.summary(n).balance))) await appScreen(app); else await act('next'); } else home();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 } catch (e) { fail(e); }
