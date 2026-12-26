@@ -21,8 +21,8 @@ const num=v=>v===''||v==null||isNaN(+v)?null:+v;
 const LV=['Not started','Significant gap','Weak','Developing','Proficient','Mastered'];
 const SL=['Not started','Introduced','Learning','Developing','Proficient','Mastered'];
 const TAGS={gap:'Content gap',misread:'Misread question',calc:'Calculation',data:'Figure / data',time:'Timing',second:'Second-guessed'};
-const APP_V='3.3.0';
-const SRC={uw:'UWorld',aamc:'AAMC',other:'Other bank'};
+const APP_V='3.4.0';
+const SRC={uw:'UWorld',aamc:'AAMC',other:'Other bank',toll:'Scroll Toll'};
 const W=src=>src==='aamc'?2:1;
 const TYPES={content:'Content review',uw:'UWorld block',anki:'Anki',cars:'CARS',aamc:'AAMC practice',fl:'Full-length exam',review:'Review',other:'Other'};
 const SECKEYS=[['cp','Chem/Phys'],['cars','CARS'],['bb','Bio/Biochem'],['ps','Psych/Soc']];
@@ -68,7 +68,7 @@ let S=blank(), saveOK={ls:true,idb:false}, persisted=false, dirty=true, saveT=nu
 const isFL=r=>!!(r.fl||String(r.id||'').startsWith('pk1-uwfl'));
 const qbankDone=()=>S.records.reduce((a,r)=>a+(r.src==='uw'&&!r.s&&!isFL(r)?r.n:0),0);
 function normalize(o){const b=blank();for(const k in b)if(o[k]==null)o[k]=b[k];o.settings=Object.assign(b.settings,o.settings||{});o.settings.latest=Object.assign({},o.settings.latest||{});o.view=Object.assign(b.view,o.view||{});
-  o.records=(o.records||[]).filter(r=>r&&T[r.t]&&+r.n>0&&+r.c>=0&&+r.c<=+r.n&&isDate(r.d)).map(r=>({...r,id:r.id||uid(),n:+r.n,c:+r.c,src:SRC[r.src]?r.src:'uw'}));
+  o.records=(o.records||[]).filter(r=>r&&T[r.t]&&(+r.n>0||r.src==='toll'&&+r.rp>0)&&+r.c>=0&&+r.c<=+r.n&&isDate(r.d)).map(r=>({...r,id:r.id||uid(),n:+r.n,c:+r.c,src:SRC[r.src]?r.src:'uw'}));
   o.exams=(o.exams||[]).filter(x=>x&&isDate(x.d));o.sessions=(o.sessions||[]).filter(x=>x&&isDate(x.d));o.ankiDaily=(o.ankiDaily||[]).filter(x=>x&&isDate(x.d));
   for(const k in o.anki)if(!T[k])delete o.anki[k];o.v=2;return o}
 async function load(){
@@ -120,14 +120,14 @@ function clearSample(){S.records=S.records.filter(x=>!x.s);for(const k in S.anki
 
 /* ---------- mastery engine ---------- */
 let IDX={},CACHE={};
-function reindex(){if(!dirty)return;IDX={};CACHE={};S.records.forEach(r=>(IDX[r.t]||(IDX[r.t]=[])).push(r));dirty=false}
+function reindex(){if(!dirty)return;IDX={};CACHE={};S.records.forEach(r=>{if(r.n>0)(IDX[r.t]||(IDX[r.t]=[])).push(r)});dirty=false}
 const selfOf=id=>S.self[id]!=null?S.self[id]:(S.sample&&S.selfSample[id]!=null?S.selfSample[id]:0);
 function stats(id){
   reindex();if(CACHE[id])return CACHE[id];
   const recs=(IDX[id]||[]).slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
-  const n={uw:0,aamc:0,other:0},c={uw:0,aamc:0,other:0};const tags={};let flags=0,missSessions=0;
+  const n={uw:0,aamc:0,other:0,toll:0},c={uw:0,aamc:0,other:0,toll:0};const tags={};let flags=0,missSessions=0;
   recs.forEach(x=>{n[x.src]+=x.n;c[x.src]+=x.c;flags+=+x.flag||0;if(x.n>x.c)missSessions++;for(const k in x.tags||{})tags[k]=(tags[k]||0)+x.tags[k]});
-  const effN=n.uw+n.other+2*n.aamc, acc=effN?(c.uw+c.other+2*c.aamc)/effN:null;
+  const effN=n.uw+n.other+n.toll+2*n.aamc, acc=effN?(c.uw+c.other+c.toll+2*c.aamc)/effN:null;
   const anki=S.anki[id]||null, ret=anki&&anki.reviews>=20&&anki.ret!=null?anki.ret:null;
   const last=recs.length?recs[recs.length-1].d:null, daysSince=last?dayDiff(last,today()):null;
   let trend=null;
@@ -140,8 +140,8 @@ function stats(id){
   let lvl;
   if(ev==null)lvl=self?Math.min(self,3):0;
   else{lvl=self?Math.round(.75*ev+.25*self):ev;if(ev<5)lvl=Math.min(lvl,4);lvl=Math.max(1,lvl)}
-  return CACHE[id]={id,t:T[id],recs,uwN:n.uw,uwC:c.uw,aaN:n.aamc,aaC:c.aamc,otN:n.other,otC:c.other,qN:n.uw+n.aamc+n.other,effN,acc,anki,ret,last,daysSince,trend,self,sufficient,score,ev,capped,stale,lvl,flags,missSessions,
-    verified:ev!=null,over:ev!=null&&self>=4&&ev<=2,wrong:(n.uw-c.uw)+(n.aamc-c.aamc)+(n.other-c.other),tags};
+  return CACHE[id]={id,t:T[id],recs,uwN:n.uw,uwC:c.uw,aaN:n.aamc,aaC:c.aamc,otN:n.other,otC:c.other,tlN:n.toll,tlC:c.toll,qN:n.uw+n.aamc+n.other+n.toll,effN,acc,anki,ret,last,daysSince,trend,self,sufficient,score,ev,capped,stale,lvl,flags,missSessions,
+    verified:ev!=null,over:ev!=null&&self>=4&&ev<=2,wrong:(n.uw-c.uw)+(n.aamc-c.aamc)+(n.other-c.other)+(n.toll-c.toll),tags};
 }
 function priority(s){
   if(!s.verified)return null;
@@ -172,7 +172,7 @@ function nextAction(s){
 }
 function math(s){
   if(!s.effN)return 'No questions logged yet, so there is no evidence score. The color shown comes from your self-rating alone (striped, capped at Developing).';
-  let m=`Weighted accuracy = (${s.uwC+s.otC} + 2×${s.aaC}) ÷ (${s.uwN+s.otN} + 2×${s.aaN}) = ${pct(s.acc)}.`;
+  let m=`Weighted accuracy = (${s.uwC+s.otC+s.tlC} + 2×${s.aaC}) ÷ (${s.uwN+s.otN+s.tlN} + 2×${s.aaN}) = ${pct(s.acc)}.`;
   if(s.ret!=null)m+=` Evidence score = 0.7 × ${pct(s.acc)} + 0.3 × ${pct(s.ret)} Anki retention = ${pct(s.score)}.`;
   else if(s.anki)m+=' Anki retention isn\'t used until 20+ reviews are recorded.';
   if(!s.sufficient)return m+` That is ${s.effN} weighted questions; 10 are needed before grading.`;
@@ -243,7 +243,7 @@ function chart(id,cfg){
   if(CH.has(id))CH.get(id).disconnect();const o=new ResizeObserver(draw);o.observe(svg);CH.set(id,o);draw();
 }
 const ms=d=>pd(d).getTime();
-function weekly(recs,filter){const m={};recs.filter(filter).forEach(r=>{const k=weekStart(r.d);(m[k]||(m[k]={n:0,c:0}));m[k].n+=r.n;m[k].c+=r.c});return Object.keys(m).sort().map(k=>[ms(k),m[k].c/m[k].n])}
+function weekly(recs,filter){const m={};recs.filter(r=>r.n>0&&filter(r)).forEach(r=>{const k=weekStart(r.d);(m[k]||(m[k]={n:0,c:0}));m[k].n+=r.n;m[k].c+=r.c});return Object.keys(m).sort().map(k=>[ms(k),m[k].c/m[k].n])}
 const topicOptions=sel=>SECS.map(s=>`<optgroup label="${s.short}">${s.subjects.map(b=>b.topics.map(t=>`<option value="${t.id}"${t.id===sel?' selected':''}>${esc(b.name)} › ${esc(t.name)}</option>`).join('')).join('')}</optgroup>`).join('');
 let tt=null;function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2400)}
 function download(name,text,type){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);return true}catch(e){return false}}
@@ -510,7 +510,7 @@ function shTopic(id){
   <h3>Performance</h3>
   <div class="kv"><div><b>${s.uwN}</b><span>UWorld questions</span></div><div><b>${pct(s.uwN?s.uwC/s.uwN:null)}</b><span>UWorld accuracy</span></div>
     <div><b>${s.aaN}</b><span>AAMC questions</span></div><div><b>${pct(s.aaN?s.aaC/s.aaN:null)}</b><span>AAMC accuracy</span></div>
-    ${s.otN?`<div><b>${s.otN}</b><span>Other bank questions</span></div><div><b>${pct(s.otC/s.otN)}</b><span>Other bank accuracy</span></div>`:''}
+    ${s.otN?`<div><b>${s.otN}</b><span>Other bank questions</span></div><div><b>${pct(s.otC/s.otN)}</b><span>Other bank accuracy</span></div>`:''}${s.tlN?`<div><b>${s.tlN}</b><span>Scroll Toll questions (first tries)</span></div><div><b>${pct(s.tlC/s.tlN)}</b><span>Scroll Toll accuracy</span></div>`:''}
     <div><b>${a?a.cards:0}</b><span>Anki cards${a&&a.mature!=null?` · ${a.mature} mature`:''}</span></div><div><b>${pct(a?a.ret:null)}</b><span>Anki retention${a&&a.reviews?` · ${a.reviews} reviews`:''}</span></div>
     <div><b>${s.last?fmt(s.last):'—'}</b><span>Last studied${s.daysSince!=null?` · ${s.daysSince}d ago`:''}</span></div><div><b>${s.wrong}</b><span>Incorrect${s.flags?` · ${s.flags} flagged`:''}</span></div></div>
   <h3>Recurring error patterns</h3>
@@ -526,7 +526,7 @@ function shTopic(id){
   <form class="form" id="ankf"><div class="fgrid">${field('ac','Cards',a?a.cards:'','number','min="0" inputmode="numeric"')}${field('am','Mature',a&&a.mature!=null?a.mature:'','number','min="0" inputmode="numeric"')}${field('ar','Reviews',a?a.reviews:'','number','min="0" inputmode="numeric"')}${field('art','Retention %',a&&a.ret!=null?Math.round(a.ret*100):'','number','min="0" max="100" inputmode="decimal"')}</div>
     <p class="note">Card imports and AnkiConnect sync fill this automatically from your deck's tags.</p><p class="err" id="aerr"></p><div class="btns"><button class="btn ghost" type="submit">Save Anki stats</button></div></form>
   <h3>Logged sessions</h3>
-  ${s.recs.length?`<ul class="log">${s.recs.slice().reverse().map(r=>`<li><span>${fmt(r.d)} · ${SRC[r.src]} · ${r.c}/${r.n}${r.flag?` · ${r.flag} flagged`:''}${r.s?' · <em class="note">sample</em>':''}</span><button data-a="delRec" data-id="${r.id}" aria-label="Remove session">Remove</button></li>`).join('')}</ul>`:'<p class="empty">None yet.</p>'}
+  ${s.recs.length?`<ul class="log">${s.recs.slice().reverse().map(r=>`<li><span>${fmt(r.d)} · ${SRC[r.src]} · ${r.c}/${r.n}${r.flag?` · ${r.flag} flagged`:''}${r.s?' · <em class="note">sample</em>':''}</span>${r.src==='toll'?'':`<button data-a="delRec" data-id="${r.id}" aria-label="Remove session">Remove</button>`}</li>`).join('')}</ul>`:'<p class="empty">None yet.</p>'}
   <h3>Covers</h3><div class="chips">${t.subs.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`;
   if(s.recs.length>=2){const pts=[];let n=0,c=0;s.recs.forEach(r=>{n+=r.n*W(r.src);c+=r.c*W(r.src);pts.push([ms(r.d),c/n,r.c/r.n])});
     chart('tsvg',{series:[{pts:pts.map(p=>[p[0],p[2]]),c:'var(--mute)',m:'faint',w:0},{pts:pts.map(p=>[p[0],p[1]]),c:'var(--acc)'}],y:[0,1],ticks:[0,.25,.5,.75,1],tf:v=>v*100,refs:[{y:.85,c:'var(--l5)',l:'85%'}]})}
@@ -604,6 +604,7 @@ function shSettings(){const st=S.settings,lt=st.latest||{};
     <div class="fgrid">${field('sTot','Total',lt.total,'number','min="472" max="528"')}${SECKEYS.map(([k,l])=>field('sl'+k,l,lt[k],'number','min="118" max="132"')).join('')}${field('sBank','UWorld bank size (questions you plan to use)',st.uwBank,'number','min="0"')}</div>
     <p class="err" id="serr"></p><div class="btns"><button class="btn" type="submit">Save settings</button></div></form>
   <h3>Sync between devices</h3>${syncOn()?`<p class="note" style="margin-top:0">${SY.err?`<span class="err">${esc(SY.err)}</span><br>`:''}Results, Anki stats, scores and self-ratings sync through your Google script to every device where you've connected Google Calendar with the same link and phrase.${S.sync.at?` Last synced ${new Date(S.sync.at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}.`:''}</p><div class="btns"><button class="btn ghost" data-a="syncNow">Sync now</button><button class="btn ghost" data-a="gcalSetup">Connection</button></div>`:`<p class="note" style="margin-top:0">Off. Connect Google Calendar (Planner) on each device to turn it on.</p>`}
+  <h3>Scroll Toll</h3>${syncOn()?`<p class="note" style="margin-top:0">Questions you answer to unlock apps show up here by topic. In Safari, open Scroll Toll, tap Connect to MCAT tracker and paste this link. It contains your secret phrase, so don't share it.</p><div class="btns"><button class="btn ghost" data-a="tollLink">Copy connection link</button></div><p class="note" id="tolllink" hidden style="overflow-wrap:anywhere;user-select:all;-webkit-user-select:all"></p>`:`<p class="note" style="margin-top:0">Connect Google Calendar (Planner) first. Scroll Toll shares results through the same Google script.</p>`}
   <p class="note">App version ${APP_V}</p>
   <h3>Sample data</h3><p class="note">${S.sample?'Sample performance data is loaded to demonstrate the interface. None of it is yours.':'No sample data loaded. Everything shown is what you entered or imported.'}</p>
   <div class="btns">${S.sample?'<button class="btn warn" data-clear-sample>Remove sample data</button>':'<button class="btn ghost" data-load-sample>Load sample data</button>'}</div>
@@ -814,19 +815,26 @@ const SYNC_SET=['uwBank','goalQ','goalNew','goalJW','goalMin','hoursDay','daysWe
 const SY={busy:false,err:'',at:0,timer:null,ok:null};
 function syncOn(){return !!(S.settings.gcalUrl&&S.settings.gcalKey)}
 function syncItems(){const o={};
-  S.records.forEach(r=>{if(!r.s)o['r:'+r.id]=r});S.exams.forEach(x=>{if(!x.s)o['e:'+x.id]=x});
+  S.records.forEach(r=>{if(!r.s&&r.src!=='toll')o['r:'+r.id]=r});S.exams.forEach(x=>{if(!x.s)o['e:'+x.id]=x});
   Object.entries(S.anki).forEach(([t,a])=>{if(a&&!a.s)o['a:'+t]=a});S.ankiDaily.forEach(x=>{if(!x.s)o['d:'+x.d]=x});
   if(S.ankiDeck&&Object.keys(S.ankiDeck).length)o['k:deck']=S.ankiDeck;
   S.aamc.forEach(m=>{if(m.done!==''||m.total!==''||m.correct!=='')o['m:'+m.name]={name:m.name,done:m.done,total:m.total,correct:m.correct}});
   Object.entries(S.self).forEach(([t,v])=>{o['s:'+t]=v});SYNC_SET.forEach(k=>{o['g:'+k]=S.settings[k]});Object.entries(S.aliases).forEach(([k,v])=>{o['l:'+k]=v});Object.keys(S.seenQ).forEach(k=>{o['q:'+k]=1});return o}
+/* Scroll Toll (/toll/) sends one text per day and device: "code n c r|…" = topic, first tries, correct first tries, repeats.
+   Only Scroll Toll writes these; the tracker shows them as src 'toll' and never sends them back. */
+const tollCode=id=>{let h=2166136261;for(let i=0;i<id.length;i++)h=Math.imul(h^id.charCodeAt(i),16777619);return (h>>>0).toString(36).slice(-5)};
+const TOLL=Object.fromEntries(TOPICS.map(t=>[tollCode(t.id),t.id]));
+function tollDay(id,v){const imp='toll:'+id,d=String(id).slice(0,10);S.records=S.records.filter(r=>r.imp!==imp);if(!isDate(d))return;
+  String(v||'').split('|').forEach(s=>{const [code,...x]=s.split(' '),[n,c,rp]=x.map(Number),t=TOLL[code];
+    if(t&&[n,c,rp].every(q=>Number.isInteger(q)&&q>=0&&q<1e4)&&c<=n&&n+rp>0)S.records.push({id:imp+':'+code,t,src:'toll',d,n,c,rp,flag:0,tags:{},imp})})}
 function applyItem(k,v){const i=k.indexOf(':'),p=k.slice(0,i),id=k.slice(i+1);
   if(p==='r'){if(!v||!T[v.t])return;const j=S.records.findIndex(r=>r.id===id);if(j>=0)S.records[j]=v;else S.records.push(v)}
   else if(p==='e'){const j=S.exams.findIndex(x=>x.id===id);if(j>=0)S.exams[j]=v;else S.exams.push(v)}
   else if(p==='a'){if(T[id])S.anki[id]=v}else if(p==='d'){S.ankiDaily=S.ankiDaily.filter(x=>x.d!==id);S.ankiDaily.push(v)}
   else if(p==='k')S.ankiDeck=v;else if(p==='m'){if(!v||(v.done===''&&v.total===''&&v.correct===''))return;const m=S.aamc.find(x=>x.name===id);if(m)Object.assign(m,{done:v.done,total:v.total,correct:v.correct});else S.aamc.push({id:uid(),...v})}
-  else if(p==='s'){if(T[id])S.self[id]=v}else if(p==='g'){if(SYNC_SET.includes(id))S.settings[id]=v}else if(p==='l')S.aliases[id]=v;else if(p==='q')S.seenQ[id]=1}
+  else if(p==='s'){if(T[id])S.self[id]=v}else if(p==='g'){if(SYNC_SET.includes(id))S.settings[id]=v}else if(p==='x')tollDay(id,v);else if(p==='l')S.aliases[id]=v;else if(p==='q')S.seenQ[id]=1}
 function removeItem(k){const i=k.indexOf(':'),p=k.slice(0,i),id=k.slice(i+1);
-  if(p==='r')S.records=S.records.filter(r=>r.id!==id);else if(p==='e')S.exams=S.exams.filter(x=>x.id!==id);else if(p==='a')delete S.anki[id];else if(p==='d')S.ankiDaily=S.ankiDaily.filter(x=>x.d!==id)}
+  if(p==='r')S.records=S.records.filter(r=>r.id!==id);else if(p==='e')S.exams=S.exams.filter(x=>x.id!==id);else if(p==='x')tollDay(id,'');else if(p==='a')delete S.anki[id];else if(p==='d')S.ankiDaily=S.ankiDaily.filter(x=>x.d!==id)}
 const sUrl=extra=>{const u=S.settings.gcalUrl;return u+(u.includes('?')?'&':'?')+'key='+encodeURIComponent(S.settings.gcalKey)+extra};
 async function syncNow(manual){if(!syncOn()||SY.busy||!navigator.onLine&&!manual)return;if(storedAt()>(S.savedAt||0))await reloadState();if(document.visibilityState==='hidden'&&!manual)return;SY.busy=true;const Y=S.sync;
   try{// pull first so we don't send back what we just received
@@ -834,6 +842,9 @@ async function syncNow(manual){if(!syncOn()||SY.busy||!navigator.onLine&&!manual
     if(j.error)throw new Error(/date range|wrong/i.test(j.error)&&!/phrase/i.test(j.error)?'OLD':j.error);
     let got=0;(j.batches||[]).forEach(b=>{Object.entries(b.set||{}).forEach(([k,v])=>{applyItem(k,v);Y.sig[k]=JSON.stringify(v);got++});(b.del||[]).forEach(k=>{removeItem(k);delete Y.sig[k];got++})});
     if(j.now)Y.since=j.now;
+    if(!Y.toll){// first sync with this version: an older version may already have skipped past Scroll Toll days
+      const q=await(await fetch(sUrl('&action=pull&dev='+encodeURIComponent(Y.dev)+'&since=0'))).json();if(q.error)throw new Error(q.error);
+      (q.batches||[]).forEach(b=>Object.entries(b.set||{}).forEach(([k,v])=>{if(k.startsWith('x:'))applyItem(k,v)}));Y.toll=1}
     const cur=syncItems(),set={},del=[];Object.entries(cur).forEach(([k,v])=>{const s=JSON.stringify(v);if(Y.sig[k]!==s)set[k]=v});
     Object.keys(Y.sig).forEach(k=>{if(/^[rea]:/.test(k)&&!(k in cur))del.push(k)});
     if(Object.keys(set).length||del.length){const pr=await fetch(sUrl(''),{method:'POST',body:JSON.stringify({key:S.settings.gcalKey,dev:Y.dev,set,del})});const pj=JSON.parse(await pr.text());if(pj.error)throw new Error(pj.error);
@@ -890,7 +901,7 @@ function packSave(){const P=sheet.state.pack;if(!P)return;const ids=new Set((P.r
 const RANKS=[['Pre-med',0],['Applicant',600],['Interviewee',1500],['MS1',3000],['MS2',5000],['MS3',7500],['MS4',10500],['Intern',14000],['Resident',18500],['Chief resident',24000],['Fellow',31000],['Attending',40000]];
 const GOALS=()=>({q:num(S.settings.goalQ)||30,nw:num(S.settings.goalNew)||75,jw:num(S.settings.goalJW)||1,min:num(S.settings.goalMin)||((num(S.settings.hoursDay)||0)*60)||120});
 function dayStats(){const D={},g=d=>D[d]||(D[d]={q:0,c:0,aq:0,jw:0,jwq:0,rev:0,nw:0,min:0,fl:0,xp:0});
-  S.records.forEach(r=>{if(r.s)return;const x=g(r.d);if(r.src==='other'&&String(r.t).startsWith('cars.')){x.jwq+=r.n}else if(r.src==='aamc')x.aq+=r.n;x.q+=r.n;x.c+=r.c;x.xp+=(r.src==='aamc'?2:1)*(2*r.n+r.c)});
+  S.records.forEach(r=>{if(r.s)return;const x=g(r.d);if(r.src==='other'&&String(r.t).startsWith('cars.')){x.jwq+=r.n}else if(r.src==='aamc')x.aq+=r.n;const n=r.n+(+r.rp||0);x.q+=n;x.rp=(x.rp||0)+n-r.n;x.c+=r.c;x.xp+=(r.src==='aamc'?2:1)*(2*n+r.c)});
   // Jack Westin passages: logged sessions carry the passage count in the title; otherwise ~5 questions per passage
   const pp={};S.records.forEach(r=>{if(r.src==='other'&&String(r.t).startsWith('cars.')){const k=r.imp||r.id;if(!pp[k])pp[k]={d:r.d,n:0,p:0};pp[k].n+=r.n;pp[k].p=Math.max(pp[k].p,+r.pp||0)}});Object.values(pp).forEach(b=>{g(b.d).jw+=b.p||Math.max(1,Math.round(b.n/5))});
   S.ankiDaily.forEach(a=>{if(a.s)return;const x=g(a.d);x.rev+=+a.reviews||0;x.nw+=+a.newCards||0;x.xp+=Math.round((+a.reviews||0)/4+(+a.newCards||0)/2)});
@@ -906,7 +917,7 @@ function pulse(D){ // consecutive active days; one missed day per 7 is forgiven 
   return {n,alive:active(D[today()]),rest:rest.length}}
 function rankOf(xp){let i=0;RANKS.forEach((r,j)=>{if(xp>=r[1])i=j});const cur=RANKS[i],nx=RANKS[i+1];return {i,name:cur[0],at:cur[1],next:nx?nx[0]:null,to:nx?nx[1]:null,p:nx?(xp-cur[1])/(nx[1]-cur[1]):1}}
 function badges(D,P){const days=Object.keys(D).sort(),tot=days.reduce((a,d)=>({q:a.q+D[d].q,rev:a.rev+D[d].rev,jwq:a.jwq+D[d].jwq}),{q:0,rev:0,jwq:0});
-  const M=all(),lv=Object.values(M),best=Math.max(0,...days.map(d=>D[d].nw)),bestDay=Math.max(0,...days.map(d=>D[d].q>=20?D[d].c/D[d].q:0));
+  const M=all(),lv=Object.values(M),best=Math.max(0,...days.map(d=>D[d].nw)),bestDay=Math.max(0,...days.map(d=>D[d].q-(D[d].rp||0)>=20?D[d].c/(D[d].q-(D[d].rp||0)):0));
   const ex=S.exams.filter(e=>!e.s).sort((a,b)=>a.d<b.d?-1:1),pr=ex.some((e,i)=>i>0&&e.total>Math.max(...ex.slice(0,i).map(x=>x.total)));
   const retDay=S.ankiDaily.some(a=>+a.reviews>=100&&a.again!==''&&(1-a.again/a.reviews)>=.9);
   const B=(id,name,how,v,goal)=>({id,name,how,got:v>=goal,p:Math.min(1,v/goal),v,goal});
@@ -930,7 +941,7 @@ function gameHTML(){const D=dayStats(),P=pulse(D),xp=Object.values(D).reduce((a,
     ${ecg(D)}
     <p class="hint">${P.alive?`${T0.xp} XP today. Pulse is going.`:P.n?`Log anything today to keep your ${P.n}-day pulse.`:'Log a block, Anki reviews or a passage to start your pulse.'}${P.rest?' One rest day a week never breaks it.':''}</p></section>
   <section class="card rounds" aria-label="Today's rounds"><div class="hd"><h2>Today's rounds</h2><span class="note">${allDone?'All done: +50 XP':'+50 XP for all four'}</span></div>
-    <div class="rgrid">${ring(T0.q/G.q,'var(--g-uw)','UWorld Qs',T0.q,G.q)}${ring(T0.nw/G.nw,'var(--g-anki)','New cards',T0.nw,G.nw)}${ring(T0.jw/G.jw,'var(--g-jw)','Passages',T0.jw,G.jw)}${ring(T0.min/G.min,'var(--g-min)','Study min',T0.min,G.min)}</div>
+    <div class="rgrid">${ring(T0.q/G.q,'var(--g-uw)','Questions',T0.q,G.q)}${ring(T0.nw/G.nw,'var(--g-anki)','New cards',T0.nw,G.nw)}${ring(T0.jw/G.jw,'var(--g-jw)','Passages',T0.jw,G.jw)}${ring(T0.min/G.min,'var(--g-min)','Study min',T0.min,G.min)}</div>
     <button class="linkbtn" data-a="goals">Change targets</button></section>
   <div class="addbar">${ADD_TABS.map(([k,l])=>`<button class="btn${k==='uw'?'':' ghost'}" data-a="addOpen" data-v="${k}">+ ${l}</button>`).join('')}</div>
   <section class="card" aria-label="Badges"><div class="hd"><h2>Badges</h2><span class="note">${got.length} of ${Bs.length}</span></div>
@@ -1084,7 +1095,7 @@ const ACT={
   delRec:el=>{S.records=S.records.filter(x=>x.id!==el.dataset.id);refresh();toast('Session removed')},
   import:el=>openSheet('import',el.dataset.kind),
   uwPaste:()=>openSheet('add','uw'),pdfOpen:()=>openSheet('uwpdf'),allBadges:()=>openSheet('badges'),goals:()=>openSheet('goals'),pdfSave:()=>pdfSave(),packOpen:()=>openSheet('pack'),packSave:()=>packSave(),addOpen:el=>openSheet('add',el.dataset.v||''),addSave:()=>addSave(),
-  addTab:el=>{const st=sheet.state;st.src=el.dataset.v;st.text='';st.err='';S.view.addSrc=st.src;save();renderSheet()},syncNow:()=>syncNow(true),gcalSetup:()=>openSheet('gcal'),
+  addTab:el=>{const st=sheet.state;st.src=el.dataset.v;st.text='';st.err='';S.view.addSrc=st.src;save();renderSheet()},syncNow:()=>syncNow(true),tollLink:async()=>{const l=new URL('toll/',location.href.split(/[?#]/)[0]).href+'#connect='+btoa(unescape(encodeURIComponent(JSON.stringify({u:S.settings.gcalUrl,k:S.settings.gcalKey})))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');try{await navigator.clipboard.writeText(l);toast('Connection link copied')}catch(e){const p=$('#tolllink');p.textContent=l;p.hidden=false;toast('Select and copy the link below')}},gcalSetup:()=>openSheet('gcal'),
   gToggle:el=>{const k=el.dataset.k;if(S.gdone[k])delete S.gdone[k];else S.gdone[k]=1;refresh()},
   gRefresh:()=>{gcalFetch(weekStart(PD||today()),true);toast('Refreshing calendar…')},
   gDisconnect:()=>{S.settings.gcalUrl='';S.gcache={};GC.err='';closeSheet();refresh();toast('Google Calendar disconnected')},

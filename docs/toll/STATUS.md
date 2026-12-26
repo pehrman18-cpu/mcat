@@ -12,6 +12,7 @@ Tested with automated tests and in desktop Chromium at iPhone size. **Not yet tr
 - Screens: basic home, question, explanation; flag, note, report an error
 - Spending minutes: unlock an app for a chosen time, add time, lock early and keep the rest
 - Shortcuts setup screen for iOS 27. The link it sends is tested; **the shortcuts themselves have never been run**
+- Tracker connection, tested against the real `gcal-script.gs` in a simulated Google environment: daily results by topic go to the tracker; UWorld, AAMC and Anki results steer question choice here
 - Progress saved on the device; works offline; a question can't be swapped by leaving, or paid twice
 
 ## Outstanding, in order
@@ -20,7 +21,7 @@ Tested with automated tests and in desktop Chromium at iPhone size. **Not yet tr
 - [ ] Backup and restore
 - [ ] Analytics and mastery map
 - [ ] More questions (60 now; about 200 is the first target)
-- [ ] Question pack import, tracker sync and starting from your UWorld/Anki weak areas
+- [ ] Question pack import
 
 ## Known limitations
 - It interrupts, it does not block. You can leave the question or switch the shortcut off.
@@ -30,7 +31,8 @@ Tested with automated tests and in desktop Chromium at iPhone size. **Not yet tr
 - Progress lives in one browser on one device. Clearing Safari's website data deletes it, and there is no backup yet.
 - 60 questions is about three days at 20 a day before repeats. They cover 54 of 124 topics.
 - Calculations were recomputed by script. The rest of the science has had no independent expert review; use *Report an error* on anything doubtful.
+- Only first tries count toward tracker mastery; repeats count toward daily questions. The Claude iPhone widget doesn't count Scroll Toll yet.
 
 ## For development
-- Tests: `node --test toll/test/*.test.mjs` and `node toll/test/browser.mjs` (needs Playwright)
+- Tests: `node --test toll/test/*.test.mjs`, `node toll/test/browser.mjs` and `node toll/test/browser-tracker.mjs` (the last two need Playwright)
 - After changing any file in `toll/`: `node toll/tools/stamp.mjs`, so phones pick up the update

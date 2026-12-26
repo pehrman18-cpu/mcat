@@ -18,7 +18,7 @@ export const DEFAULTS = {
   cars: true, offSubjects: [],  // subject ids switched off, e.g. 'cp.physics'
   mix: {weak: 40, due: 30, fresh: 20, mastered: 10},
   dailyGoal: 20, weeklyGoal: 120, timer: false,
-  apps: {instagram: {name: 'Instagram', per: 5, url: 'instagram://'}, tiktok: {name: 'TikTok', per: 5, url: 'tiktok://'},
+  apps: {instagram: {name: 'Instagram', per: 5, url: 'instagram://'}, tiktok: {name: 'TikTok', per: 5, url: 'tiktok://'}, snapchat: {name: 'Snapchat', per: 5, url: 'snapchat://'},
     reddit: {name: 'Reddit', per: 10, url: 'reddit://'}, youtube: {name: 'YouTube', per: 10, url: 'youtube://'}},
 };
 
@@ -139,7 +139,8 @@ export const balance = (S, t) => live(S.lots, t).reduce((a, l) => a + l.left, 0)
 /* ---------- topic statistics ---------- */
 // Recent answers count more (half weight after 45 days) and every topic starts from three imaginary answers at 60%,
 // so a single miss does not mark a topic as weak.
-export function topicStats(S, bank, now) {
+// priors: {topic: {n, acc}} from the tracker. They act as at most 8 extra answers, so new results here soon outweigh them.
+export function topicStats(S, bank, now, priors = {}) {
   const M = new Map();
   for (const a of S.answers) {
     const t = a.topic || bank.questions.get(a.q)?.t; if (!t) continue;
@@ -147,11 +148,13 @@ export function topicStats(S, bank, now) {
     m.n++; m.wn += w; m.sec += a.sec; m.last = a.t; if (a.ok) { m.c++; m.wc += w; }
     M.set(t, m);
   }
-  for (const m of M.values()) {
-    m.acc = (m.wc + 1.8) / (m.wn + 3);
-    m.level = m.n < 3 ? 'new' : m.acc < 0.6 ? 'weak' : m.n >= 8 && m.acc >= 0.8 ? 'mastered' : 'developing';
+  for (const t in priors) if (bank.topics.has(t) && !M.has(t)) M.set(t, {n: 0, c: 0, wn: 0, wc: 0, sec: 0, last: 0});
+  for (const [t, m] of M) {
+    const p = priors[t], k = p ? Math.min(8, p.n / 2) : 0, seen = m.n + k;
+    m.acc = (m.wc + 1.8 + k * (p?.acc || 0)) / (m.wn + 3 + k);
+    m.level = seen < 3 ? 'new' : m.acc < 0.6 ? 'weak' : seen >= 8 && m.acc >= 0.8 ? 'mastered' : 'developing';
     m.mastery = m.acc * Math.min(1, m.n / 8);
-    m.avgSec = m.sec / m.n;
+    m.avgSec = m.n ? m.sec / m.n : null;
   }
   return M;
 }
@@ -162,8 +165,8 @@ const weighted = (items, weight, rand) => {
   for (let i = 0; i < items.length; i++) { r -= w[i]; if (r < 0) return items[i]; }
   return items[items.length - 1];
 };
-export function selectQuestion(S, bank, now, rand = Math.random) {
-  const st = S.settings, stats = topicStats(S, bank, now), topicOf = id => bank.questions.get(id)?.t;
+export function selectQuestion(S, bank, now, rand = Math.random, priors = {}) {
+  const st = S.settings, stats = topicStats(S, bank, now, priors), topicOf = id => bank.questions.get(id)?.t;
   const all = [...bank.questions.values()].filter(q => {
     const t = bank.topics.get(q.t);
     return !S.reports.has(q.id) && q.d >= st.minDiff && q.d <= st.maxDiff && !st.offSubjects.includes(t.sid) && (st.cars || t.section !== 'cars');
@@ -216,7 +219,7 @@ export function reward(S, app, now) {
 
 /* ---------- the engine used by the app ---------- */
 export class Engine {
-  constructor(bank, events = [], {rand = Math.random, uid = () => crypto.randomUUID()} = {}) { Object.assign(this, {bank, rand, uid}); this.load(events); }
+  constructor(bank, events = [], {rand = Math.random, uid = () => crypto.randomUUID()} = {}) { Object.assign(this, {bank, rand, uid, priors: {}}); this.load(events); }
   load(events) { this.events = events; this.S = replay(events); }
   // Methods below return new events. The app stores them first, then calls load() again.
   ev(k, t, data) { return {id: this.uid(), k, t, ...data}; }
@@ -226,7 +229,7 @@ export class Engine {
     const p = this.S.pending;
     if (p && this.bank.questions.has(p.q)) return {view: this.view(p), events: []};
     const wait = this.waitMs(now); if (wait) return {wait, events: []};
-    const pick = selectQuestion(this.S, this.bank, now, this.rand); if (!pick) return {empty: true, events: []};
+    const pick = selectQuestion(this.S, this.bank, now, this.rand, this.priors); if (!pick) return {empty: true, events: []};
     const ord = [0, 1, 2, 3];
     // number lists stay in order but may run either way, so position gives nothing away
     if (pick.q.keep) { if (this.rand() < 0.5) ord.reverse(); }
