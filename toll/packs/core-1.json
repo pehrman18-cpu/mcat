@@ -1,0 +1,1248 @@
+{
+ "schema": 1,
+ "id": "core",
+ "version": 1,
+ "title": "Core pack 1",
+ "passages": [
+  {
+   "id": "maps",
+   "title": "On maps",
+   "text": "We tend to praise a map for its accuracy, as if the ideal map were simply the territory made smaller. Yet the subway diagram that commuters trust most is flagrantly inaccurate: it straightens curves, equalizes distances, and drops whole neighborhoods. Riders do not complain, because the diagram answers the only question they ask of it, which is where to change trains. A survey map of the same city would answer a thousand questions and leave that one buried.\n\nThis is not to say that anything goes. A diagram that placed a transfer at the wrong station would be a bad diagram, however elegant. The omission of a river and the misplacing of a station are both departures from fact, but only the second betrays the reader. Fidelity, then, is owed not to the world in general but to a purpose, and a mapmaker who refuses to choose a purpose has not achieved neutrality. He has merely left the choosing to whoever must squint at the result."
+  },
+  {
+   "id": "repair",
+   "title": "On repair",
+   "text": "Museums once restored broken ceramics so that no visitor could detect the damage. The practice was defended as respect for the artist, whose vision the crack had interrupted. Current conservators more often leave the mend visible, filling a loss with plaster one shade lighter than the glaze. They, too, speak of respect, though now it is owed to the object's whole career rather than to its first day.\n\nI find the newer practice more honest, but its defenders overstate the case when they call the older one a kind of forgery. The invisible restorer did not wish to deceive buyers; he wished to spare viewers a distraction. What the older practice lacked was not integrity but curiosity. It assumed that a bowl had stopped meaning anything after it left the kiln, so that two centuries of use, breakage, and rescue could be wiped away like dust. The visible seam makes no such assumption. It asks us to consider that being kept, and being worth mending, may be among the most important things that ever happened to a thing."
+  },
+  {
+   "id": "noise",
+   "title": "On city noise",
+   "text": "When a city council proposes to reduce noise, it typically measures decibels. The approach has the appeal of objectivity, but residents' complaints track loudness only loosely. In one survey of apartment dwellers, a neighbor's muffled music drew more objections than a far louder commuter train. Asked to explain, respondents seldom mentioned volume. They said that the train ran on a schedule, or that the neighbor had been asked before.\n\nSuch answers suggest that annoyance is partly a judgment about conduct. A sound that no one could reasonably have prevented is weather; a sound that someone declined to prevent is an insult. If so, a policy that lowers average decibels while leaving residents no one to appeal to may leave complaints unchanged. None of this makes measurement useless, for sustained loud noise harms hearing whether or not it offends. But a council that treats annoyance as a symptom of loudness alone will find itself puzzled when quieter streets produce no quieter meetings."
+  }
+ ],
+ "questions": [
+  {
+   "id": "enz-1",
+   "t": "bb.biochemistry.enzymes",
+   "d": 3,
+   "q": "Adding a small molecule to an enzyme assay lowers the apparent Vmax from 120 to 60 μmol/min and the apparent Km from 8 to 4 μM. To which form of the enzyme does the molecule most likely bind?",
+   "c": [
+    "Only the enzyme–substrate complex",
+    "Only the free enzyme, at the active site",
+    "The free enzyme and the enzyme–substrate complex with equal affinity",
+    "The active site, through a covalent bond"
+   ],
+   "a": 0,
+   "w": [
+    "Binding only ES removes ES, lowering Vmax and pulling more enzyme into the bound form, which lowers apparent Km by the same factor.",
+    "Competitive binding raises apparent Km and leaves Vmax unchanged.",
+    "Pure noncompetitive inhibition lowers Vmax but leaves Km unchanged.",
+    "Covalent inactivation removes working enzyme, lowering Vmax while the remaining enzyme keeps its normal Km."
+   ],
+   "x": "Vmax and Km falling by the same factor is the signature of uncompetitive inhibition: the ratio Km/Vmax, and so the slope of the double-reciprocal plot, does not change."
+  },
+  {
+   "id": "enz-2",
+   "t": "bb.biochemistry.enzymes",
+   "d": 4,
+   "keep": true,
+   "q": "An enzyme has a Vmax of 200 nmol/min and is studied at a substrate concentration of 3Km. A competitive inhibitor is added that doubles the apparent Km. What is the new reaction rate, in nmol/min?",
+   "c": [
+    "75",
+    "100",
+    "120",
+    "150"
+   ],
+   "a": 2,
+   "w": [
+    "This halves the uninhibited rate, but doubling Km does not halve the rate when substrate is above Km.",
+    "This would be half of Vmax, which requires the substrate to equal the apparent Km.",
+    "v = 200 × 3/(2 + 3) = 120.",
+    "This is the uninhibited rate: 200 × 3/(1 + 3)."
+   ],
+   "x": "Use v = Vmax[S]/(Km + [S]) with [S] = 3 and apparent Km = 2 (in units of the original Km). The high substrate level partly overcomes the inhibitor."
+  },
+  {
+   "id": "aa-1",
+   "t": "bb.biochemistry.amino-acids",
+   "d": 3,
+   "keep": true,
+   "q": "What is the approximate net charge of the peptide Ala-Lys-Glu-His-Arg at pH 7.4? (The pKa of the histidine side chain is about 6.)",
+   "c": [
+    "0",
+    "+1",
+    "+2",
+    "+3"
+   ],
+   "a": 1,
+   "w": [
+    "This misses one of the two strongly basic side chains.",
+    "N-terminus +1, Lys +1, Arg +1, Glu −1, C-terminus −1, and His about 0 gives +1.",
+    "This counts histidine as fully protonated, but at 7.4 it is above its pKa and mostly neutral.",
+    "This adds the positive groups but ignores Glu and the C-terminus, which are negative."
+   ],
+   "x": "Compare each pKa with the pH. The two termini cancel, Lys and Arg are positive, Glu is negative, and His is mostly deprotonated."
+  },
+  {
+   "id": "prot-1",
+   "t": "bb.biochemistry.protein-function-and-analysis",
+   "d": 4,
+   "q": "A protein elutes at 120 kDa during size-exclusion chromatography under native conditions. SDS-PAGE gives a single 60 kDa band without reducing agent, and bands at 35 and 25 kDa with reducing agent. Which structure fits these results?",
+   "c": [
+    "Two identical units held together noncovalently, each made of a 35 and a 25 kDa chain joined by disulfide bonds",
+    "Two 35 kDa and two 25 kDa chains, all joined to one another by disulfide bonds",
+    "A single 120 kDa chain that the reducing agent cuts into fragments",
+    "Two 60 kDa chains joined to each other by disulfide bonds"
+   ],
+   "a": 0,
+   "w": [
+    "SDS separates the two 60 kDa units; the reducing agent then splits each into 35 and 25 kDa chains.",
+    "If disulfides linked everything, the band without reducing agent would stay at 120 kDa.",
+    "Reducing agents break disulfide bonds, not peptide bonds, and SDS alone already changed the size.",
+    "These would run at 120 kDa without reducing agent and at 60 kDa with it."
+   ],
+   "x": "Read each step by what it breaks: SDS disrupts noncovalent contacts (120 to 60), and the reducing agent breaks disulfides (60 to 35 + 25)."
+  },
+  {
+   "id": "oxp-1",
+   "t": "bb.biochemistry.oxidative-phosphorylation",
+   "d": 4,
+   "q": "A compound added to isolated, respiring mitochondria lowers ATP synthesis but raises oxygen consumption. Which action best accounts for both effects?",
+   "c": [
+    "It carries protons across the inner membrane",
+    "It blocks the proton channel of ATP synthase",
+    "It prevents electron transfer by cytochrome c oxidase",
+    "It blocks the import of ADP into the matrix"
+   ],
+   "a": 0,
+   "w": [
+    "Protons bypass ATP synthase, so less ATP is made, and the weaker gradient lets electron transport run faster.",
+    "Blocking the channel lets the gradient build up, which slows electron transport and oxygen use.",
+    "This enzyme reduces oxygen to water, so blocking it lowers oxygen consumption.",
+    "Without ADP, ATP synthase stalls and the gradient builds, which slows oxygen use."
+   ],
+   "x": "Electron transport is held back by the proton gradient it creates. Only an uncoupler dissipates that gradient without ATP synthesis, so respiration speeds up while ATP falls."
+  },
+  {
+   "id": "gly-1",
+   "t": "bb.biochemistry.glycolysis-and-gluconeogenesis",
+   "d": 4,
+   "q": "In liver, one bifunctional enzyme both makes fructose 2,6-bisphosphate (kinase activity) and degrades it (phosphatase activity). A mutation abolishes only the phosphatase activity. What is the most likely consequence during an overnight fast?",
+   "c": [
+    "Low blood glucose, because gluconeogenesis stays inhibited",
+    "High blood glucose, because glycolysis stays inhibited",
+    "Low blood glucose, because glycogen cannot be broken down",
+    "No change, because glucagon still lowers fructose 2,6-bisphosphate"
+   ],
+   "a": 0,
+   "w": [
+    "Fructose 2,6-bisphosphate stays high, which inhibits fructose 1,6-bisphosphatase and limits glucose production.",
+    "High fructose 2,6-bisphosphate activates PFK-1 and so stimulates glycolysis.",
+    "Glycogen phosphorylase does not depend on fructose 2,6-bisphosphate.",
+    "Glucagon lowers it largely by switching on the phosphatase activity, which is missing here."
+   ],
+   "x": "Fructose 2,6-bisphosphate signals the fed state: it activates PFK-1 and inhibits fructose 1,6-bisphosphatase. If it can't be removed, the liver can't switch properly to making glucose."
+  },
+  {
+   "id": "lip-1",
+   "t": "bb.biochemistry.lipid-and-protein-metabolism",
+   "d": 4,
+   "q": "Researchers create mice whose carnitine acyltransferase I is normal except that it no longer binds malonyl-CoA. Compared with normal mice, what should their liver cells do after a carbohydrate-rich meal?",
+   "c": [
+    "Oxidize fatty acids while also synthesizing them",
+    "Stop synthesizing fatty acids for lack of malonyl-CoA",
+    "Accumulate long-chain fatty acids that cannot enter mitochondria",
+    "Export acetyl-CoA from mitochondria as acylcarnitine instead of citrate"
+   ],
+   "a": 0,
+   "w": [
+    "Synthesis proceeds in the fed state, and with the brake removed, fatty acids still enter mitochondria and are oxidized.",
+    "The mutation changes one enzyme's response to malonyl-CoA, not the production of malonyl-CoA.",
+    "The transporter works; it has lost an inhibitor, so entry rises rather than falls.",
+    "Citrate still carries acetyl units out for synthesis; nothing in the mutation alters that route."
+   ],
+   "x": "Malonyl-CoA is both the building block for fatty acid synthesis and the signal that blocks mitochondrial entry of fatty acids. Losing the second role lets both pathways run at once, wasting energy."
+  },
+  {
+   "id": "carb-1",
+   "t": "bb.biochemistry.carbohydrates",
+   "d": 2,
+   "q": "Sucrose fails to react with Benedict's reagent, although both glucose and fructose react when tested alone. Which feature of sucrose explains this?",
+   "c": [
+    "Its glycosidic bond joins the anomeric carbons of both sugars",
+    "Its glycosidic bond is always in the α configuration",
+    "It contains a ketose, which cannot reduce copper ions",
+    "It is too large to be oxidized without a specific enzyme"
+   ],
+   "a": 0,
+   "w": [
+    "With both anomeric carbons locked in the bond, neither ring can open to give a reactive carbonyl.",
+    "Maltose also has an α linkage but is reducing, because one anomeric carbon is free.",
+    "Free fructose does react, because it converts to an aldose in basic solution.",
+    "Other disaccharides of the same size, such as lactose, react readily."
+   ],
+   "x": "A reducing sugar needs a free anomeric carbon so that the ring can open. Sucrose has none."
+  },
+  {
+   "id": "mem-1",
+   "t": "bb.cell-biology.membranes-and-transport",
+   "d": 3,
+   "q": "Bacteria grown at 37 °C are moved to 15 °C. Which change in membrane composition would best restore the original membrane fluidity?",
+   "c": [
+    "More cis double bonds in the fatty acid tails",
+    "Longer fatty acid tails",
+    "A higher proportion of saturated fatty acids",
+    "More hydrogen bonding between lipid head groups"
+   ],
+   "a": 0,
+   "w": [
+    "Cis double bonds kink the tails, preventing tight packing and offsetting the stiffening effect of cold.",
+    "Longer tails have more dispersion contacts and make the membrane more rigid.",
+    "Straight saturated tails pack closely and lower fluidity further.",
+    "Stronger attraction between head groups holds lipids together and reduces movement."
+   ],
+   "x": "Cold reduces fluidity, so the cell must weaken packing between tails, which it does with unsaturated or shorter chains."
+  },
+  {
+   "id": "mem-2",
+   "t": "bb.cell-biology.membranes-and-transport",
+   "d": 3,
+   "q": "Intestinal epithelial cells absorb glucose from the lumen through a Na⁺–glucose symporter. A drug that inhibits only the Na⁺/K⁺ ATPase is applied. What happens to glucose uptake through the symporter?",
+   "c": [
+    "It declines gradually as the sodium gradient runs down",
+    "It stops at once because the symporter hydrolyzes ATP",
+    "It is unaffected because the symporter does not use ATP",
+    "It increases because intracellular sodium rises"
+   ],
+   "a": 0,
+   "w": [
+    "The pump maintains the sodium gradient that powers the symporter, so uptake falls as that gradient fades.",
+    "The symporter does not hydrolyze ATP; its energy comes from the sodium gradient.",
+    "It uses no ATP directly, but depends on a gradient that ATP hydrolysis maintains.",
+    "Higher intracellular sodium shrinks the gradient, which weakens the driving force."
+   ],
+   "x": "This is secondary active transport. ATP is spent by the pump, stored as a sodium gradient, and then spent again to move glucose."
+  },
+  {
+   "id": "org-1",
+   "t": "bb.cell-biology.organelles-and-cytoskeleton",
+   "d": 3,
+   "q": "Cells from a patient cannot add the mannose 6-phosphate tag to newly made acid hydrolases. Where will most of these enzymes end up?",
+   "c": [
+    "Outside the cell",
+    "In lysosomes, but inactive",
+    "In the cytosol",
+    "In the endoplasmic reticulum"
+   ],
+   "a": 0,
+   "w": [
+    "Without the tag they are not sorted to lysosomes and follow the default secretory route.",
+    "The tag is needed for delivery, so few of the enzymes arrive in lysosomes at all.",
+    "The enzymes were threaded into the ER as they were made and stay separated from the cytosol by membrane.",
+    "Tagging happens in the Golgi, after the enzymes have already left the ER."
+   ],
+   "x": "Mannose 6-phosphate receptors in the trans-Golgi collect hydrolases for lysosomes. Proteins with no sorting signal are secreted by default."
+  },
+  {
+   "id": "cyc-1",
+   "t": "bb.cell-biology.cell-cycle-and-cancer",
+   "d": 4,
+   "q": "A chemotherapy drug prevents microtubules from shortening, leaving some kinetochores without proper tension. Dividing cells arrest before anaphase. Which event is directly prevented?",
+   "c": [
+    "Activation of the complex that destroys securin",
+    "Duplication of the chromosomes before division",
+    "Breakdown of the nuclear envelope",
+    "Contraction of the actin ring that divides the cytoplasm"
+   ],
+   "a": 0,
+   "w": [
+    "Unsatisfied kinetochores keep the anaphase-promoting complex off, so securin survives and separase stays inactive.",
+    "DNA was already replicated in S phase, before the spindle formed.",
+    "The envelope breaks down in prometaphase, before chromosomes line up.",
+    "This is delayed too, but only as a consequence: the ring contracts after anaphase has begun."
+   ],
+   "x": "The spindle checkpoint delays anaphase until all kinetochores are correctly attached. Its target is the anaphase-promoting complex, whose job includes destroying securin so sister chromatids can part."
+  },
+  {
+   "id": "gen-1",
+   "t": "bb.molecular-biology-and-genetics.mendelian-genetics",
+   "d": 4,
+   "keep": true,
+   "q": "A woman is healthy, but her brother has an autosomal recessive disease; their parents are healthy. She has a child with a man known to be a carrier. What is the probability that the child has the disease?",
+   "c": [
+    "1/8",
+    "1/6",
+    "1/4",
+    "1/3"
+   ],
+   "a": 1,
+   "w": [
+    "This uses 1/2 as her chance of being a carrier, ignoring that she is known to be healthy.",
+    "Her carrier chance is 2/3, and two carriers have a 1/4 chance: 2/3 × 1/4 = 1/6.",
+    "This assumes that she is certainly a carrier.",
+    "This uses 2/3 × 1/2, but two carriers have a 1/4 chance of an affected child, not 1/2."
+   ],
+   "x": "Both of her parents must be carriers. Because she is healthy, the aa outcome is ruled out, leaving Aa in two of the three remaining outcomes."
+  },
+  {
+   "id": "evo-1",
+   "t": "bb.molecular-biology-and-genetics.evolution-and-population-genetics",
+   "d": 3,
+   "keep": true,
+   "q": "An autosomal recessive condition affects 1 in 2,500 people in a population at Hardy–Weinberg equilibrium. Approximately what fraction of the population carries one copy of the allele?",
+   "c": [
+    "1 in 1,250",
+    "1 in 50",
+    "1 in 25",
+    "1 in 12"
+   ],
+   "a": 2,
+   "w": [
+    "This doubles the affected frequency q² instead of finding q first.",
+    "This is q, the frequency of the allele, not of carriers.",
+    "q = 1/50, so 2pq ≈ 2 × 1 × 1/50 = 1/25.",
+    "This doubles the carrier frequency a second time."
+   ],
+   "x": "Take the square root of the affected frequency to get q, then use 2pq. When q is small, p is close to 1 and carriers are about 2q."
+  },
+  {
+   "id": "mut-1",
+   "t": "bb.molecular-biology-and-genetics.mutations-and-dna-repair",
+   "d": 3,
+   "q": "A mutation deletes three consecutive nucleotides from an exon: the last nucleotide of one codon and the first two of the next. What is the most likely effect on the protein?",
+   "c": [
+    "One amino acid is lost and a neighbor may change",
+    "Every amino acid after the deletion is changed",
+    "Translation stops at the deletion",
+    "Two amino acids are lost and the rest are unaffected"
+   ],
+   "a": 0,
+   "w": [
+    "The leftover bases of the two codons combine into one codon, and the frame is restored after it.",
+    "That is the result of a frameshift, which needs a deletion that is not a multiple of three.",
+    "A stop appears only if the new combined codon happens to be a stop codon, which is unlikely.",
+    "Two codons become one, so the protein is shorter by one residue, not two."
+   ],
+   "x": "Three bases lost means the reading frame downstream is intact. Because the deletion straddles two codons, the merged codon may also encode a different amino acid."
+  },
+  {
+   "id": "reg-1",
+   "t": "bb.molecular-biology-and-genetics.gene-regulation",
+   "d": 4,
+   "q": "E. coli cells carry a mutation that destroys the lac repressor. They are grown with abundant glucose and no lactose. How will the lac operon be transcribed?",
+   "c": [
+    "At a low level, because CAP is not bound",
+    "At a high level, because nothing blocks RNA polymerase",
+    "Not at all, because no inducer is present",
+    "At a high level, because glucose raises cAMP"
+   ],
+   "a": 0,
+   "w": [
+    "The block is gone, but high glucose keeps cAMP low, so CAP does not help recruit RNA polymerase.",
+    "Removing the repressor permits transcription, but the promoter is weak without CAP.",
+    "The inducer acts only by releasing the repressor, and there is no repressor here.",
+    "Glucose lowers cAMP; it does not raise it."
+   ],
+   "x": "The operon has two controls. Strong transcription needs both the repressor off and cAMP–CAP bound. This mutant meets only the first condition."
+  },
+  {
+   "id": "resp-1",
+   "t": "bb.organ-systems.respiratory-system",
+   "d": 3,
+   "q": "Red blood cells stored for several weeks lose most of their 2,3-bisphosphoglycerate. Immediately after a large transfusion of these cells, how does oxygen delivery compare with that of fresh cells?",
+   "c": [
+    "Less oxygen is released to tissues because hemoglobin binds it more tightly",
+    "Less oxygen is loaded in the lungs because hemoglobin binds it more weakly",
+    "More oxygen is released to tissues because the curve shifts right",
+    "It is the same because 2,3-bisphosphoglycerate affects only fetal hemoglobin"
+   ],
+   "a": 0,
+   "w": [
+    "Without 2,3-BPG the oxygen-binding R state is favored, so the curve shifts left and unloading falls.",
+    "Losing 2,3-BPG raises affinity, so loading in the lungs is not impaired.",
+    "A right shift comes from more 2,3-BPG, not less.",
+    "Adult hemoglobin binds 2,3-BPG more strongly than fetal hemoglobin does."
+   ],
+   "x": "2,3-BPG stabilizes the deoxygenated T state. Removing it raises oxygen affinity, which helps loading slightly but hinders release where oxygen is needed."
+  },
+  {
+   "id": "ren-1",
+   "t": "bb.organ-systems.renal-system",
+   "d": 4,
+   "q": "A drug blocks NaCl reabsorption in the thick ascending limb of the loop of Henle. Even when antidiuretic hormone is high, the patient cannot produce concentrated urine. Why?",
+   "c": [
+    "The medulla lacks the gradient that draws water out",
+    "The collecting duct can no longer insert aquaporins",
+    "The descending limb becomes impermeable to water",
+    "The glomerular filtrate becomes more concentrated than plasma"
+   ],
+   "a": 0,
+   "w": [
+    "Salt pumped out here builds the medullary gradient; without it, open water channels have little to draw water out.",
+    "The hormone still triggers aquaporin insertion; the driving force is what is missing.",
+    "Water permeability of the descending limb does not depend on salt transport in the ascending limb.",
+    "Filtrate has about the same osmolarity as plasma, and the drug acts further along the nephron."
+   ],
+   "x": "Concentrating urine needs both permeability, from antidiuretic hormone, and a gradient, from the ascending limb. The drug removes the gradient."
+  },
+  {
+   "id": "endo-1",
+   "t": "bb.organ-systems.endocrine-system",
+   "d": 3,
+   "q": "A patient has low cortisol and high ACTH. An injection of ACTH produces no rise in cortisol. Where is the defect?",
+   "c": [
+    "Adrenal cortex",
+    "Anterior pituitary",
+    "Hypothalamus",
+    "Adrenal medulla"
+   ],
+   "a": 0,
+   "w": [
+    "The gland that makes cortisol fails to respond to its signal, and weak feedback lets ACTH climb.",
+    "A pituitary failure would give low ACTH.",
+    "A hypothalamic failure would lower CRH and therefore ACTH.",
+    "The medulla makes epinephrine and norepinephrine, not cortisol."
+   ],
+   "x": "High ACTH shows that the hypothalamus and pituitary are responding to low cortisol. No response to added ACTH places the fault in the target gland."
+  },
+  {
+   "id": "repro-1",
+   "t": "bb.organ-systems.reproduction-and-development",
+   "d": 3,
+   "q": "During the late follicular phase, a drug blocks estrogen receptors in the hypothalamus and anterior pituitary. Which effect is most likely in that cycle?",
+   "c": [
+    "Ovulation does not occur because the LH surge is absent",
+    "Ovulation occurs early because negative feedback is removed",
+    "The corpus luteum persists because LH stays high",
+    "Menstruation begins at once because estrogen can no longer act on the uterus"
+   ],
+   "a": 0,
+   "w": [
+    "Sustained high estrogen normally switches to positive feedback and triggers the surge; blocking its receptors prevents this.",
+    "Losing feedback may raise baseline LH, but ovulation needs the surge, which depends on estrogen's positive feedback.",
+    "No corpus luteum forms unless ovulation occurs.",
+    "The drug acts on the hypothalamus and pituitary, and estrogen still acts on the uterus."
+   ],
+   "x": "Near mid-cycle, high estrogen changes from inhibiting to stimulating LH release. That positive feedback produces the surge that causes ovulation."
+  },
+  {
+   "id": "neuro-1",
+   "t": "bb.organ-systems.nervous-system",
+   "d": 3,
+   "q": "The extracellular K⁺ concentration around a neuron rises from 4 to 8 mM while the intracellular concentration is unchanged. What is the immediate effect on the resting membrane potential?",
+   "c": [
+    "It becomes less negative because less K⁺ leaves the cell",
+    "It becomes more negative because more K⁺ leaves the cell",
+    "It becomes more negative because K⁺ carries positive charge outside",
+    "It does not change because the Na⁺/K⁺ ATPase sets the potential directly"
+   ],
+   "a": 0,
+   "w": [
+    "A smaller K⁺ gradient means less outward leak, so the interior stays less negative.",
+    "Raising K⁺ outside shrinks the outward gradient, so less leaves, not more.",
+    "The added K⁺ comes with anions, so the solution outside gains no net charge.",
+    "The pump maintains gradients, but the resting potential comes mainly from K⁺ leaking down its gradient."
+   ],
+   "x": "Resting potential sits near the K⁺ equilibrium potential. Halving the concentration ratio moves that potential toward zero, depolarizing the cell."
+  },
+  {
+   "id": "acid-1",
+   "t": "cp.general-chemistry.acids-and-bases",
+   "d": 3,
+   "keep": true,
+   "q": "A 100 mL sample of 0.10 M weak acid (pKa 4.8) is titrated with 0.10 M NaOH. What is the approximate pH after 75 mL of base has been added? (log 3 ≈ 0.48)",
+   "c": [
+    "4.3",
+    "4.8",
+    "5.3",
+    "8.7"
+   ],
+   "a": 2,
+   "w": [
+    "This inverts the ratio, giving pKa − log 3; more base must raise the pH above the pKa.",
+    "This is the pH at half-equivalence, after 50 mL.",
+    "Three quarters of the acid is now conjugate base, so pH = 4.8 + log(75/25) ≈ 5.3.",
+    "A basic pH like this appears near equivalence, at 100 mL."
+   ],
+   "x": "Added base converts acid to conjugate base one for one. At 75 mL the ratio of base to acid is 3 to 1, which goes into the Henderson–Hasselbalch equation."
+  },
+  {
+   "id": "eq-1",
+   "t": "cp.general-chemistry.equilibrium",
+   "d": 2,
+   "q": "The reaction N₂(g) + 3H₂(g) ⇌ 2NH₃(g) is exothermic. Which change increases its equilibrium constant?",
+   "c": [
+    "Lowering the temperature",
+    "Raising the pressure by shrinking the container",
+    "Continuously removing ammonia",
+    "Adding a catalyst"
+   ],
+   "a": 0,
+   "w": [
+    "For an exothermic reaction, cooling favors products and raises K.",
+    "This shifts the position toward ammonia, but K stays the same.",
+    "This changes Q, and the reaction responds until Q equals the same K again.",
+    "A catalyst speeds both directions equally and changes neither K nor the position."
+   ],
+   "x": "For a given reaction, only temperature changes K. The other changes alter yield or speed, not the constant."
+  },
+  {
+   "id": "ksp-1",
+   "t": "cp.general-chemistry.equilibrium",
+   "d": 4,
+   "keep": true,
+   "q": "The Ksp of AgCl is 1.8 × 10⁻¹⁰. What is its molar solubility in 0.10 M NaCl?",
+   "c": [
+    "1.8 × 10⁻¹¹ M",
+    "1.8 × 10⁻⁹ M",
+    "1.3 × 10⁻⁵ M",
+    "4.2 × 10⁻⁵ M"
+   ],
+   "a": 1,
+   "w": [
+    "This multiplies Ksp by 0.10 instead of dividing.",
+    "[Ag⁺] = Ksp/[Cl⁻] = 1.8 × 10⁻¹⁰/0.10 = 1.8 × 10⁻⁹ M.",
+    "This is the square root of Ksp, the solubility in pure water.",
+    "This takes a square root after dividing by 0.10, but only Ag⁺ is unknown."
+   ],
+   "x": "Chloride from NaCl swamps the amount from AgCl, so [Cl⁻] ≈ 0.10 M. The common ion makes AgCl far less soluble than in pure water."
+  },
+  {
+   "id": "thermo-1",
+   "t": "cp.general-chemistry.thermochemistry",
+   "d": 3,
+   "q": "A reaction has ΔH° = +40 kJ/mol and ΔS° = +125 J/(mol·K). Assuming both are constant with temperature, when is it spontaneous under standard conditions?",
+   "c": [
+    "Only above 320 K",
+    "Only below 320 K",
+    "At all temperatures",
+    "At no temperature"
+   ],
+   "a": 0,
+   "w": [
+    "ΔG° is negative once TΔS° exceeds ΔH°, which happens above 40,000/125 = 320 K.",
+    "At low temperature the unfavorable enthalpy dominates, so ΔG° is positive.",
+    "That needs a negative ΔH° with a positive ΔS°.",
+    "That needs a positive ΔH° with a negative ΔS°."
+   ],
+   "x": "Set ΔG° = ΔH° − TΔS° to zero and convert to the same units: T = 40,000 J ÷ 125 J/K = 320 K. A positive entropy change matters more as T rises."
+  },
+  {
+   "id": "echem-1",
+   "t": "cp.general-chemistry.electrochemistry",
+   "d": 3,
+   "q": "A galvanic cell runs on Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s). Which change increases its voltage?",
+   "c": [
+    "Raising the Cu²⁺ concentration at the cathode",
+    "Raising the Zn²⁺ concentration at the anode",
+    "Using a larger zinc electrode",
+    "Adding NaOH to precipitate Cu²⁺ at the cathode"
+   ],
+   "a": 0,
+   "w": [
+    "More reactant lowers Q, which raises E in the Nernst equation.",
+    "More product raises Q and lowers the voltage.",
+    "Solids do not appear in Q; a larger electrode lets the cell run longer, not at higher voltage.",
+    "This removes a reactant, raising Q and lowering the voltage."
+   ],
+   "x": "E = E° − (RT/nF) ln Q with Q = [Zn²⁺]/[Cu²⁺]. Anything that makes Q smaller increases the driving force."
+  },
+  {
+   "id": "kin-1",
+   "t": "cp.general-chemistry.kinetics",
+   "d": 3,
+   "keep": true,
+   "q": "Doubling [A] alone makes a reaction 4 times faster. Doubling both [A] and [B] makes it 8 times faster. By what factor does the rate change if [A] is tripled and [B] is halved?",
+   "c": [
+    "1.5",
+    "3",
+    "4.5",
+    "9"
+   ],
+   "a": 2,
+   "w": [
+    "This treats the reaction as first order in A.",
+    "This treats it as first order in A and ignores B.",
+    "Rate = k[A]²[B], so the factor is 3² × ½ = 4.5.",
+    "This handles A correctly but ignores the change in B."
+   ],
+   "x": "The first experiment gives order 2 in A. The second adds a further factor of 2 from doubling B, so the order in B is 1."
+  },
+  {
+   "id": "sn2-1",
+   "t": "cp.organic-chemistry.substitution-and-elimination",
+   "d": 4,
+   "q": "(R)-2-Bromobutane is treated with sodium cyanide in DMSO. What is the major organic product?",
+   "c": [
+    "(S)-2-methylbutanenitrile",
+    "(R)-2-methylbutanenitrile",
+    "A racemic mixture of 2-methylbutanenitrile",
+    "trans-2-Butene"
+   ],
+   "a": 0,
+   "w": [
+    "Cyanide attacks from the side opposite bromide, inverting the center; the priority order is parallel, so R becomes S.",
+    "This would require retention of configuration, which backside attack does not give.",
+    "Racemization indicates a carbocation, which a strong nucleophile in a polar aprotic solvent does not favor here.",
+    "Elimination is favored by strong, bulky bases; cyanide is a good nucleophile but only a moderate base."
+   ],
+   "x": "A good nucleophile, a polar aprotic solvent and a secondary halide point to SN2. Cyanide takes bromide's top priority, so physical inversion also changes the R/S label."
+  },
+  {
+   "id": "stereo-1",
+   "t": "cp.organic-chemistry.isomerism-and-stereochemistry",
+   "d": 3,
+   "keep": true,
+   "q": "How many distinct stereoisomers does tartaric acid, HOOC–CH(OH)–CH(OH)–COOH, have?",
+   "c": [
+    "2",
+    "3",
+    "4",
+    "8"
+   ],
+   "a": 1,
+   "w": [
+    "This counts only the enantiomeric pair and leaves out the meso form.",
+    "The R,R and S,S enantiomers plus one meso compound (R,S) make three.",
+    "2² = 4 is the maximum, but R,S and S,R are the same compound here.",
+    "This would need three stereocenters; there are two."
+   ],
+   "x": "Two stereocenters give at most four stereoisomers. Because both carry the same four groups, the R,S form has an internal mirror plane and is identical to S,R."
+  },
+  {
+   "id": "nmr-1",
+   "t": "cp.organic-chemistry.spectroscopy",
+   "d": 4,
+   "q": "A compound C₄H₈O₂ shows a strong IR absorption near 1740 cm⁻¹ and no broad absorption near 3000–3500 cm⁻¹. Its ¹H NMR has a triplet at 1.2 ppm (3H), a singlet at 2.0 ppm (3H) and a quartet at 4.1 ppm (2H). What is it?",
+   "c": [
+    "Ethyl acetate",
+    "Methyl propanoate",
+    "Butanoic acid",
+    "4-Hydroxy-2-butanone"
+   ],
+   "a": 0,
+   "w": [
+    "The quartet at 4.1 is OCH₂ beside CH₃, and the singlet at 2.0 is a CH₃ on a carbonyl.",
+    "Its singlet would be OCH₃ near 3.7 ppm, with the CH₂ quartet near 2.3 ppm.",
+    "An acid would show a broad O–H absorption and a proton above 10 ppm.",
+    "It would show a broad O–H absorption and no triplet–quartet ethyl pattern."
+   ],
+   "x": "The two esters have the same splitting patterns. Chemical shift decides: the quartet is at 4.1 ppm, so the CH₂ is the group attached to oxygen."
+  },
+  {
+   "id": "acyl-1",
+   "t": "cp.organic-chemistry.carboxylic-acids-and-derivatives",
+   "d": 4,
+   "q": "Acetyl-CoA, a thioester, transfers its acetyl group more readily than a comparable oxygen ester would. Which explanation is best?",
+   "c": [
+    "Sulfur donates electron density to the carbonyl poorly",
+    "Sulfur is more electronegative than oxygen, so the carbonyl carbon is more positive",
+    "Sulfur forms a stronger bond to the carbonyl carbon than oxygen does",
+    "Thiolates are stronger bases than alkoxides, so they leave more easily"
+   ],
+   "a": 0,
+   "w": [
+    "Poor overlap between sulfur's 3p and carbon's 2p orbitals weakens resonance, leaving the carbonyl more reactive.",
+    "Sulfur is less electronegative than oxygen.",
+    "The C–S bond is weaker than the C–O bond, and a stronger bond would make transfer harder.",
+    "Thiolates are weaker bases than alkoxides, which is why they are better leaving groups."
+   ],
+   "x": "Resonance from the heteroatom stabilizes acyl compounds and reduces their reactivity. Sulfur provides less of it, and thiolate is also a better leaving group."
+  },
+  {
+   "id": "sep-1",
+   "t": "cp.organic-chemistry.separation-and-purification",
+   "d": 3,
+   "q": "Benzoic acid, aniline and naphthalene are dissolved in diethyl ether. The solution is shaken once with aqueous sodium bicarbonate. What does the aqueous layer mainly contain?",
+   "c": [
+    "Benzoate ion",
+    "Anilinium ion",
+    "Naphthalene",
+    "Benzoate and anilinium ions"
+   ],
+   "a": 0,
+   "w": [
+    "Bicarbonate is strong enough to deprotonate a carboxylic acid, giving a water-soluble salt.",
+    "Aniline becomes charged only in acid; a basic solution leaves it neutral and in the ether.",
+    "Naphthalene has no acidic or basic group and stays in the ether.",
+    "Aniline needs an acid wash to be protonated, so only the acid is extracted here."
+   ],
+   "x": "A compound moves into water when it becomes charged. A base wash extracts acids, an acid wash extracts amines, and neutral compounds remain in the organic layer."
+  },
+  {
+   "id": "flu-1",
+   "t": "cp.physics.fluids",
+   "d": 4,
+   "keep": true,
+   "q": "Blood (density 1,000 kg/m³) moves at 0.30 m/s in a horizontal artery. A plaque halves the vessel's radius at one point. Treating blood as an ideal fluid, by how much does the pressure fall at the plaque?",
+   "c": [
+    "135 Pa",
+    "675 Pa",
+    "720 Pa",
+    "1,350 Pa"
+   ],
+   "a": 1,
+   "w": [
+    "This doubles the speed, but speed depends on area, which falls by a factor of four.",
+    "Speed rises to 1.2 m/s, and ½(1,000)(1.2² − 0.30²) = 675 Pa.",
+    "This uses only the final speed and leaves out the initial 0.30 m/s.",
+    "This leaves out the factor of ½ in Bernoulli's equation."
+   ],
+   "x": "Continuity: half the radius is a quarter of the area, so four times the speed. Bernoulli at constant height: ΔP = ½ρ(v₂² − v₁²)."
+  },
+  {
+   "id": "flu-2",
+   "t": "cp.physics.fluids",
+   "d": 3,
+   "keep": true,
+   "q": "An arteriole's radius decreases by 20% while the pressure difference along it stays constant. Assuming laminar flow, about what fraction of the original flow remains?",
+   "c": [
+    "41%",
+    "51%",
+    "64%",
+    "80%"
+   ],
+   "a": 0,
+   "w": [
+    "Flow varies with the fourth power of radius, and 0.8⁴ ≈ 0.41.",
+    "This is 0.8³, one power too few.",
+    "This is 0.8², which gives the change in area, not flow.",
+    "This assumes that flow is directly proportional to radius."
+   ],
+   "x": "Poiseuille's law makes flow proportional to r⁴. That is why small changes in arteriole diameter control blood flow so strongly."
+  },
+  {
+   "id": "circ-1",
+   "t": "cp.physics.circuits",
+   "d": 2,
+   "q": "Two identical light bulbs are connected in parallel to an ideal battery. One bulb burns out, breaking its branch. What happens?",
+   "c": [
+    "The other bulb's brightness is unchanged and the battery current halves",
+    "The other bulb becomes brighter and the battery current is unchanged",
+    "The other bulb goes out and the battery current drops to zero",
+    "The other bulb dims and the battery current halves"
+   ],
+   "a": 0,
+   "w": [
+    "Each branch has the full battery voltage, so the second bulb is unaffected while one of two equal currents is lost.",
+    "This would require current to be redirected, but an ideal battery fixes voltage, not current.",
+    "This describes bulbs in series, where one break opens the whole circuit.",
+    "Its voltage and resistance are unchanged, so its power cannot fall."
+   ],
+   "x": "In parallel, branches share the same voltage and work independently. The battery supplies the sum of the branch currents."
+  },
+  {
+   "id": "opt-1",
+   "t": "cp.physics.geometric-optics",
+   "d": 3,
+   "q": "An object stands 30 cm in front of a converging lens with a focal length of 20 cm. Which describes the image?",
+   "c": [
+    "Real, inverted and twice the object's size",
+    "Virtual, upright and twice the object's size",
+    "Real, inverted and half the object's size",
+    "Virtual, upright and half the object's size"
+   ],
+   "a": 0,
+   "w": [
+    "1/i = 1/20 − 1/30 = 1/60, so i = +60 cm and m = −60/30 = −2.",
+    "A virtual image forms only when the object is inside the focal length.",
+    "The image shrinks only when the object is beyond twice the focal length, 40 cm.",
+    "A converging lens never makes a reduced virtual image."
+   ],
+   "x": "With the object between f and 2f, a converging lens gives a real, inverted, enlarged image beyond 2f. The thin lens equation confirms i = 60 cm."
+  },
+  {
+   "id": "snd-1",
+   "t": "cp.physics.sound",
+   "d": 3,
+   "keep": true,
+   "q": "A small siren measures 80 dB at a distance of 2 m. Ignoring reflections and absorption, what is the sound level at 20 m?",
+   "c": [
+    "60 dB",
+    "70 dB",
+    "72 dB",
+    "80 dB"
+   ],
+   "a": 0,
+   "w": [
+    "Ten times the distance gives 1/100 of the intensity, a fall of 20 dB.",
+    "This assumes that intensity falls in direct proportion to distance.",
+    "This lowers the level by a tenth, but decibels are logarithmic and do not scale that way.",
+    "This treats the level as fixed by the source, but intensity falls as sound spreads out."
+   ],
+   "x": "Intensity spreads as 1/r². The level changes by 10 log(1/100) = −20 dB."
+  },
+  {
+   "id": "work-1",
+   "t": "cp.physics.work-energy-and-power",
+   "d": 3,
+   "keep": true,
+   "q": "A 2 kg block slides from rest down a frictionless ramp 5 m high, then along a rough floor with a kinetic friction coefficient of 0.5. How far does it slide along the floor before stopping?",
+   "c": [
+    "2.5 m",
+    "5 m",
+    "10 m",
+    "20 m"
+   ],
+   "a": 2,
+   "w": [
+    "This multiplies the height by the coefficient instead of dividing.",
+    "This ignores the coefficient, treating friction as equal to the weight.",
+    "mgh = μmgd, so d = h/μ = 5/0.5 = 10 m.",
+    "This multiplies by the mass, but mass cancels."
+   ],
+   "x": "All the gravitational potential energy is removed by friction. Mass and g appear on both sides and cancel, leaving d = h/μ."
+  },
+  {
+   "id": "coul-1",
+   "t": "cp.physics.electrostatics",
+   "d": 2,
+   "keep": true,
+   "q": "Two point charges exert a force F on each other. One charge is doubled and the distance between them is halved. What is the new force?",
+   "c": [
+    "F",
+    "2F",
+    "4F",
+    "8F"
+   ],
+   "a": 3,
+   "w": [
+    "This assumes that the two changes cancel, but both of them increase the force.",
+    "This accounts for the charge but not the distance.",
+    "This accounts for the distance but not the charge.",
+    "Doubling a charge gives 2, halving the distance gives 4, and together they give 8."
+   ],
+   "x": "Coulomb's law: F is proportional to q₁q₂/r². The factors multiply: 2 ÷ (½)² = 8."
+  },
+  {
+   "id": "learn-1",
+   "t": "ps.psychology.learning",
+   "d": 2,
+   "q": "A person refreshes a social feed over and over because an interesting post appears after an unpredictable number of refreshes. Which reinforcement schedule does this illustrate?",
+   "c": [
+    "Variable ratio",
+    "Variable interval",
+    "Fixed ratio",
+    "Fixed interval"
+   ],
+   "a": 0,
+   "w": [
+    "Reward depends on the number of responses, and that number varies.",
+    "This would apply if rewards became available after unpredictable amounts of time, whatever the number of refreshes.",
+    "This would need a reward after a set number of refreshes.",
+    "This would need a reward for the first refresh after a set time."
+   ],
+   "x": "Ask two questions: does reward depend on responses or time, and is it predictable? Unpredictable response counts produce high, steady responding that resists extinction."
+  },
+  {
+   "id": "learn-2",
+   "t": "ps.psychology.learning",
+   "d": 3,
+   "q": "A student feels intense anxiety before class presentations. After skipping one, the student feels immediate relief and begins to skip them regularly. Which process maintains the skipping?",
+   "c": [
+    "Negative reinforcement",
+    "Positive reinforcement",
+    "Negative punishment",
+    "Extinction"
+   ],
+   "a": 0,
+   "w": [
+    "A behavior becomes more frequent because it removes something unpleasant.",
+    "This adds something pleasant after a behavior; here an unpleasant state is taken away.",
+    "Punishment makes a behavior less frequent, but skipping increased.",
+    "Extinction weakens a behavior when reinforcement stops; skipping is still being reinforced."
+   ],
+   "x": "Reinforcement means that the behavior increases, and negative means that something is removed. Relief from anxiety is why avoidance is so persistent."
+  },
+  {
+   "id": "memo-1",
+   "t": "ps.psychology.memory",
+   "d": 2,
+   "q": "A traveler who studied Spanish for years begins an intensive Italian course. Soon Italian words come to mind when the traveler tries to recall Spanish vocabulary. What does this illustrate?",
+   "c": [
+    "Retroactive interference",
+    "Proactive interference",
+    "Source monitoring error",
+    "Decay of long-term memory"
+   ],
+   "a": 0,
+   "w": [
+    "Newer learning (Italian) disrupts recall of older learning (Spanish).",
+    "This is the reverse: older learning disrupts the newer.",
+    "This is misremembering where information came from, not failing to retrieve it.",
+    "Decay is loss through time and disuse; here specific competing words intrude."
+   ],
+   "x": "Name interference by the direction in which it acts. Retroactive interference acts backward, onto older memories."
+  },
+  {
+   "id": "dis-1",
+   "t": "ps.psychology.psychological-disorders",
+   "d": 4,
+   "q": "A patient has had two major depressive episodes. The patient also describes a five-day period of elevated mood, little need for sleep and rapid speech that others noticed, but that caused no serious problems, psychosis or hospital stay. Which diagnosis fits best?",
+   "c": [
+    "Bipolar II disorder",
+    "Bipolar I disorder",
+    "Major depressive disorder",
+    "Cyclothymic disorder"
+   ],
+   "a": 0,
+   "w": [
+    "At least one hypomanic episode together with at least one major depressive episode defines it.",
+    "This needs a manic episode, which lasts at least a week or requires hospital care and causes marked impairment.",
+    "A history of hypomania rules this out.",
+    "This involves at least two years of symptoms that never meet full criteria for either type of episode."
+   ],
+   "x": "The elevated period meets the four-day minimum for hypomania and lacks the severity of mania. Combined with major depression, that is bipolar II."
+  },
+  {
+   "id": "sens-1",
+   "t": "ps.psychology.sensation",
+   "d": 2,
+   "keep": true,
+   "q": "A person can just tell a 100 g weight from a 102 g weight. According to Weber's law, what is the smallest increase that the person will detect in a 250 g weight?",
+   "c": [
+    "2 g",
+    "2.5 g",
+    "5 g",
+    "50 g"
+   ],
+   "a": 2,
+   "w": [
+    "This assumes that the detectable difference is a fixed amount rather than a proportion.",
+    "This uses 1%, but the detectable proportion is 2%.",
+    "The Weber fraction is 2/100, and 2% of 250 g is 5 g.",
+    "This is 20% of the weight, a misplaced decimal."
+   ],
+   "x": "Weber's law says that the just noticeable difference is a constant proportion of the original stimulus."
+  },
+  {
+   "id": "group-1",
+   "t": "ps.social-psychology.social-influence",
+   "d": 3,
+   "q": "Members of a committee each mildly favor stricter parking rules. After an hour of discussion in which they share their reasons, they vote for rules much stricter than any member first proposed. What does this illustrate?",
+   "c": [
+    "Group polarization",
+    "Groupthink",
+    "Social loafing",
+    "Deindividuation"
+   ],
+   "a": 0,
+   "w": [
+    "Discussion among like-minded people pushed their shared view to a more extreme position.",
+    "Groupthink is suppressing doubts to keep harmony; no one here is described as holding back disagreement.",
+    "This is putting in less effort when working in a group.",
+    "This is losing self-awareness and restraint in an anonymous crowd."
+   ],
+   "x": "The key evidence is a shift in the direction the members already leaned. Hearing new arguments for a shared view strengthens it."
+  },
+  {
+   "id": "attr-1",
+   "t": "ps.social-psychology.social-perception-and-bias",
+   "d": 2,
+   "q": "A nurse sees a new colleague arrive late and concludes that the colleague is careless, without considering that a train line was closed that morning. Which concept best describes this?",
+   "c": [
+    "Fundamental attribution error",
+    "Self-serving bias",
+    "Just-world belief",
+    "Stereotype threat"
+   ],
+   "a": 0,
+   "w": [
+    "The nurse explains another person's behavior by character and overlooks the situation.",
+    "This concerns explaining one's own successes and failures in a flattering way.",
+    "This is believing that people get what they deserve.",
+    "This is performing worse for fear of confirming a stereotype about one's group."
+   ],
+   "x": "When judging others, people overweight personality and underweight circumstances. The closed train line is the situational cause that was missed."
+  },
+  {
+   "id": "strat-1",
+   "t": "ps.sociology.social-stratification-and-inequality",
+   "d": 3,
+   "q": "Two students earn identical grades. One, whose parents are professors, knows how to address faculty and which phrases impress an admissions panel, and is judged \"more polished.\" Which resource best explains the advantage?",
+   "c": [
+    "Cultural capital",
+    "Social capital",
+    "Economic capital",
+    "Achieved status"
+   ],
+   "a": 0,
+   "w": [
+    "Knowledge, manners and speech valued by an institution work as a resource that parents can pass on.",
+    "This is benefit from networks and connections; no contact intervened here.",
+    "This is money and property, which are not mentioned.",
+    "This is a position gained through effort; the advantage here came from family background."
+   ],
+   "x": "Ask what is actually doing the work. It is familiarity with the institution's style, not contacts or money, which makes it cultural capital."
+  },
+  {
+   "id": "theo-1",
+   "t": "ps.sociology.sociological-theories",
+   "d": 3,
+   "q": "A sociologist argues that hospital billing rules persist because they protect the income of insurers and administrators at patients' expense. Which perspective does this argument reflect?",
+   "c": [
+    "Conflict theory",
+    "Functionalism",
+    "Symbolic interactionism",
+    "Social constructionism"
+   ],
+   "a": 0,
+   "w": [
+    "It explains an institution by unequal power and competing interests.",
+    "This would explain the rules by how they contribute to the stability of society.",
+    "This would focus on meanings in face-to-face exchanges, such as between a patient and a clerk.",
+    "This would examine how a shared category, such as \"medical necessity,\" came to be treated as real."
+   ],
+   "x": "The question to ask is who benefits. An answer that sets one group's gain against another's loss points to conflict theory."
+  },
+  {
+   "id": "des-1",
+   "t": "ps.research-methods-and-statistics.research-design",
+   "d": 3,
+   "q": "Researchers find that adults who chose to join a running club score higher on a memory test than adults who did not join. Which change would best allow the researchers to conclude that running improves memory?",
+   "c": [
+    "Randomly assigning adults to run or not to run",
+    "Recruiting a much larger number of club members",
+    "Using a memory test with higher test–retest reliability",
+    "Having scorers who do not know who joined the club"
+   ],
+   "a": 0,
+   "w": [
+    "Random assignment makes the groups comparable in other respects, so a later difference can be credited to running.",
+    "A larger sample gives a more precise estimate of a difference that could still be due to preexisting traits.",
+    "A more consistent test reduces error but leaves the groups self-selected.",
+    "Blinding prevents scoring bias but not differences between people who join and people who do not."
+   ],
+   "x": "People who choose to run may already be healthier or better rested. Only random assignment deals with such confounds, both measured and unmeasured."
+  },
+  {
+   "id": "stat-1",
+   "t": "ps.research-methods-and-statistics.inferential-statistics",
+   "d": 3,
+   "q": "A trial reports a relative risk of heart attack of 0.80 for a new drug compared with placebo, with a 95% confidence interval of 0.62 to 1.04. Which conclusion is best supported?",
+   "c": [
+    "The effect is not statistically significant at the 0.05 level",
+    "The drug lowers the risk of heart attack by 20% in the population",
+    "The drug has been shown to have no effect",
+    "There is a 95% chance that the drug is beneficial"
+   ],
+   "a": 0,
+   "w": [
+    "The interval includes 1.0, the value that means no difference in risk.",
+    "This is the estimate from one sample; the interval shows that other values are also plausible.",
+    "The data are also compatible with a sizable benefit, so no effect has not been shown.",
+    "A confidence interval does not state the probability that a treatment works."
+   ],
+   "x": "For ratios, the no-effect value is 1. An interval that includes it is not significant, but absence of significance is not evidence of no effect."
+  },
+  {
+   "id": "stat-2",
+   "t": "ps.research-methods-and-statistics.descriptive-statistics",
+   "d": 2,
+   "q": "In a clinic, most visits last 10 to 15 minutes, but a few last over 90 minutes. Which statement about visit length is most likely true?",
+   "c": [
+    "The mean is greater than the median",
+    "The median is greater than the mean",
+    "The mean and the median are about equal",
+    "The mode is greater than both the mean and the median"
+   ],
+   "a": 0,
+   "w": [
+    "A few very long visits pull the mean upward and barely move the median.",
+    "This fits a distribution with a few unusually short visits.",
+    "This fits a symmetrical distribution.",
+    "The most common visits are short, so the mode lies below the mean."
+   ],
+   "x": "The distribution is skewed right. The mean follows extreme values, while the median depends only on order, which makes it the better summary here."
+  },
+  {
+   "id": "cars-m1",
+   "t": "cars.foundations-of-comprehension.main-idea-and-purpose",
+   "d": 3,
+   "p": "maps",
+   "q": "Which statement best expresses the central claim of the passage?",
+   "c": [
+    "A map should be judged by how well it serves its purpose",
+    "Accurate maps are generally less useful than simplified ones",
+    "Mapmakers should avoid imposing their own choices on their readers",
+    "Commuters value elegance more than factual detail"
+   ],
+   "a": 0,
+   "w": [
+    "The passage states that fidelity is owed \"to a purpose\" and uses both examples to support this.",
+    "The passage faults a survey map only for the commuter's question, not in general.",
+    "The passage argues the reverse: refusing to choose merely passes the choice to the reader.",
+    "The passage says that an elegant diagram with a misplaced transfer would still be bad."
+   ],
+   "x": "The subway diagram and the misplaced station are evidence for one idea: departures from fact matter when they defeat what the map is for."
+  },
+  {
+   "id": "cars-m2",
+   "t": "cars.reasoning-within-the-text.argument-structure",
+   "d": 3,
+   "p": "maps",
+   "q": "What role does the example of the misplaced transfer station play in the argument?",
+   "c": [
+    "It limits how much inaccuracy the author will excuse",
+    "It shows that subway diagrams are less reliable than survey maps",
+    "It gives a case in which riders would prefer greater elegance",
+    "It concedes that the author's main claim applies only to transit maps"
+   ],
+   "a": 0,
+   "w": [
+    "It follows \"This is not to say that anything goes\" and separates harmless omissions from harmful errors.",
+    "The example is hypothetical and makes no comparison of reliability.",
+    "The passage says that such a diagram would be bad \"however elegant.\"",
+    "The author goes on to state the principle for mapmakers in general."
+   ],
+   "x": "Look at the transition before the example. The author anticipates an objection, that inaccuracy is always acceptable, and rules it out."
+  },
+  {
+   "id": "cars-m3",
+   "t": "cars.reasoning-beyond-the-text.applying-to-new-contexts",
+   "d": 4,
+   "p": "maps",
+   "q": "Which case is most similar to the omission of the river, as the author views it?",
+   "c": [
+    "An evacuation sign that leaves out the upstairs art gallery",
+    "A medicine label that leaves out a dangerous drug interaction",
+    "A recipe that lists every ingredient but gives one wrong amount",
+    "A history textbook that gives every event exactly the same amount of space"
+   ],
+   "a": 0,
+   "w": [
+    "It leaves out something true but irrelevant to the reader's purpose, which is getting out.",
+    "This omission defeats the purpose of the label, so it resembles the misplaced station.",
+    "This is an error in exactly the information that the reader relies on.",
+    "This resembles the mapmaker who refuses to choose a purpose."
+   ],
+   "x": "The river is a departure from fact that does not harm the reader's purpose. Look for an omission that is equally harmless to the task at hand."
+  },
+  {
+   "id": "cars-r1",
+   "t": "cars.foundations-of-comprehension.tone-and-attitude",
+   "d": 3,
+   "p": "repair",
+   "q": "What is the author's attitude toward the conservators who practiced invisible restoration?",
+   "c": [
+    "Critical of their assumptions but willing to defend their motives",
+    "Admiring of their skill and nostalgic for their methods",
+    "Convinced that they misled the public",
+    "Indifferent to the difference between their methods and current ones"
+   ],
+   "a": 0,
+   "w": [
+    "The author rejects the charge of forgery but says that the practice lacked curiosity.",
+    "The author finds the newer practice \"more honest\" and shows no wish to return to the older one.",
+    "The author says that the restorer \"did not wish to deceive.\"",
+    "The author states a clear preference for the visible seam."
+   ],
+   "x": "The author holds two views at once: the older restorers had integrity, and they overlooked the object's later history."
+  },
+  {
+   "id": "cars-r2",
+   "t": "cars.foundations-of-comprehension.meaning-in-context",
+   "d": 2,
+   "p": "repair",
+   "q": "As used in the first paragraph, the phrase \"the object's whole career\" most nearly refers to:",
+   "c": [
+    "everything that has happened to it since it was made",
+    "the reputation of the artist who made the object",
+    "the years during which the object has been on public display",
+    "the object's rising value among buyers"
+   ],
+   "a": 0,
+   "w": [
+    "It is contrasted with the object's \"first day\" and later illustrated by \"use, breakage, and rescue.\"",
+    "The passage links the artist's vision with the older practice, not with this phrase.",
+    "Display is only one part of the history that the author describes.",
+    "Buyers appear only in a remark about deception, and value is not discussed."
+   ],
+   "x": "The sentence sets \"whole career\" against \"first day,\" so the phrase covers the object's entire life, which the second paragraph then describes."
+  },
+  {
+   "id": "cars-r3",
+   "t": "cars.reasoning-beyond-the-text.integrating-new-information",
+   "d": 4,
+   "p": "repair",
+   "q": "Which finding, if true, would most weaken the author's defense of the invisible restorers?",
+   "c": [
+    "Many were paid to hide damage from prospective buyers",
+    "Many kept careful private records of the damage they repaired",
+    "Many visitors said that visible mends distracted them",
+    "Many of the ceramics they repaired were later damaged again"
+   ],
+   "a": 0,
+   "w": [
+    "The defense rests on the claim that they did not wish to deceive buyers, which this contradicts.",
+    "This suggests openness about the damage and would support the defense.",
+    "This fits the author's account that they wished to spare viewers a distraction.",
+    "Later damage has no bearing on what the restorers intended."
+   ],
+   "x": "First find what the defense depends on: the restorers' motive. The finding that contradicts that motive does the most harm."
+  },
+  {
+   "id": "cars-n1",
+   "t": "cars.reasoning-within-the-text.assumptions-and-implications",
+   "d": 3,
+   "p": "noise",
+   "q": "The author's reasoning implies that residents would be least annoyed by which of the following?",
+   "c": [
+    "Loud thunder during a summer storm",
+    "A quiet radio that a neighbor has refused to turn off",
+    "Construction that begins before the permitted hour",
+    "A barking dog whose owner ignores complaints"
+   ],
+   "a": 0,
+   "w": [
+    "No one could have prevented it, so in the author's terms it is \"weather.\"",
+    "It is quiet, but someone \"declined to prevent\" it, which the author calls an insult.",
+    "Someone chose to break a rule, so it invites a judgment about conduct.",
+    "The owner's refusal to act is what makes this sound offensive."
+   ],
+   "x": "In the author's account, annoyance follows from whether someone could reasonably have prevented the sound, not from how loud it is."
+  },
+  {
+   "id": "cars-n2",
+   "t": "cars.reasoning-within-the-text.evaluating-evidence",
+   "d": 4,
+   "p": "noise",
+   "q": "Which fact about the survey, if true, would most weaken the support it gives to the author's claim?",
+   "c": [
+    "Respondents lived close to neighbors but far from the train",
+    "Respondents had lived in their apartments for very different lengths of time",
+    "The survey was carried out by telephone rather than in person",
+    "The survey also asked about air quality and parking"
+   ],
+   "a": 0,
+   "w": [
+    "The music might then have been louder inside their homes than the train, so loudness could explain the complaints.",
+    "This variety does not favor either explanation over the other.",
+    "The method alone gives no reason to think that the comparison was distorted.",
+    "Unrelated questions do not affect the comparison of the two sounds."
+   ],
+   "x": "The survey matters because the louder sound drew fewer complaints. If the train was not actually louder where residents live, that evidence disappears."
+  },
+  {
+   "id": "cars-n3",
+   "t": "cars.reasoning-beyond-the-text.applying-to-new-contexts",
+   "d": 3,
+   "p": "noise",
+   "q": "Based on the passage, which policy would the author expect to reduce complaints most effectively?",
+   "c": [
+    "A staffed hotline that contacts whoever is responsible and reports back",
+    "A new road surface that lowers average traffic noise by several decibels",
+    "A public display of live decibel readings on each block",
+    "A leaflet explaining that most city noise is harmless to hearing"
+   ],
+   "a": 0,
+   "w": [
+    "It gives residents someone to appeal to, which the author says that decibel policies lack.",
+    "This lowers average loudness and changes nothing about conduct or recourse.",
+    "This adds measurement, which the author calls insufficient for dealing with annoyance.",
+    "The complaints described concern conduct, not hearing damage."
+   ],
+   "x": "The author warns against policies that leave residents \"no one to appeal to.\" The best policy addresses responsibility rather than volume alone."
+  }
+ ]
+}
