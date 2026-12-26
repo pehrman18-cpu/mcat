@@ -18,7 +18,7 @@ export const DEFAULTS = {
   cars: true, offSubjects: [],  // subject ids switched off, e.g. 'cp.physics'
   mix: {weak: 40, due: 30, fresh: 20, mastered: 10},
   dailyGoal: 20, weeklyGoal: 120, timer: false,
-  apps: {instagram: {name: 'Instagram', per: 5, url: 'instagram://'}, tiktok: {name: 'TikTok', per: 5, url: 'tiktok://'},
+  apps: {instagram: {name: 'Instagram', per: 5, url: 'instagram://'}, tiktok: {name: 'TikTok', per: 5, url: 'tiktok://'}, snapchat: {name: 'Snapchat', per: 5, url: 'snapchat://'},
     reddit: {name: 'Reddit', per: 10, url: 'reddit://'}, youtube: {name: 'YouTube', per: 10, url: 'youtube://'}},
 };
 
