@@ -1,6 +1,7 @@
 import {Engine, Bank, buildTopics, LETTERS} from './engine.js';
 import * as store from './store.js';
 import {unlockLink, setupHTML, texts} from './shortcuts.js';
+import * as tracker from './tracker.js';
 
 const main = document.getElementById('main'), live = document.getElementById('live');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
@@ -31,8 +32,18 @@ function home() {
   <button class="btn" data-a="next">${E.S.pending ? 'Continue question' : 'Answer a question'}</button>
   <h2 class="gap">Your apps</h2><ul class="apps">${Object.entries(st.apps).map(([k, a]) => { const u = E.until(k, Date.now());
     return `<li><span>${esc(a.name)}<small>${u ? `Open until ${at(u)}` : `${a.per} min per correct answer`}</small></span><button class="link" data-a="app" data-app="${esc(k)}">${u ? 'Manage' : 'Use time'}<span class="sr"> for ${esc(a.name)}</span></button></li>`; }).join('')}</ul>
-  <p><button class="link" data-a="setup">Set up Shortcuts</button></p>`;
+  <p><button class="link" data-a="setup">Set up Shortcuts</button></p><p><button class="link" data-a="link">${tracker.load() ? 'Tracker connection' : 'Connect to MCAT tracker'}</button></p>`;
 }
+// Results go to the tracker; its UWorld, AAMC and Anki results steer which topics come up.
+function linkScreen(msg = '', found = null) {
+  screen = 'link'; const c = tracker.load(), n = Object.keys(c?.priors || {}).length;
+  main.innerHTML = `${bar()}<h2 class="big">MCAT tracker</h2>${msg ? `<p role="alert">${esc(msg)}</p>` : ''}
+  ${found ? `<p>Connect Scroll Toll to your tracker? It will send your daily results by topic to your Google script and read your UWorld, AAMC and Anki results from it.</p><button class="btn" data-a="accept">Connect</button>`
+    : c ? `<p>${c.err ? `<b>Not synced.</b> ${esc(c.err)}` : c.at ? `Connected. Last synced at ${at(c.at)}.` : 'Connected.'}</p><p class="mute">${n ? `Your tracker has question results on ${qs(n, 'topic')}. Weak ones will come up more often here.` : 'No UWorld or AAMC results found in your tracker yet.'}</p><button class="btn" data-a="syncNow">Sync now</button><button class="btn alt" data-a="unlink">Disconnect</button>`
+    : `<ol class="setup"><li>Open your MCAT tracker and tap Settings.</li><li>Under <b>Scroll Toll</b>, tap <b>Copy connection link</b>.</li><li>Paste it here.</li></ol><label for="cl">Connection link</label><textarea id="cl" autocapitalize="off" spellcheck="false"></textarea><button class="btn" data-a="useLink">Continue</button><p class="mute gap">If the tracker asks you to connect Google Calendar first, do that. Both apps share that Google script. Keep the link private: it contains your secret phrase.</p>`}`;
+  scrollTo(0, 0);
+}
+let found = null, syncT; const syncSoon = () => { clearTimeout(syncT); syncT = setTimeout(() => tracker.sync(E), 1500); };
 // Spend minutes on one app, or manage it while it is open.
 async function appScreen(k) {
   await refresh(); app = k; screen = 'app'; view = result = null;
@@ -90,13 +101,16 @@ async function submit() {
   if (E.S.pending?.id !== view.show.id) { view = null; await next(); return say('That question was already answered in another tab.'); }
   const r = E.submit(slot, secs, Date.now(), {app});
   try { await save(r.events); } catch (e) { if (e?.name !== 'ConstraintError') throw e; view = null; return next(); }
-  result = r; answered();
+  result = r; answered(); syncSoon();
 }
 const actions = {
   home, next, setup, app: el => appScreen(el.dataset.app),
   async unlock(el) { const k = app; await refresh(); await save(E.unlock(k, Number(el.dataset.min) * 60, Date.now())); await appScreen(k); goTo(k); },
   async again() { await refresh(); if (E.until(app, Date.now())) goTo(app); else await appScreen(app); },
   async lock() { const k = app; await refresh(); await save(E.lock(k, Date.now())); await appScreen(k); launch(E.openApps(Date.now()), 0, ''); },
+  link: () => linkScreen(), useLink() { found = tracker.readLink(document.getElementById('cl').value); linkScreen(found ? '' : 'That is not a Scroll Toll connection link. Copy it again from the tracker.', found); },
+  async accept() { tracker.connect(found); found = null; linkScreen('Syncing…'); await tracker.sync(E, {force: true}); linkScreen(); }, async syncNow() { await tracker.sync(E, {force: true}); linkScreen(); },
+  unlink() { tracker.disconnect(); E.priors = {}; linkScreen('Disconnected. Results already sent stay in your tracker.'); },
   test() { const [k, a] = Object.entries(E.S.settings.apps)[0], now = Date.now(); launch({[k]: now + 6e4, ...E.openApps(now)}, 1, a.url); },
   async copy(el) { await navigator.clipboard.writeText(texts(here(), E.S.settings.apps)[el.dataset.t]); el.textContent = 'Copied'; setTimeout(() => { el.textContent = 'Copy'; }, 1500); }, reload: () => location.reload(),
   async flag() { const on = !view.flagged; await save([E.ev('flag', Date.now(), {q: view.id, on})]); view.flagged = on; const b = main.querySelector('[data-a=flag]'); b.textContent = on ? 'Remove flag' : 'Flag as difficult'; b.setAttribute('aria-pressed', on); },
@@ -117,6 +131,11 @@ try {
   await store.open();
   const pack = await fetch('packs/core-1.json').then(r => { if (!r.ok) throw new Error('The questions could not be loaded.'); return r.json(); });
   E = new Engine(new Bank(buildTopics(window.OUTLINE), [pack])); await refresh();
-  if (appName()) { const n = Date.now(); if (E.until(app, n) || (!E.S.pending && mins(E.summary(n).balance))) await appScreen(app); else await act('next'); } else home();
+  E.priors = tracker.load()?.priors || {}; found = tracker.readLink(location.hash);
+  if (location.hash.startsWith('#connect')) history.replaceState(null, '', location.pathname); // keep the phrase out of the address bar and history
+  addEventListener('hashchange', () => { if (location.hash.startsWith('#connect')) location.reload(); });
+  if (found) linkScreen('', found);
+  else if (appName()) { const n = Date.now(); if (E.until(app, n) || (!E.S.pending && mins(E.summary(n).balance))) await appScreen(app); else await act('next'); } else home();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  syncSoon(); addEventListener('online', syncSoon);
 } catch (e) { fail(e); }
