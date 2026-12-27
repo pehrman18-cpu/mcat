@@ -32,3 +32,20 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}legend{pa
 .apps{list-style:none;margin:0 0 12px;padding:0}.apps li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.apps small{display:block;color:var(--mute);font-size:15px}
 .sizes{margin:20px 0;grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}.sizes legend{margin-bottom:10px;font-weight:600}.sizes .btn{margin:0}
 .setup li{margin-bottom:10px}.setup ol{padding-left:22px}.say{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0 0;overflow-wrap:anywhere}.setup h2{margin-top:28px}summary{min-height:44px;padding:10px 0;color:var(--acc);font-weight:600;cursor:pointer}
+
+.stem{white-space:pre-line}
+dt small{display:block;color:var(--mute)}
+.scroll{overflow-x:auto;margin:16px 0}
+.passage table{border-collapse:collapse;font:15px/1.35 system-ui,-apple-system,sans-serif;width:100%}
+.passage caption{text-align:left;padding-bottom:6px;font-weight:600}
+.passage :is(td,th){border-bottom:1px solid var(--line);padding:7px 10px 7px 0;text-align:left;vertical-align:top;font-weight:400}
+.passage thead th{font-weight:600;vertical-align:bottom}
+.passage figure{margin:16px 0;font:15px/1.35 system-ui,-apple-system,sans-serif}
+figcaption{font-weight:600}
+.plot{width:100%;height:auto;display:block}
+.plot text{fill:var(--mute);font-size:12px}
+.key{display:flex;gap:18px;margin-bottom:6px}.key span{display:flex;gap:6px;align-items:center}
+.grid{stroke:var(--line);stroke-width:.6}.axis{stroke:var(--mute)}
+.s0,.s1{fill:none;stroke-width:2;stroke:#5b8def}.s1{stroke:#c98500;stroke-dasharray:6 4}
+.m0,.m1{fill:#5b8def;stroke:var(--bg);stroke-width:1.5}.m1{fill:#c98500}
+.bar{fill:#5b8def}.err{fill:none;stroke:var(--ink);stroke-width:1.5}

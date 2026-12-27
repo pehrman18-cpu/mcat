@@ -1,0 +1,274 @@
+%sleepmem Sleep and new learning
+Researchers have proposed that sleep strengthens newly formed memories. To test this, 120 adults learned 40 pairs of unrelated words. All reached a score of at least 24 pairs on an immediate test. They were then randomly assigned to one of three groups. The sleep group learned the words at 9 p.m., slept normally and was tested at 9 a.m. The wake group learned the words at 9 a.m. and was tested at 9 p.m. without having slept. The deprived group learned the words at 9 p.m., was kept awake all night and was tested at 9 a.m. The average number of pairs lost between the two tests is shown in Figure 1.
+
+~{"type":"bar","cap":"Figure 1. Word pairs forgotten over 12 hours (bars show the mean; lines show standard error)","x":"","y":"Pairs forgotten","cats":["Sleep","Wake","Deprived"],"ymax":12,"series":[{"name":"Pairs forgotten","v":[3,8,9],"err":[0.5,0.6,0.7]}]}
+
+In the sleep group, brain activity was recorded with electrodes on the scalp. The number of pairs forgotten was negatively correlated with minutes of slow-wave sleep (r = −0.52, p < 0.01) but was not correlated with minutes of REM sleep (r = −0.06, p = 0.70).
+
+In a second study, participants learned to tap a sequence of keys. Improvement in speed after 12 hours was greater with sleep than without it.
+
+@slm-1 memory 2 1
+The test of word pairs measures which type of memory?
+- Procedural memory | The key-tapping task measures this.
+- Sensory memory | This lasts for a second or so at most.
+* Explicit memory
+- Working memory | A delay of 12 hours is far beyond the span of working memory.
+> Deliberate recall of learned facts is explicit (declarative) memory. The second study tested implicit, procedural memory.
+
+@slm-2 variables-and-validity 3 3
+What does the deprived group add that a comparison of the sleep and wake groups alone could not provide?
+- It shows that the word pairs were equally hard for all groups. | Random assignment and the first test address this.
+* It separates the effect of sleep from the effect of time of day.
+- It shows which stage of sleep is most important. | The recordings in the sleep group address this.
+- It raises the number of participants in the sleep group. | It is a separate group.
+> The sleep and wake groups differed in sleep and also in when they learned and were tested. The deprived group had the same schedule as the sleep group but no sleep.
+
+@slm-3 inferential-statistics 3 4
+Which conclusion do the recordings support?
+- Slow-wave sleep causes better retention of word pairs. | A correlation within one group does not establish cause.
+- REM sleep reduces retention of word pairs. | The correlation for REM is close to zero and not significant.
+- More slow-wave sleep goes with more forgetting. | The negative sign means less forgetting.
+* More slow-wave sleep goes with less forgetting.
+> r = −0.52 describes a moderate negative relationship between slow-wave sleep and pairs forgotten. Showing cause would require changing the amount of slow-wave sleep.
+
+@slm-4 attention-and-consciousness 2 1
+Which pattern in the recordings would identify slow-wave sleep?
+* High-amplitude delta waves
+- Low-amplitude beta waves | These are typical of an alert, waking brain.
+- Alpha waves | These are typical of relaxed wakefulness with closed eyes.
+- Sleep spindles and K-complexes | These mark stage N2.
+> Stage N3 is called slow-wave sleep because of its large, low-frequency delta waves. It is most common early in the night.
+
+@slm-5 memory 3 2
+A critic suggests that the wake group forgot more because of what they did during the day, not because of a lack of sleep. This argument is based on:
+- proactive interference. | This is old learning that disrupts new learning.
+* retroactive interference.
+- the serial position effect. | This concerns the order of items in a list.
+- state-dependent memory. | This concerns a match in internal state between learning and recall.
+> New experiences after learning can disrupt what was learned, which is retroactive interference. The deprived group weakens this argument only in part, since these people also had experiences during the night.
+
+%bystander Helping in an online group
+Studies of emergencies have found that a person is less likely to help when others are present. Researchers asked whether the same is true online. They invited 300 university students to a text chat about campus life. Each student was told that the chat had 2, 5 or 10 members, although the other members were in fact part of the computer program. After ten minutes, one member wrote, "I feel really dizzy, I think something is wrong." The program recorded whether the student replied to the message within three minutes and how long the reply took.
+
+Table 1. Responses to the message
+Stated group size | Percentage who replied | Mean time to reply (s)
+2 | 88 | 21
+5 | 61 | 44
+10 | 40 | 73
+
+In a second version, all students were told that the group had 10 members. For half of them, the message began with the student's own screen name. In this condition, 82% replied, compared with 41% when no name was used.
+
+Afterward, the students were told the purpose of the study. In interviews, many of those who had not replied said that they had expected someone else to do so. Others said that no one else seemed worried, so they had assumed that the message was not serious.
+
+@bys-1 social-influence 2 1
+Students who expected someone else to reply were showing:
+- social loafing. | This is reduced effort on a shared task whose result is pooled.
+- groupthink among the members. | This is a drive for agreement that leads to poor group decisions.
+* diffusion of responsibility.
+- deindividuation. | This is a loss of self-awareness that leads to unusual behavior.
+> When more people could act, each feels less personal duty to do so. This is one of the main explanations of the bystander effect.
+
+@bys-2 social-influence 3 2
+Students who took the silence of others as a sign that nothing was wrong were influenced by:
+* informational social influence.
+- normative social influence. | This is going along with others to be accepted.
+- obedience to authority. | No one in authority gave an order.
+- social facilitation. | This is a change in performance caused by an audience.
+> In an unclear situation, people look to others for information. When everyone does this and no one acts, the result is called pluralistic ignorance.
+
+@bys-3 variables-and-validity 2 3
+In the first version of the study, what was the independent variable?
+- The percentage of students who replied | This is a dependent variable.
+- The time taken to reply | This is a dependent variable.
+- The content of the message | This was the same for all students.
+* The stated size of the group
+> The independent variable is the one that the researchers change. They varied the number of members that each student believed to be present.
+
+@bys-4 social-influence 3 4
+Why did using the student's screen name raise the rate of reply?
+- It increased the actual size of the group. | The stated size stayed at 10.
+* It placed responsibility on one person.
+- It made the student anonymous. | Naming a person reduces anonymity.
+- It made the message seem less serious. | This would lower the rate of reply.
+> Naming one person removes the diffusion of responsibility. This is why first-aid courses teach people to point to one bystander and ask that person to call for help.
+
+@bys-5 research-ethics 3 3
+Which part of the procedure was needed most because the students had been deceived?
+- Assigning the students to groups of different sizes | This is part of the design and does not address the deception.
+- Recording how long each reply took | This is a measurement.
+- Recruiting the students from one university | This affects how far the results apply.
+* Telling the students the purpose of the study afterward
+> Students believed that a real person was ill. Debriefing corrects the false belief and deals with any distress it caused.
+
+%neighborhood Neighborhoods and stress
+Health differs sharply between rich and poor neighborhoods, even when access to medical care is similar. One proposed reason is long-term stress. A team measured cortisol in the saliva of 600 adults living in two neighborhoods of one city. In neighborhood A, the median household income was $92,000. In neighborhood B, it was $31,000. Cortisol normally peaks soon after waking and falls through the day. Each person gave samples soon after waking and at bedtime.
+
+Table 1. Average cortisol and reported conditions
+Measure | Neighborhood A | Neighborhood B
+Cortisol after waking (nmol/L) | 16 | 14
+Cortisol at bedtime (nmol/L) | 2 | 6
+High blood pressure (%) | 18 | 33
+People they could turn to for help (mean) | 5.1 | 4.9
+
+Within neighborhood B, people who reported more people they could turn to had lower bedtime cortisol. This relationship was much weaker in neighborhood A.
+
+The authors also interviewed long-term residents of neighborhood B. Many described a highway built through the area decades earlier, which had split the community and led shops and clinics to close. Several said that banks had refused loans to residents at that time because of the area's racial makeup.
+
+@nei-1 stress 3 4
+What does the cortisol pattern in neighborhood B suggest?
+- A stronger response to waking than in neighborhood A | The value after waking is lower in B.
+* A smaller fall through the day than in neighborhood A
+- Failure of the adrenal glands to make cortisol | Cortisol is present, and it is higher at bedtime.
+- A normal daily rhythm with lower values at all times | The bedtime value is three times as high as in A.
+> Cortisol falls by 14 nmol/L in A but by only 8 in B. A flatter daily curve is associated with long-term stress.
+
+@nei-2 social-stratification-and-inequality 2 1
+The higher rate of high blood pressure in neighborhood B is an example of:
+- social mobility. | This is movement between social positions.
+* a health disparity.
+- cultural capital. | This is knowledge and habits that carry social advantage.
+- medicalization. | This is treating a condition as a medical problem.
+> A health disparity is a difference in health that is closely linked with social or economic disadvantage.
+
+@nei-3 stress 4 4
+The findings on people whom residents could turn to best support which idea?
+- Social support directly lowers cortisol by the same amount in everyone. | The relationship was much weaker in A.
+- Social support is more common in wealthy neighborhoods. | The averages, 5.1 and 4.9, are almost the same.
+- Social support has no connection with stress. | More support went with lower cortisol in B.
+* Social support protects mainly when stress is high.
+> This is the buffering hypothesis: support matters most to those under heavy stress. Because the data are correlational, they are consistent with the idea but do not prove it.
+
+@nei-4 social-perception-and-bias 3 1
+The refusal of loans described by residents is best classified as:
+* institutional discrimination.
+- individual prejudice. | Prejudice is an attitude held by a person, not a practice of an organization.
+- stereotype threat. | This is anxiety about confirming a stereotype.
+- ethnocentrism among bank staff. | This is judging other cultures by the standards of one's own.
+> When unequal treatment is built into the policies of organizations, it is institutional. This practice, known as redlining, limited the wealth that families could build and pass on.
+
+@nei-5 research-design 3 3
+Why can the study NOT show that living in neighborhood B raises bedtime cortisol?
+- Cortisol cannot be measured in saliva. | Saliva is a standard source for this measurement.
+- The number of participants was too small. | A sample of 600 is adequate for a comparison of averages.
+* People were not randomly assigned.
+- Cortisol was measured more than once a day. | Repeated samples were needed to show the daily pattern.
+> This is an observational, cross-sectional study. People in the two neighborhoods may differ in other ways, such as type of work or night shifts, that affect cortisol.
+
+@nei-6 sociological-theories 3 2
+A sociologist argues that the highway was routed through neighborhood B because its residents lacked the power to stop it. This argument reflects:
+- functionalism. | This would ask how the highway helped the whole society to work.
+- symbolic interactionism. | This would ask what the highway means to people in daily life.
+- social constructionism. | This would ask how categories come to be treated as real.
+* conflict theory.
+> Conflict theory looks at how groups with more power and resources shape outcomes to their own advantage.
+
+%app Rewards in a language app
+A company that makes a language-learning app wanted people to practice more often. It randomly assigned 800 new users to four versions. In each, a short animation and points were given as a reward. The versions differed only in when the reward was given:
+
+Version 1: after every fifth exercise
+Version 2: after a number of exercises that varied unpredictably around an average of five
+Version 3: for the first exercise finished after each 10-minute period
+Version 4: for the first exercise finished after a period that varied around an average of 10 minutes
+
+After four weeks, the rewards were stopped without notice in all versions. Table 1 shows the average number of exercises per day in the last week with rewards and in the second week after they were stopped.
+
+Table 1. Exercises completed per day
+Version | With rewards | Two weeks after rewards stopped
+1 | 34 | 9
+2 | 41 | 26
+3 | 15 | 8
+4 | 19 | 13
+
+A fifth group of 200 users received no rewards at any time. They completed 14 exercises a day in the fourth week and 13 in the sixth.
+
+@app-1 learning 2 1
+Which schedule of reinforcement was used in version 3?
+- Fixed ratio | This depends on a set number of responses, as in version 1.
+- Variable ratio | This depends on a changing number of responses, as in version 2.
+* Fixed interval
+- Variable interval | The period between rewards would change, as in version 4.
+> A reward for the first response after a set period is a fixed-interval schedule. It typically gives a burst of responses as the time of the reward comes near.
+
+@app-2 learning 3 4
+Which schedule led to behavior that was most resistant to extinction?
+- Fixed ratio | Users in version 1 kept about 26% of their earlier rate.
+* Variable ratio
+- Fixed interval | Users in version 3 kept about 53% of their earlier rate and did few exercises.
+- Fixed ratio and variable ratio equally | The rates after rewards stopped were 9 and 26.
+> Version 2 fell from 41 to 26 exercises, and stayed far above the others. When rewards are unpredictable, their absence is harder to notice.
+
+@app-3 motivation-and-attitudes 4 4
+Compared with the fifth group, which result best fits the overjustification effect?
+* Versions 1 and 3 fell below the group that never had rewards.
+- Version 2 stayed above the group that never had rewards. | This shows persistence, not a loss of inner motivation.
+- Version 4 matched the group that never had rewards. | This shows no lasting effect in either direction.
+- The fifth group did fewer exercises than version 2 at four weeks. | This shows that rewards worked while they were given.
+> The overjustification effect is a loss of interest after rewards end. Rates of 9 and 8 are lower than the 13 of people who had never been rewarded.
+
+@app-4 learning 3 2
+Users of version 1 often paused for a time just after each reward. This pattern is:
+- unusual, because ratio schedules give no pauses. | Pauses after reinforcement are common on fixed schedules.
+- a sign of latent learning. | This is learning that is not shown until there is a reason to use it.
+- a sign of negative punishment. | Nothing pleasant was removed to reduce a behavior.
+* typical of a fixed-ratio schedule.
+> Fixed-ratio schedules give a high rate with a short pause after each reward. On a variable schedule, the next response might be rewarded, so there is little reason to pause.
+
+@app-5 research-design 3 3
+Why is the fifth group important to the design?
+- It ensures that the sample represents all users of the app. | A control group does not affect how well the sample represents a population.
+- It keeps users unaware of which version they had. | This is the purpose of blinding.
+* It shows how much people practice when no rewards are involved.
+- It allows the effect of points to be separated from that of the animation. | All rewarded versions had both, so these effects cannot be separated.
+> A control group gives a baseline. Without it, the fall after rewards ended could not be compared with the usual loss of interest over time.
+
+%residents Bias in medical decisions
+A team studied whether unconscious attitudes affect how doctors treat pain. They recruited 220 resident physicians from four hospitals. Each took a computer test that measured how quickly they paired photographs of Black and white faces with words such as "cooperative" and "stubborn." Faster pairing of white faces with positive words was scored as a pro-white implicit bias. The residents also filled out a questionnaire that asked directly about their racial attitudes.
+
+Each resident then read about a patient with severe pain after an injury. The case was the same for all, except that the patient was described as Black for a random half of residents and as white for the others. The residents chose how strongly they would recommend an opioid pain reliever, on a scale from 1 to 10.
+
+Table 1. Mean strength of recommendation
+Implicit bias of resident | White patient | Black patient
+Low | 7.1 | 7.0
+High | 7.4 | 5.6
+
+Scores on the questionnaire showed almost no racial bias and did not predict recommendations. When half of the residents were later told what the study was testing and were asked to repeat the task with a new case, the difference among residents with high bias fell to 0.4.
+
+@resi-1 social-perception-and-bias 2 1
+Which statement best explains why the questionnaire and the computer test gave different results?
+- The questionnaire measures behavior, and the test measures attitudes. | Both were meant to measure attitudes.
+- Implicit attitudes are always stronger than explicit ones. | The two can differ in either direction.
+* People may be unaware of some attitudes or unwilling to report them.
+- The residents did not understand the questions. | Nothing in the passage suggests this.
+> Explicit attitudes are those that people know about and report. Implicit ones operate automatically, and self-reports are also open to social desirability bias.
+
+@resi-2 inferential-statistics 3 4
+Which pattern do the data in Table 1 show?
+- The race of the patient mattered equally for all residents. | The difference is 0.1 for low bias and 1.8 for high bias.
+- Implicit bias lowered recommendations for all patients. | Recommendations for white patients were slightly higher in the high-bias group.
+- Neither variable was related to recommendations. | The mean of 5.6 differs clearly from the other three.
+* The effect of the patient's race depended on implicit bias.
+> When the effect of one variable depends on the level of another, there is an interaction. The race of the patient mattered only for residents with high implicit bias.
+
+@resi-3 social-perception-and-bias 3 1
+A resident who recommends less pain relief because of a patient's race is showing:
+* discrimination.
+- prejudice. | Prejudice is an attitude or feeling, not an action.
+- a stereotype. | A stereotype is a belief about a group.
+- stigma. | Stigma is social disapproval attached to a trait.
+> Stereotypes are beliefs, prejudice is feeling and discrimination is unequal treatment. A lower recommendation is a behavior.
+
+@resi-4 research-design 3 3
+Which feature of the study allows a conclusion about the effect of the patient's described race?
+- The residents were recruited from four different hospitals. | This helps the results apply more widely.
+* Race was assigned at random to identical cases.
+- Implicit bias was measured by computer. | Bias was measured and not assigned, so it supports only an association.
+- The scale ran from 1 to 10. | The range of the scale does not affect causal inference.
+> Residents who read about Black and white patients should be alike on average. Because nothing else in the case differed, the difference in recommendations can be attributed to race.
+
+@resi-5 variables-and-validity 3 3
+What is the most important limitation to applying the results to hospital care?
+- The residents were not told their scores on the computer test. | Telling them would have changed the results.
+- The study included a questionnaire as well as a computer test. | Using two measures is a strength.
+* The residents made choices about written cases, not real patients.
+- The patients in the cases had severe pain. | Severe pain is a common reason for treatment.
+> This is a question of external validity. Decisions about real patients involve contact, time pressure and consequences that a written case lacks.

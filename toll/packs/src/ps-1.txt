@@ -1,0 +1,624 @@
+@sen-a sensation 3 2
+In a signal detection study, a radiologist begins to report a tumor whenever there is the slightest doubt. Which result is expected?
+- Hits rise and false alarms fall. | This would require greater sensitivity, not a looser criterion.
+- Hits fall and false alarms rise. | A more lenient criterion raises both.
+* Hits rise and false alarms rise.
+- Misses rise and correct rejections rise. | This is the result of a stricter criterion.
+> The radiologist has changed response bias, not the ability to tell tumor from normal tissue. Saying "yes" more often catches more tumors but also flags more healthy scans.
+
+@sen-b sensation 2 1
+Which receptors are most active when a person reads fine print in bright light?
+* Cones in the fovea
+- Cones in the peripheral retina | Cones are sparse there, and acuity is low.
+- Rods in the fovea | The fovea contains almost no rods.
+- Rods in the peripheral retina | Rods serve dim light and motion and give low acuity.
+> The fovea is packed with cones, many of which have their own ganglion cell. This gives high acuity and color vision in good light.
+
+@perc-a perception 2 1
+A reader does not notice that a word is misspelled because the sentence makes its meaning obvious. This is an example of:
+- bottom-up processing. | This builds perception from features, which would reveal the error.
+* top-down processing.
+- sensory adaptation. | This is a reduced response to a constant stimulus.
+- parallel processing. | This is handling several features of a stimulus at once.
+> Top-down processing uses expectations and knowledge to interpret input. The reader sees what the context predicts instead of the actual letters.
+
+@perc-b perception 2 1
+A viewer sees a group of birds flying in the same direction as a single flock. Which Gestalt principle best explains this?
+- Closure | This is filling in gaps to see a complete figure.
+- Similarity | This is grouping by shared features such as color or shape.
+- Figure–ground | This is separating an object from its background.
+* Common fate
+> Elements that move together are perceived as belonging together. If one bird turned away, it would stand out from the flock.
+
+@perc-c perception 3 2
+A person with sight in only one eye can still use which cue to judge depth?
+- Retinal disparity | This compares the images from two eyes.
+- Convergence | This uses the inward turning of both eyes.
+* Interposition
+- Binocular fusion | This combines the images from two eyes.
+> Monocular cues need one eye. In interposition, an object that blocks another is seen as closer. Relative size and linear perspective also work with one eye.
+
+@att-a attention-and-consciousness 2 1
+At a noisy party, a guest suddenly notices their own name spoken in a conversation they were not following. This suggests that:
+* unattended information is processed for meaning to some degree.
+- unattended information is blocked entirely at the ear. | The name would then not be noticed.
+- attention can be divided equally among all conversations. | The guest was not aware of the other content.
+- hearing is more sensitive in noisy environments. | Noise makes detection harder.
+> This is the cocktail party effect. It is a problem for a strict early filter and fits Treisman's view that unattended input is weakened and not eliminated.
+
+@att-b attention-and-consciousness 2 1
+A sleeper shows rapid eye movements, a brain-wave pattern similar to waking, and very low muscle tone. Which stage is this?
+- N1 | This light stage shows theta waves and slow rolling eye movements.
+- N2 | This stage shows sleep spindles and K-complexes.
+- N3 | This stage shows delta waves.
+* REM
+> REM is called paradoxical sleep because the brain is active and the body is nearly paralyzed. Vivid dreams are most common, and REM periods grow longer toward morning.
+
+@att-c attention-and-consciousness 3 2
+Travelers who cross several time zones have trouble sleeping at the local bedtime. Bright light in the morning at the destination helps mainly because light:
+- raises melatonin release from the pineal gland. | Light suppresses melatonin.
+* resets the suprachiasmatic nucleus.
+- directly blocks adenosine receptors. | Caffeine has this effect.
+- lowers the need for slow-wave sleep. | Light shifts timing and does not reduce the need for sleep.
+> The suprachiasmatic nucleus of the hypothalamus is the main circadian clock. It receives input from the retina and adjusts to the local cycle of light and dark.
+
+@drug-a psychoactive-drugs-and-addiction 2 1
+Alcohol and benzodiazepines are especially dangerous when taken together because both:
+- block the reuptake of dopamine. | Cocaine has this effect.
+- stimulate the sympathetic nervous system. | Both are depressants.
+- bind opioid receptors in the brainstem. | Opioids have this effect.
+* increase the effect of GABA.
+> Both enhance inhibition at GABA-A receptors. Together they can depress the brainstem centers that control breathing.
+
+@drug-b psychoactive-drugs-and-addiction 3 1
+The rewarding effects of most addictive drugs are linked to increased dopamine in which pathway?
+- From the substantia nigra to the striatum | This pathway is important for movement.
+* From the ventral tegmental area to the nucleus accumbens
+- From the hypothalamus to the pituitary | Dopamine here inhibits prolactin.
+- From the raphe nuclei of the brainstem to the cerebral cortex | This pathway releases serotonin.
+> The mesolimbic pathway signals reward and motivation. Drugs of abuse activate it more strongly than most natural rewards do.
+
+@drug-c psychoactive-drugs-and-addiction 3 2
+A person who has injected heroin in the same room for years takes the usual dose in an unfamiliar place and overdoses. Which explanation is best supported?
+- Tolerance is lost whenever a person changes location. | Tolerance has several causes, and only the learned part depends on setting.
+- The new setting increases the purity of the drug. | Setting has no effect on the drug.
+* Familiar cues had triggered responses that opposed the drug.
+- Withdrawal raises the number of opioid receptors within minutes. | Such changes take longer, and the person was not in withdrawal.
+> Cues that come before the drug become conditioned stimuli for compensatory responses. Without the cues, the body does not prepare, and the usual dose has a stronger effect.
+
+@memo-a memory 2 2
+A person recalls the first few and last few items on a list better than the middle ones. If recall is delayed by 30 seconds of counting backward, which change is expected?
+- The advantage for the first items disappears. | These items have been rehearsed and stored in long-term memory.
+* The advantage for the last items disappears.
+- Both advantages disappear. | Only the part that depends on working memory is lost.
+- Recall of the middle items improves. | The delay gives no benefit to these items.
+> The recency effect reflects items still held in working memory, which counting displaces. The primacy effect reflects storage in long-term memory.
+
+@memo-b memory 3 1
+Damage to both hippocampi in an adult would most likely impair which ability?
+- Recalling childhood events | Older memories are largely independent of the hippocampus.
+- Riding a bicycle learned years ago | Procedural memory depends on the cerebellum and basal ganglia.
+- Repeating a phone number immediately | Working memory is mostly preserved.
+* Forming new memories of daily events
+> The hippocampus consolidates new declarative memories. Patient H.M. could learn motor skills after its removal but could not remember practicing them.
+
+@lear-a learning 3 2
+A dog that was conditioned to salivate to a tone no longer does so after many tones without food. A day later, the tone again produces some salivation. This is called:
+- generalization. | This is responding to stimuli similar to the original one.
+- discrimination. | This is responding to one stimulus and not to similar ones.
+- higher-order conditioning. | This pairs a new neutral stimulus with a conditioned one.
+* spontaneous recovery.
+> Extinction suppresses a learned association but does not erase it. The response can return after a rest, usually in a weaker form.
+
+@cog-a cognition-language-and-intelligence 2 1
+After seeing several news reports of plane crashes, a person decides that flying is more dangerous than driving. Which heuristic is at work?
+* Availability
+- Representativeness | This judges probability by similarity to a prototype.
+- Anchoring | This relies too much on an initial value.
+- Confirmation bias | This is seeking evidence that supports an existing belief.
+> People judge how common an event is by how easily examples come to mind. Vivid reports make rare events seem frequent.
+
+@cog-b cognition-language-and-intelligence 3 1
+A patient speaks fluently, but the sentences make little sense, and the patient has trouble understanding speech. Which area is most likely damaged?
+- Broca's area | Damage here gives slow, effortful speech with fairly good comprehension.
+* Wernicke's area
+- The arcuate fasciculus | Damage here mainly impairs repetition.
+- The primary auditory cortex | Damage here affects the perception of sound, not the meaning of speech produced.
+> Wernicke's area, in the left temporal lobe of most people, supports language comprehension. Fluent but empty speech is typical of damage there.
+
+@cog-c cognition-language-and-intelligence 3 2
+Speakers of a language with two basic words for blue distinguish certain shades slightly faster than speakers of a language with one. This finding best supports:
+- the nativist view of language acquisition. | This concerns an inborn capacity to learn grammar.
+- the learning view of language acquisition. | This concerns reinforcement and imitation.
+* a weak form of linguistic relativity.
+- a strong form of linguistic determinism. | This would hold that speakers of the other language cannot see the difference at all.
+> In the weak form of the Whorfian hypothesis, language influences thought without fixing its limits. A small gain in speed is an influence, not an inability.
+
+@emo-a emotion 2 1
+A hiker sees a bear, and fear and a racing heart arise at the same time, neither causing the other. Which theory does this description reflect?
+- James–Lange | This theory says that bodily changes come first and cause the feeling.
+* Cannon–Bard
+- Schachter–Singer | This theory says that arousal must be labeled using the context.
+- Lazarus | This theory says that an appraisal comes before both.
+> Cannon and Bard proposed that the brain sends signals to the cortex and the body at the same time, producing the feeling and the arousal independently.
+
+@emo-b emotion 3 2
+Participants given a stimulant without being told of its effects feel happy near a cheerful person and angry near an irritated one. Which theory do these results support?
+- James–Lange | The same arousal should then produce the same emotion.
+- Cannon–Bard | This theory gives no role to the interpretation of arousal.
+* Schachter–Singer
+- Facial feedback | This concerns the effect of one's own expressions on feeling.
+> In the two-factor theory, emotion is arousal plus a cognitive label. With arousal unexplained, participants took the label from their surroundings.
+
+@emo-c emotion 2 1
+A patient with damage to both amygdalae would be most likely to have difficulty:
+- moving the muscles needed to smile. | This depends on motor pathways and the facial nerve.
+- recalling facts learned at school. | Semantic memory does not depend mainly on the amygdala.
+- keeping balance while walking. | This depends on the cerebellum and vestibular system.
+* recognizing fear in the faces of others.
+> The amygdala is central to detecting threat and to fear learning. People with damage there often fail to identify fearful expressions.
+
+@str-a stress 2 1
+Two employees receive the same deadline. One thinks "I can handle this," and the other thinks "I lack the skills." The difference is in:
+- primary appraisal. | This is the judgment of whether an event is a threat at all.
+* secondary appraisal.
+- the alarm stage. | This is the body's first physiological response.
+- emotion-focused coping. | This is an attempt to manage feelings after the appraisal.
+> Lazarus described two steps: primary appraisal asks whether the event matters, and secondary appraisal asks whether one has the resources to cope.
+
+@str-b stress 2 1
+A student who is worried about an exam makes a study plan and asks a tutor for help. This is an example of:
+- emotion-focused coping. | This aims at the feelings caused by a stressor, not at the stressor.
+- avoidant coping. | This turns attention away from the stressor.
+- learned helplessness. | This is giving up after repeated lack of control.
+* problem-focused coping.
+> Problem-focused coping acts on the source of stress. It tends to work best when the situation can be controlled.
+
+@str-c stress 3 1
+Which hormone stays elevated during prolonged stress and suppresses immune function?
+- Epinephrine | It drives the rapid first response and is cleared within minutes.
+* Cortisol
+- Insulin | Stress hormones oppose its effects.
+- Melatonin | It regulates the timing of sleep.
+> The hypothalamic–pituitary–adrenal axis releases cortisol. It keeps glucose available, but over time it weakens immunity and can impair the hippocampus.
+
+@bbb-a biological-bases-of-behavior 2 1
+Parkinson disease results mainly from the loss of neurons that release:
+- acetylcholine in the hippocampus. | Loss of cholinergic neurons is associated with Alzheimer disease.
+- serotonin in the raphe nuclei. | Serotonin is linked mainly to mood and sleep.
+* dopamine in the substantia nigra.
+- GABA in the cerebellum. | This loss would cause problems of coordination.
+> Dopamine from the substantia nigra helps the basal ganglia start movements. L-DOPA is given because dopamine itself does not cross the blood–brain barrier.
+
+@bbb-b biological-bases-of-behavior 3 3
+Which method is best for finding out exactly when, within a few milliseconds, the brain responds to a sound?
+* EEG
+- fMRI | It tracks blood flow, which changes over seconds.
+- PET | It tracks a radioactive tracer over minutes.
+- CT | It shows structure and not activity.
+> EEG records electrical activity at the scalp with high temporal but low spatial resolution. fMRI has the opposite strengths.
+
+@bbb-c biological-bases-of-behavior 3 4
+For a certain trait, the correlation is 0.80 between identical twins and 0.45 between fraternal twins raised in similar homes. What do these data suggest?
+- The trait is determined entirely by genes. | Identical twins would then have a correlation near 1.0.
+- The trait is determined entirely by the shared environment. | The two kinds of twins would then be equally similar.
+- Genes have no influence on the trait. | Greater similarity in identical twins points to genetic influence.
+* Both genes and environment influence the trait.
+> Identical twins share all their genes, and fraternal twins about half. The higher correlation in identical twins suggests heritability, and a value below 1.0 leaves room for environment.
+
+@mot-a motivation-and-attitudes 2 2
+Children who enjoy drawing are paid for each picture. When the payments stop, they draw less than before. This is an example of:
+- the Yerkes–Dodson law. | This relates performance to arousal.
+* the overjustification effect.
+- negative reinforcement. | This increases a behavior by removing something unpleasant.
+- drive reduction. | This explains behavior that restores a balance, such as eating.
+> An external reward can replace an internal reason for doing something. When the reward ends, the motivation goes with it.
+
+@mot-b motivation-and-attitudes 3 2
+Participants paid $1 to call a dull task interesting later rate it as more enjoyable than participants paid $20. Why?
+- The smaller payment was a stronger reinforcer. | A larger reward should reinforce more strongly.
+- The $20 group remembered the task more accurately. | Memory is not the cause; the groups did the same task.
+- The $1 group experienced greater arousal during the task. | The groups differed only after the task.
+* The $1 group had too little reason for lying.
+> This is cognitive dissonance. Twenty dollars justifies a lie, but one dollar does not, so the easiest way to restore consistency is to decide that the task was enjoyable.
+
+@mot-c motivation-and-attitudes 2 1
+According to the elaboration likelihood model, a message is most likely to produce lasting attitude change when the listener:
+- finds the speaker attractive. | This is a peripheral cue, and its effect fades.
+- is distracted while hearing it. | Distraction pushes listeners toward peripheral processing.
+* is motivated and able to think about the arguments.
+- hears a large number of weak arguments in a row. | The number of arguments works as a peripheral cue.
+> Central-route processing is effortful evaluation of the arguments. Attitudes formed this way last longer and predict behavior better.
+
+@pers-a personality 2 1
+A man who is angry at his boss comes home and shouts at his dog. In psychoanalytic terms, this is:
+- projection. | This is attributing one's own feelings to someone else.
+- reaction formation. | This is behaving in the opposite way to one's true feeling.
+* displacement.
+- sublimation. | This turns an impulse into a socially valued activity.
+> Displacement moves a feeling from its real target to a safer one.
+
+@pers-b personality 2 1
+Which trait of the five-factor model describes a person who is organized, careful and reliable?
+* Conscientiousness
+- Agreeableness | This describes warmth and cooperation.
+- Openness | This describes curiosity and interest in new experiences.
+- Extraversion | This describes sociability and energy.
+> The five factors are openness, conscientiousness, extraversion, agreeableness and neuroticism. Conscientiousness is the best predictor of job performance among them.
+
+@pers-c personality 3 2
+A shy person avoids parties, so other people invite them less, which makes them more shy. Which concept does this illustrate?
+- The id, ego and superego in conflict | This is Freud's model of internal conflict.
+- Unconditional positive regard | This is acceptance without conditions, from Rogers.
+- Trait theory's cardinal traits | These are single traits that dominate a life.
+* Reciprocal determinism
+> In Bandura's social cognitive theory, behavior, personal factors and environment influence one another in both directions.
+
+@dis-a psychological-disorders 2 1
+Which of the following is a negative symptom of schizophrenia?
+- Hearing voices | Hallucinations are positive symptoms.
+- Believing that one is being followed | Delusions are positive symptoms.
+* Loss of emotional expression
+- Disorganized speech | This is usually grouped with the positive or disorganized symptoms.
+> Negative symptoms are the loss of normal functions, such as motivation, speech or expression. Positive symptoms are added experiences.
+
+@dis-b psychological-disorders 3 2
+A person washes their hands 50 times a day, knows this is excessive and feels anxious when prevented from doing so. Which diagnosis best fits?
+- Generalized anxiety disorder | This involves persistent worry about many matters without rituals.
+* Obsessive–compulsive disorder
+- Obsessive–compulsive personality disorder | This is a lasting pattern of perfectionism that the person usually sees as reasonable.
+- Panic disorder | This involves sudden attacks of intense fear.
+> Compulsions are repeated acts carried out to relieve the anxiety caused by intrusive thoughts. Recognizing that they are excessive is common in OCD.
+
+@dev-a developmental-psychology 2 1
+A child sees water poured from a short, wide glass into a tall, thin one and says that there is now more water. Which stage of Piaget's theory does this suggest?
+- Sensorimotor | Children at this stage are mostly under two and learn through action.
+* Preoperational
+- Concrete operational | Children at this stage understand conservation.
+- Formal operational | Adolescents at this stage reason about abstract ideas.
+> A preoperational child focuses on one feature, such as height, and does not see that the amount is conserved when shape changes.
+
+@dev-b developmental-psychology 2 2
+In the Strange Situation, an infant is very distressed when the caregiver leaves, then both seeks and resists contact on the caregiver's return. This pattern is:
+- secure attachment. | A secure infant is comforted by the caregiver's return.
+- avoidant attachment. | An avoidant infant shows little reaction to leaving or returning.
+* ambivalent (resistant) attachment.
+- disorganized attachment. | A disorganized infant shows confused or contradictory behavior with no clear strategy.
+> Ambivalent attachment is linked to inconsistent caregiving. The infant wants comfort but cannot rely on it.
+
+@dev-c developmental-psychology 3 2
+A child can solve a puzzle only when a parent gives hints. According to Vygotsky, this task lies:
+- beyond the child's current potential. | The child succeeds with help.
+- within the child's mastered abilities. | The child cannot yet do it alone.
+- at the stage of conventional morality. | This is from Kohlberg's theory of moral reasoning.
+* in the child's zone of proximal development.
+> The zone of proximal development covers tasks that a learner can do with guidance but not alone. The temporary support is called scaffolding.
+
+@self-a self-concept-and-identity 2 1
+A student believes that they can succeed in organic chemistry if they work at it. This belief is best described as:
+- self-esteem. | This is an overall judgment of one's worth.
+* self-efficacy.
+- self-concept. | This is the whole set of beliefs about who one is.
+- self-monitoring. | This is adjusting one's behavior to suit the situation.
+> Self-efficacy is confidence in one's ability to do a specific task. It can be high in one area and low in another.
+
+@self-b self-concept-and-identity 2 2
+After failing an exam, one student blames an unfair test and bad luck. This explanation reflects:
+* an external locus of control.
+- an internal locus of control. | This would credit or blame one's own effort or ability.
+- high self-efficacy. | This is confidence in one's ability and not an explanation of an outcome.
+- an ideal self. | This is the person one would like to be.
+> A person with an external locus of control sees outcomes as controlled by outside forces. Doing this only for failures is also a self-serving bias.
+
+@self-c self-concept-and-identity 3 1
+According to Cooley's looking-glass self, a person's self-image is shaped mainly by:
+- rewards and punishments received in childhood. | This describes a behaviorist account.
+- conflict between the id and the superego. | This describes Freud's account.
+- comparison with a fixed set of moral rules. | This resembles accounts of moral development.
+* how the person imagines that others see them.
+> Cooley proposed that we imagine how we appear to others, imagine their judgment and develop feelings about ourselves in response.
+
+@soc-a social-influence 2 1
+A skilled pianist plays better in front of an audience, but a beginner plays worse. Which principle explains both results?
+- Social loafing | This is reduced effort in a group whose members are not judged individually.
+* Social facilitation
+- Deindividuation | This is a loss of self-awareness in a crowd.
+- Group polarization | This is a shift toward extreme views after discussion.
+> An audience raises arousal, which strengthens the dominant response. For an expert this is the correct one; for a beginner it is often an error.
+
+@soc-b social-influence 3 2
+Participants give an obviously wrong answer about line lengths after others do so. When one other person gives the correct answer, conformity falls sharply. This suggests that participants conformed mainly because:
+- they could not see the lines clearly. | One ally would not change what they could see.
+- they had been ordered to agree by the experimenter. | This would be obedience, and no order was given.
+* they wanted to avoid standing alone against the group.
+- they had been persuaded by strong arguments. | No arguments were presented.
+> This is normative social influence, as in Asch's studies. An ally removes the social cost of being the only one to disagree.
+
+@bias-a social-perception-and-bias 2 2
+A student explains a good grade as the result of intelligence and a poor grade as the result of a badly written exam. This is:
+- the fundamental attribution error. | This concerns explanations of other people's behavior.
+- the actor–observer bias. | This compares explanations of one's own and others' behavior.
+- the just-world hypothesis. | This is the belief that people get what they deserve.
+* the self-serving bias.
+> The self-serving bias credits success to oneself and failure to circumstances. It protects self-esteem.
+
+@bias-b social-perception-and-bias 3 2
+Women who are reminded of a stereotype about gender and math just before a math test score lower than women who are not. This effect is called:
+* stereotype threat.
+- a self-fulfilling prophecy caused by a teacher. | No teacher's expectations or treatment are involved.
+- institutional discrimination. | This is unequal treatment built into policies.
+- in-group bias. | This is favoring members of one's own group.
+> Worry about confirming a negative stereotype uses up attention and raises anxiety, which lowers performance.
+
+@int-d social-interaction 3 1
+A nurse who is also a parent is asked to work an extra shift on the night of a child's school play. The nurse is experiencing:
+- role strain. | This is tension among the demands of a single role.
+* role conflict.
+- role exit. | This is leaving a role behind.
+- status inconsistency. | This is holding statuses of different rank at the same time.
+> Role conflict arises when the demands of two or more roles compete. Being asked to do too much as a nurse alone would be role strain.
+
+@int-e social-interaction 2 1
+Which of the following is an achieved status?
+- Being a younger sister | Birth order and family position are ascribed.
+- Being of a certain ethnicity | This is an ascribed status.
+- Being an heir to the throne | This is ascribed at birth.
+* Being a college graduate
+> An achieved status results from effort or choice; an ascribed status is assigned at birth or without one's control.
+
+@int-f social-interaction 3 2
+According to Goffman's dramaturgical approach, a waiter who smiles at difficult customers and then complains in the kitchen is moving:
+- from an ascribed to an achieved status. | The waiter's status is the same in both places.
+- from a primary to a secondary group. | The approach concerns self-presentation, not types of groups.
+* from the front stage to the back stage.
+- from the actual self to the ideal self. | These terms come from humanistic theories of personality.
+> On the front stage, people manage the impression they give an audience. Back stage, they can drop the performance.
+
+@scz-a socialization 2 1
+A person who joins the military gets a uniform and a short haircut and must give up old habits. This process is best described as:
+- primary socialization. | This occurs in early childhood, mainly in the family.
+- anticipatory socialization. | This is preparing for a role before entering it.
+- assimilation. | This is adopting the culture of a larger society.
+* resocialization.
+> Resocialization replaces old norms with new ones. It is most intense in what Goffman called total institutions, such as prisons and boot camps.
+
+@scz-b socialization 3 2
+Teenagers who are labeled "delinquent" after minor offenses are avoided by classmates, and they then join others with the same label and commit more offenses. Which theory best fits this pattern?
+- Strain theory | This explains deviance by a gap between goals and the means to reach them.
+* Labeling theory
+- Social control theory | This explains why strong bonds keep people from deviance.
+- Rational choice theory | This explains deviance by weighing costs and benefits.
+> The label changes how others respond and how the person sees themselves, which leads to secondary deviance.
+
+@scz-c socialization 2 1
+Eating dinner with one's hands at a formal restaurant would most likely violate:
+* a folkway.
+- a law. | It is not prohibited by formal rules.
+- a taboo. | A taboo is a ban so strong that breaking it causes disgust.
+- a more. | Mores concern moral matters and bring stronger condemnation.
+> Folkways are everyday customs. Breaking them seems odd or rude but not immoral.
+
+@theo-a sociological-theories 2 1
+A sociologist studies how doctors and patients create the meaning of "being sick" through everyday conversation. Which perspective is being used?
+- Functionalism | This looks at how institutions contribute to social stability.
+- Conflict theory | This looks at competition for power and resources.
+* Symbolic interactionism
+- Rational choice theory | This looks at decisions as weighing of costs and benefits.
+> Symbolic interactionism is a micro-level approach. It focuses on the meanings that people build through symbols and face-to-face interaction.
+
+@theo-b sociological-theories 3 1
+Schools teach children to read, and they also create friendships that last into adulthood. According to Merton, the friendships are:
+- a manifest function. | This is an intended result, such as teaching children to read.
+* a latent function.
+- a dysfunction. | This is a result that disrupts the social system.
+- a social fact. | Durkheim used this term for forces outside the individual that shape behavior.
+> A latent function is an unintended and often unrecognized result of an institution. Manifest functions are intended and recognized.
+
+@inst-a social-institutions 2 1
+Teaching students to be punctual and to respect authority, without listing it in the curriculum, is an example of:
+- credentialism. | This is relying on degrees as proof of ability.
+- educational segregation. | This is the separation of students by race or income.
+* the hidden curriculum.
+- tracking. | This is grouping students by perceived ability.
+> The hidden curriculum is the set of norms and values that schools pass on informally. Conflict theorists argue that it prepares students to accept inequality.
+
+@inst-b social-institutions 3 1
+According to Parsons, a person in the "sick role" has which obligation?
+- To continue all normal duties | The sick person is excused from normal duties.
+- To accept blame for the illness | The sick person is not held responsible for it.
+- To hide the illness from others | Others must recognize the illness for the role to apply.
+* To seek help and try to get well
+> The sick role gives two rights, being excused from duties and being free of blame, and two duties, wanting to recover and cooperating with treatment.
+
+@inst-c social-institutions 3 2
+Over the twentieth century, difficulty paying attention in school came to be seen and treated as a disorder. This change is best described as:
+* medicalization.
+- secularization. | This is the declining influence of religion.
+- rationalization. | This is organizing life around efficiency and calculation.
+- professionalization. | This is an occupation's gaining the standing of a profession.
+> Medicalization is the process by which a condition comes to be defined and treated as a medical problem. It can reduce blame and also widen medical authority.
+
+@cul-a culture 2 1
+Which of the following is part of symbolic culture rather than material culture?
+- A wedding ring | A ring is a physical object, although it stands for something.
+- A temple | A building is a physical object.
+* The belief that marriage is sacred
+- A traditional costume worn at weddings | Clothing is a physical object.
+> Material culture consists of objects. Symbolic (nonmaterial) culture consists of ideas such as beliefs, values, norms and language.
+
+@cul-b culture 3 2
+Life-support machines came into use before society agreed on when it is right to turn them off. This gap is an example of:
+- cultural diffusion. | This is the spread of cultural traits between groups.
+* culture lag.
+- culture shock. | This is the disorientation felt in an unfamiliar culture.
+- cultural relativism. | This is judging a culture by its own standards.
+> Culture lag occurs when material culture changes faster than the norms and laws that guide its use.
+
+@cul-c culture 2 2
+Immigrants learn the language and customs of their new country but keep their own festivals, food and faith. Their experience is best described as:
+- assimilation. | This would mean giving up the original culture.
+- separation. | This would mean avoiding the new culture.
+- marginalization. | This would mean belonging to neither culture.
+* integration.
+> In models of acculturation, integration combines taking part in the new culture with keeping the original one.
+
+@dem-a demographics 2 1
+In the demographic transition model, rapid population growth occurs when:
+- both birth and death rates are high. | High rates cancel out, and growth is slow.
+- both birth and death rates are low. | Low rates cancel out, and growth is slow.
+* the death rate falls while the birth rate stays high.
+- the birth rate falls until it is below the death rate. | The population would then shrink.
+> Better sanitation, food and medicine lower deaths first. Births fall later, so stages 2 and 3 show the fastest growth.
+
+@dem-b demographics 2 1
+Wealthy residents move into a low-income neighborhood, rents rise, and long-term residents leave. This process is called:
+- suburbanization. | This is movement from cities to the areas around them.
+- urban decline. | This is falling population and investment in a city.
+* gentrification.
+- demographic transition. | This describes changes in birth and death rates.
+> Gentrification brings investment and rising property values, and it can displace existing residents.
+
+@dem-c demographics 3 2
+A country has a dependency ratio that has risen because people live longer and have fewer children. Which consequence is most direct?
+* Fewer workers support each retired person.
+- More children enter primary schools each year. | Fewer births mean fewer children entering school.
+- The median age of the population falls. | The median age rises.
+- The population pyramid develops a wider base. | Fewer births narrow the base.
+> The dependency ratio compares people too young or too old to work with those of working age. An aging population puts pressure on pensions and health care.
+
+@strf-a social-stratification-and-inequality 2 2
+The daughter of a janitor becomes a surgeon. This is best described as:
+- horizontal mobility. | This is a move between positions of similar rank.
+- intragenerational mobility. | This is a change within one person's own career, measured from that person's starting point.
+* upward intergenerational mobility.
+- downward intergenerational mobility. | The daughter's position is higher than her parent's.
+> Intergenerational mobility compares a person's position with that of their parents.
+
+@strf-b social-stratification-and-inequality 3 2
+A community has no supermarket within several miles, and residents have high rates of diabetes. Which concept links these facts most directly?
+- Meritocracy | This is a system that rewards ability and effort.
+- False consciousness | This is failure to recognize one's own class interests.
+- Social reproduction | This is passing inequality from one generation to the next, mainly through institutions.
+* Spatial inequality
+> Where people live shapes their access to healthy food, clinics and safe places to exercise. A food desert is one example of environment contributing to health disparities.
+
+@resd-a research-design 2 3
+Researchers compare the past diets of 200 people who have colon cancer with those of 200 similar people who do not. What type of study is this?
+- Cohort | This would start with diet and follow people to see who develops cancer.
+* Case-control
+- Cross-sectional | This would measure diet and disease at a single time in one sample.
+- Randomized controlled trial | No treatment was assigned.
+> A case-control study starts with the outcome and looks back at exposure. It suits rare diseases but is open to recall bias.
+
+@resd-b research-design 3 3
+A study measures memory in people aged 20, 40, 60 and 80 in the same month and finds lower scores in older groups. What limits the conclusion that memory declines with age?
+- Participants may have dropped out over time. | Attrition is a problem of longitudinal studies.
+- The study had no dependent variable. | The memory score is the dependent variable.
+* The groups grew up under different conditions.
+- The experimenter assigned participants to age groups. | Age cannot be assigned.
+> This is a cross-sectional design, which confounds age with cohort. Differences in schooling or nutrition between generations could also explain the scores.
+
+@varv-a variables-and-validity 2 3
+A new questionnaire gives nearly the same score each time a person takes it, but the scores do not relate to any other measure of anxiety. As a measure of anxiety, it is:
+* reliable but not valid.
+- valid but not reliable. | A measure with inconsistent scores could not be valid.
+- both reliable and valid. | Lack of agreement with other measures argues against validity.
+- neither reliable nor valid. | Consistent scores show reliability.
+> Reliability is consistency; validity is measuring what one intends to measure. A test can be consistent and still measure the wrong thing.
+
+@varv-b variables-and-validity 3 3
+People who drink more coffee have more heart disease, but the association disappears when smoking is taken into account. In this study, smoking is:
+- a mediator between coffee and heart disease. | This would mean that coffee causes smoking, which then causes disease.
+- the dependent variable. | Heart disease is the outcome.
+- a moderator of the effect of coffee. | A moderator changes the strength of a relationship and would not remove it in this way.
+* a confounding variable.
+> A confounder is related to both the exposure and the outcome. Coffee drinkers were more likely to smoke, and smoking raises the risk of heart disease.
+
+@varv-c variables-and-validity 3 3
+A laboratory experiment on helping behavior is tightly controlled but uses an artificial task that people never meet in daily life. Its main weakness is low:
+- internal validity. | Tight control strengthens internal validity.
+- test–retest reliability. | Nothing suggests that the results would vary on repetition.
+* external validity.
+- statistical power. | Power depends mainly on sample and effect size.
+> External validity is the extent to which results apply to other settings and people. More control often comes at its expense.
+
+@samp-a sampling-and-bias 2 3
+To estimate how much students exercise, a researcher surveys people as they enter the campus gym. What is the main problem?
+- Recall bias | People may misremember, but this is not the main problem with the design.
+* Selection bias
+- Observer bias | This arises when an observer's expectations affect the recording.
+- The Hawthorne effect | This is a change in behavior caused by being watched.
+> People at a gym exercise more than students in general. The sample does not represent the population, so the estimate will be too high.
+
+@samp-b sampling-and-bias 3 3
+What is the main purpose of random assignment in an experiment?
+- To make the sample represent the population | Random sampling serves this purpose.
+- To keep participants unaware of their group | Blinding serves this purpose.
+- To increase the number of participants | Assignment does not change the sample size.
+* To make the groups similar before the treatment
+> Random assignment spreads known and unknown differences evenly across groups. Later differences can then be attributed to the treatment.
+
+@samp-c sampling-and-bias 3 3
+In a ten-year study of exercise and depression, the most depressed participants are more likely to stop taking part. How might this affect the results?
+* Depression in the final sample will be underestimated.
+- Depression in the final sample will be overestimated. | The most depressed people are the ones missing.
+- The results will be unaffected if the first sample was random. | Loss that depends on the outcome biases even a random sample.
+- The study will become cross-sectional. | Repeated measurement of the same people keeps it longitudinal.
+> This is attrition bias. When people who leave differ from those who stay, the remaining sample no longer represents the original one.
+
+@eth-a research-ethics 2 3
+A study of conformity tells participants that it is about vision. For this deception to be acceptable, researchers must generally:
+- tell participants the true purpose before they start. | This would remove the deception and defeat the purpose of the study.
+- pay participants more than in other studies. | Payment does not make deception acceptable.
+* explain the deception afterward in a debriefing.
+- use only participants who are psychology students. | The type of participant does not justify deception.
+> Deception is allowed when the study has value, no other method would work and the risk is small. Participants must be debriefed as soon as possible.
+
+@eth-b research-ethics 2 1
+A trial is stopped early because the new drug is clearly saving lives, and the control group is then offered it. Which principle is most directly served?
+- Autonomy | This concerns a person's right to make their own decisions.
+* Beneficence
+- Confidentiality | This concerns the protection of personal information.
+- Deception | This is a practice that needs justification, not a principle.
+> Beneficence is the duty to maximize benefits and minimize harm. Withholding a treatment known to work would harm the control group.
+
+@eth-c research-ethics 3 3
+Prisoners are offered early release for joining a drug trial. An institutional review board would most likely object because:
+- prisoners cannot be randomly assigned. | Random assignment would be possible.
+- the study would have no control group. | Nothing in the description suggests this.
+- the drug has not yet been approved. | Trials are designed to test unapproved drugs.
+* the offer may be coercive.
+> Informed consent must be free of coercion and undue influence. Prisoners are a vulnerable group because the promise of release is hard to refuse.
+
+@desc-a descriptive-statistics 2 4
+Test scores are normally distributed with a mean of 70 and a standard deviation of 10. About what percentage of scores lie between 60 and 90?
+- 68% | This is the percentage between 60 and 80.
+* 82%
+- 95% | This is the percentage between 50 and 90.
+- 99.7% | This is the percentage between 40 and 100.
+= 34+47.5
+> The range from −1 to +2 standard deviations includes 34% below the mean and 47.5% above it, about 82% in total.
+
+@desc-b descriptive-statistics 2 4
+The ages of five patients are 20, 22, 24, 26 and 28. The last is corrected to 78. Which measure does not change?
+- The mean | It rises from 24 to 34.
+- The range | It rises from 8 to 58.
+- The standard deviation | It rises because one value now lies far from the others.
+* The median
+> The median is the middle value, 24, and does not depend on how extreme the largest value is.
+
+@infs-a inferential-statistics 2 4
+A study finds p = 0.03 for a difference between two groups. What does this value mean?
+* A difference this large would occur 3% of the time if there were no true difference.
+- There is a 3% chance that the null hypothesis is true. | A p-value assumes the null hypothesis; it does not give its probability.
+- There is a 97% chance that the same result will be found if the study is repeated. | A p-value does not give the probability of replication.
+- The difference between the groups is 3%. | A p-value does not measure the size of an effect.
+> The p-value is the probability of data at least this extreme if the null hypothesis is true. A small value makes the null hypothesis hard to maintain.
+
+@infs-b inferential-statistics 3 3
+A drug truly works, but a trial with 12 participants finds no significant difference. What has most likely occurred, and what would make it less likely?
+- A type I error; a larger sample | A type I error is finding an effect that does not exist.
+- A type I error; a stricter significance level | This error has not occurred, although a stricter level does reduce it.
+* A type II error; a larger sample
+- A type II error; a stricter significance level | A stricter level makes type II errors more likely.
+> Missing a real effect is a type II error. A larger sample raises power, the probability of detecting an effect that exists.

@@ -1,6 +1,6 @@
 // Runs the tracker and Scroll Toll in separate browser profiles (like a home-screen app and Safari) against the real gcal-script.gs.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import {createRequire} from 'node:module'; import assert from 'node:assert/strict'; import {packs, read} from './load.mjs';
-const {chromium, devices} = createRequire(import.meta.url)('playwright'), root = path.resolve(import.meta.dirname, '../..'), shots = process.argv[2], Q = new Map(packs[0].questions.map(q => [q.q, q]));
+const {chromium, devices} = createRequire(import.meta.url)('playwright'), root = path.resolve(import.meta.dirname, '../..'), shots = process.argv[2], Q = new Map(packs.flatMap(k => k.questions).map(q => [q.q, q]));
 const type = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json'};
 const srv = http.createServer((q, r) => { let f = path.join(root, new URL(q.url, 'http://x').pathname); if (f.endsWith('/')) f += 'index.html'; if (!fs.existsSync(f)) return r.writeHead(404).end(); r.writeHead(200, {'content-type': type[path.extname(f)] || 'application/octet-stream'}).end(fs.readFileSync(f)); });
 await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); const base = `http://127.0.0.1:${srv.address().port}/`, U = 'https://script.google.com/macros/s/TEST/exec', K = 'krebs-atp-1';

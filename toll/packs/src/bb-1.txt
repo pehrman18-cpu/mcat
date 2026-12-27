@@ -1,0 +1,275 @@
+@aa-a amino-acids 2 1
+Which amino acid is most likely to be found on the surface of a soluble protein at pH 7.4?
+- Leucine | Its nonpolar side chain is usually buried in the core.
+- Phenylalanine | Its aromatic side chain is nonpolar and usually buried.
+* Glutamate
+- Valine | Its branched nonpolar side chain is usually buried.
+> Charged side chains interact favorably with water. Burying nonpolar side chains in the core releases ordered water, which is the main driving force of folding.
+
+@aa-b amino-acids 3 2
+Aspartic acid has pKa values of 1.9 (α-carboxyl), 3.7 (side chain) and 9.6 (α-amino). What is its isoelectric point?
+* 2.8
+- 3.7 | This is the pKa of the side chain alone.
+- 5.1 | This is the average of all three pKa values.
+- 6.7 | This averages the side-chain and amino pKa values, which would apply if the acid had no α-carboxyl group.
+= (1.9+3.7)/2
+> The neutral form exists between the loss of the first proton (α-carboxyl) and the second (side chain). For an acidic amino acid, pI is the average of the two lowest pKa values.
+
+@prs-a protein-structure 2 1
+Which interactions directly stabilize an α-helix?
+- Hydrogen bonds between side chains four residues apart | The helix is defined by backbone, not side-chain, hydrogen bonds.
+* Hydrogen bonds between backbone C=O and N–H groups
+- Disulfide bonds between cysteine side chains | These stabilize tertiary and quaternary structure.
+- Ionic interactions between neighboring peptide bonds | Peptide bonds are uncharged.
+> Secondary structure is held by hydrogen bonds between backbone groups. In an α-helix, the carbonyl of residue n bonds to the amide hydrogen of residue n + 4.
+
+@prs-b protein-structure 3 2
+A protein is unfolded with urea and a reducing agent. When both are slowly removed, it regains full activity. The result indicates that:
+- the protein has no disulfide bonds in its native state. | The use of a reducing agent suggests that disulfides were present and re-formed.
+- folding always requires chaperone proteins. | The protein refolded in a test tube without chaperones.
+* the primary sequence directs folding.
+- urea hydrolyzes and then rebuilds peptide bonds. | Urea disrupts noncovalent interactions and leaves peptide bonds intact.
+> This is Anfinsen's experiment. If a protein can find its native structure on its own, the instructions must lie in the amino acid sequence.
+
+@prs-c protein-structure 3 2
+A mutation replaces a glycine with proline in the middle of an α-helix. The helix is most likely disrupted because proline:
+- has a negatively charged side chain. | Proline's side chain is nonpolar.
+- is too small to fill the helix. | Glycine is the smallest residue; proline is larger.
+- forms disulfide bonds with nearby residues. | Only cysteine forms disulfide bonds.
+* lacks a backbone N–H and has restricted rotation.
+> Proline's side chain loops back to its own nitrogen. In a peptide it has no amide hydrogen to donate, and its rigid ring puts a kink in the helix.
+
+@prf-a protein-function-and-analysis 3 2
+A protein with a pI of 5.5 is placed in a buffer at pH 7.5. Which column would bind it?
+* An anion-exchange column with positively charged beads
+- An anion-exchange column with negatively charged beads | Anion exchangers carry positive charges.
+- A cation-exchange column with negatively charged beads | The protein is negative at this pH and would be repelled.
+- A cation-exchange column with positively charged beads | Cation exchangers carry negative charges.
+> Above its pI a protein has a net negative charge. It behaves as an anion and binds positive beads; raising the salt concentration then releases it.
+
+@prf-b protein-function-and-analysis 3 2
+The oxygen-binding curve of myoglobin is hyperbolic, but that of hemoglobin is sigmoidal. This difference arises because:
+- myoglobin contains no heme group. | Both proteins bind oxygen through heme.
+- hemoglobin has a higher oxygen affinity at every pressure. | Myoglobin has the higher affinity.
+* hemoglobin has several subunits that affect one another's binding.
+- myoglobin changes its affinity when 2,3-BPG binds. | 2,3-BPG binds to hemoglobin, not myoglobin.
+> Oxygen binding to one hemoglobin subunit shifts the others toward the high-affinity R state. Myoglobin is a single subunit, so cooperativity is impossible.
+
+@enz-a enzymes 2 1
+Enzymes increase the rate of a reaction by:
+- making ΔG of the reaction more negative. | ΔG depends only on the free energies of reactants and products.
+- raising the energy of the products. | Enzymes do not alter the products.
+- shifting the equilibrium toward products. | Forward and reverse rates rise equally, so equilibrium does not move.
+* stabilizing the transition state.
+> Enzymes bind the transition state more tightly than the substrate. This lowers the activation energy without changing the thermodynamics.
+
+@cho-a carbohydrates 2 1
+What distinguishes α-D-glucopyranose from β-D-glucopyranose?
+- The configuration at carbon 5 of the ring | This carbon decides whether the sugar is D or L.
+- The size of the ring | Both are six-membered rings.
+* The configuration at the anomeric carbon
+- The number of carbons | Both are hexoses.
+> Ring closure makes carbon 1 a new chiral center. The α and β forms are anomers and interconvert in water through the open chain (mutarotation).
+
+@cho-b carbohydrates 3 2
+Humans digest starch but not cellulose, although both are polymers of glucose. What accounts for this?
+- Cellulose contains L-glucose. | Both polymers are made of D-glucose.
+* Human enzymes do not hydrolyze β-1,4 linkages.
+- Cellulose is joined by peptide bonds. | Both are joined by glycosidic bonds.
+- Starch is unbranched and cellulose is highly branched. | Cellulose is unbranched, and the amylopectin in starch is branched.
+> Starch has α-1,4 (and α-1,6) linkages that fit amylase. Cellulose's β-1,4 linkages need cellulase, which humans do not make.
+
+@lpd-a lipids 2 2
+Which fatty acid has the lowest melting point?
+- Stearic acid (18:0) | A saturated chain packs tightly and melts near 70 °C.
+- Palmitic acid (16:0) | It is saturated, so it still packs tightly.
+- Oleic acid (18:1) | One cis double bond lowers the melting point, but less than several do.
+* Linolenic acid (18:3)
+> Each cis double bond puts a bend in the chain and weakens packing. More double bonds mean fewer dispersion interactions and a lower melting point.
+
+@lpd-b lipids 3 2
+A patient with a blocked bile duct is most likely to develop a deficiency of which vitamin?
+* Vitamin K
+- Vitamin B₁₂ | It is water soluble and needs intrinsic factor, not bile.
+- Vitamin C | It is water soluble and absorbed without bile.
+- Folate | It is water soluble and absorbed without bile.
+> Bile salts emulsify fat and form micelles. The fat-soluble vitamins A, D, E and K are absorbed with dietary fat, so they are lost when bile cannot reach the intestine.
+
+@lpd-c lipids 2 1
+All steroid hormones are synthesized from which precursor?
+- Arachidonic acid | It is the precursor of prostaglandins and other eicosanoids.
+- Tyrosine | It is the precursor of catecholamines and thyroid hormones.
+- Glycerol | It forms the backbone of triacylglycerols and phospholipids.
+* Cholesterol
+> Cholesterol has the four fused rings found in all steroids. Enzymes in the adrenal cortex and gonads modify it into cortisol, aldosterone and the sex hormones.
+
+@nuc-d nucleic-acids 2 2
+A double-stranded DNA molecule contains 20% adenine. What percentage of its bases are guanine?
+- 20% | This is the percentage of thymine, which pairs with adenine.
+* 30%
+- 40% | This is the percentage of adenine and thymine together.
+- 60% | This is the percentage of guanine and cytosine together.
+= (100-2*20)/2
+> A = T, so together they make up 40%. The remaining 60% is split equally between G and C, giving 30% each.
+
+@nuc-e nucleic-acids 3 2
+Which DNA duplex, all of equal length, would have the highest melting temperature in the same buffer?
+- One with 35% G + C | A low GC content means weaker stacking and fewer hydrogen bonds.
+- One with 50% G + C | This is stable, but less than the duplex with more G + C.
+* One with 65% G + C
+- One with 65% A + T | This has only 35% G + C.
+> G–C pairs have three hydrogen bonds and stronger base stacking than A–T pairs. More heat is needed to separate GC-rich strands.
+
+@nuc-f nucleic-acids 3 1
+RNA is hydrolyzed much faster than DNA in basic solution because RNA has:
+- uracil in place of thymine. | The base does not take part in this reaction.
+- a single strand in every case. | Being single stranded is not what makes the backbone cleave in base.
+* a hydroxyl group on the 2′ carbon.
+- a weaker N-glycosidic bond. | The bond that breaks is in the phosphodiester backbone.
+> Base removes the 2′-OH proton, and the oxygen then attacks the neighboring phosphate and cuts the chain. DNA lacks this group, which makes it more stable for long-term storage.
+
+@bio-a bioenergetics 2 2
+Glucose + Pi → glucose 6-phosphate has ΔG°′ = +14 kJ/mol. ATP hydrolysis has ΔG°′ = −31 kJ/mol. What is ΔG°′ for the hexokinase reaction?
+- −45 kJ/mol | This subtracts the first value instead of adding it.
+* −17 kJ/mol
+- +17 kJ/mol | This has the sign reversed; the coupled reaction is favorable.
+- +45 kJ/mol | This treats ATP hydrolysis as energy requiring.
+= 14-31
+> Free energies of coupled reactions add: +14 + (−31) = −17 kJ/mol. The enzyme links the reactions by transferring phosphate directly from ATP to glucose.
+
+@bio-b bioenergetics 3 2
+A reaction has ΔG°′ = +6 kJ/mol but proceeds in the forward direction in cells. The best explanation is that:
+- an enzyme makes ΔG°′ negative. | Enzymes do not change free energies of reaction.
+* the ratio of products to reactants is kept low.
+- the reaction is at equilibrium. | At equilibrium there is no net forward reaction.
+- ΔG°′ has the opposite sign inside a living cell. | ΔG°′ is fixed by the standard conditions; ΔG is what varies.
+> ΔG = ΔG°′ + RT ln Q. If later reactions keep removing the product, Q is well below 1, and the negative second term can make ΔG negative.
+
+@bio-c bioenergetics 2 1
+Which statement about NADH and FADH₂ is correct?
+- Both are oxidized forms of electron carriers. | They are the reduced forms.
+- Both donate electrons to complex I. | FADH₂ passes electrons to ubiquinone through complex II or similar enzymes.
+- NADH yields less ATP than FADH₂. | NADH yields more, about 2.5 compared with 1.5.
+* FADH₂ yields less ATP than NADH.
+> FADH₂ electrons bypass complex I, so fewer protons are pumped per electron pair and less ATP is made.
+
+@gly-a glycolysis-and-gluconeogenesis 2 1
+Why do contracting muscle cells convert pyruvate to lactate when oxygen is scarce?
+- To produce extra ATP from pyruvate | This step makes no ATP.
+* To regenerate NAD⁺ for glycolysis
+- To supply acetyl-CoA to the citric acid cycle | Lactate formation diverts pyruvate away from acetyl-CoA.
+- To lower the pH and speed up glycolysis | A lower pH inhibits phosphofructokinase-1.
+> Glyceraldehyde-3-phosphate dehydrogenase needs NAD⁺. Without oxygen the electron transport chain cannot recycle NADH, so lactate dehydrogenase does it.
+
+@gly-b glycolysis-and-gluconeogenesis 3 1
+Which glycolytic enzyme catalyzes a step that gluconeogenesis bypasses with a different enzyme?
+* Phosphofructokinase-1
+- Aldolase | This reaction is reversible, and the same enzyme is used in both pathways.
+- Phosphoglycerate kinase | This reaction is reversible and is shared by both pathways.
+- Enolase | This reaction is reversible and is shared by both pathways.
+> Three steps of glycolysis are effectively irreversible: hexokinase, PFK-1 and pyruvate kinase. Gluconeogenesis bypasses PFK-1 with fructose 1,6-bisphosphatase.
+
+@tca-a citric-acid-cycle 2 1
+How many molecules of CO₂ are released when one acetyl group is oxidized in one turn of the citric acid cycle?
+- 1 | Two decarboxylation steps occur in each turn.
+* 2
+- 3 | This is the number released from one pyruvate, counting pyruvate dehydrogenase.
+- 6 | This is the number released from one glucose.
+= 2
+> Isocitrate dehydrogenase and α-ketoglutarate dehydrogenase each release one CO₂. The cycle also yields 3 NADH, 1 FADH₂ and 1 GTP per turn.
+
+@tca-b citric-acid-cycle 3 2
+Thiamine deficiency lowers the activity of pyruvate dehydrogenase. Which metabolite is most likely to accumulate?
+- Citrate | Less acetyl-CoA would reduce citrate synthesis.
+- Acetyl-CoA | This is the product of the enzyme, so it would fall.
+* Lactate
+- Oxaloacetate | A block here does not directly raise oxaloacetate enough to accumulate.
+> Pyruvate that cannot become acetyl-CoA builds up and is reduced to lactate. Tissues that rely on glucose oxidation, such as the brain, are affected first.
+
+@tca-c citric-acid-cycle 3 2
+In muscle at rest, a high NADH/NAD⁺ ratio slows the citric acid cycle. Which enzyme is directly inhibited by NADH?
+- Fumarase | This reversible hydration does not use NAD⁺ and is not a control point.
+* Isocitrate dehydrogenase
+- Aconitase | This enzyme isomerizes citrate and is not regulated by NADH.
+- Succinyl-CoA synthetase | This enzyme makes GTP and does not use NAD⁺.
+> The regulated steps are citrate synthase, isocitrate dehydrogenase and α-ketoglutarate dehydrogenase. NADH signals ample energy; ADP and Ca²⁺ activate the cycle when demand rises.
+
+@oxp-a oxidative-phosphorylation 3 2
+Cyanide blocks complex IV. What happens to the carriers upstream and to the proton gradient?
+- Carriers become oxidized, and the gradient increases. | Electrons back up, so carriers stay reduced.
+- Carriers become oxidized, and the gradient collapses. | Electrons cannot leave, so the carriers do not become oxidized.
+- Carriers become reduced, and the gradient increases. | Pumping stops when electrons stop moving.
+* Carriers become reduced, and the gradient collapses.
+> With the last step blocked, electrons have nowhere to go and all earlier carriers fill up. Pumping stops, protons already pumped flow back, and ATP synthesis fails.
+
+@oxp-b oxidative-phosphorylation 3 2
+Isolated mitochondria in the dark are placed in a buffer at pH 8 and then moved to pH 4 with ADP and Pi present and no fuel. ATP is briefly made. The result supports the idea that ATP synthase is driven by:
+- direct transfer of electrons from NADH. | No fuel was present to supply electrons.
+- a phosphorylated protein intermediate. | The experiment gives no evidence of such an intermediate.
+- the oxidation of water in the matrix. | Water oxidation occurs in photosynthesis.
+* a proton gradient across the inner membrane.
+> After the move, the outside has far more H⁺ than the matrix. That gradient alone is enough to make ATP, as the chemiosmotic theory predicts.
+
+@gpp-a glycogen-and-pentose-phosphate-pathway 2 1
+Liver glycogen can raise blood glucose, but muscle glycogen cannot do so directly. This is because muscle lacks:
+- glycogen phosphorylase. | Muscle has its own form of this enzyme and breaks down glycogen.
+* glucose 6-phosphatase.
+- hexokinase. | Muscle has hexokinase, and this enzyme does not release glucose.
+- glycogen synthase. | Muscle makes and stores glycogen.
+> Glycogen breakdown gives glucose 6-phosphate. Only cells with glucose 6-phosphatase, mainly in liver and kidney, can remove the phosphate and release glucose.
+
+@gpp-b glycogen-and-pentose-phosphate-pathway 3 2
+People with glucose-6-phosphate dehydrogenase deficiency can suffer red cell destruction after taking oxidizing drugs. Which direct effect explains this?
+- Too little ATP is made by glycolysis. | The enzyme belongs to the pentose phosphate pathway, not to glycolysis.
+- Too little ribose is made for DNA synthesis. | Mature red cells have no nucleus and do not make DNA.
+* Too little NADPH is made.
+- Too much NADPH is made, forming peroxides. | The deficiency lowers NADPH production.
+> The oxidative phase of the pentose phosphate pathway is the red cell's only source of NADPH. NADPH keeps glutathione reduced so that it can remove peroxides.
+
+@gpp-c glycogen-and-pentose-phosphate-pathway 3 2
+Epinephrine binds to receptors on muscle cells. Which change in enzyme activity follows?
+* Glycogen phosphorylase rises and glycogen synthase falls.
+- Glycogen phosphorylase falls and glycogen synthase rises. | This is the effect of insulin.
+- Both enzymes become more active. | This would waste energy in a futile cycle.
+- Both enzymes become less active. | Phosphorylation activates one and inactivates the other.
+> Epinephrine raises cAMP and activates protein kinase A. The resulting phosphorylation turns on glycogen breakdown and turns off glycogen synthesis.
+
+@lpm-a lipid-and-protein-metabolism 3 2
+How many acetyl-CoA, NADH and FADH₂ are produced by complete β-oxidation of palmitoyl-CoA (16 carbons)?
+- 7 acetyl-CoA, 7 NADH, 7 FADH₂ | The last cycle yields two acetyl-CoA, so there are eight.
+- 8 acetyl-CoA, 8 NADH, 8 FADH₂ | Only seven cycles are needed to cut the chain into eight pieces.
+* 8 acetyl-CoA, 7 NADH, 7 FADH₂
+- 16 acetyl-CoA, 15 NADH, 15 FADH₂ | Each acetyl-CoA contains two carbons, not one.
+> A 16-carbon chain is cut into eight 2-carbon units, which takes seven cuts. Each cycle makes one NADH and one FADH₂.
+
+@lpm-b lipid-and-protein-metabolism 3 2
+During prolonged fasting the liver makes ketone bodies. Which condition in liver cells most directly promotes this?
+- High oxaloacetate and low acetyl-CoA | Plentiful oxaloacetate would let acetyl-CoA enter the citric acid cycle.
+- High insulin and high malonyl-CoA | This describes the fed state, when fatty acid oxidation is inhibited.
+* High acetyl-CoA and low oxaloacetate
+- High glycogen and low fatty acid levels | Glycogen is depleted and fatty acids are high in fasting.
+> Fatty acid oxidation floods the liver with acetyl-CoA, while gluconeogenesis draws off oxaloacetate. Acetyl-CoA that cannot enter the cycle is made into ketone bodies.
+
+@mrg-a metabolic-regulation 2 1
+Which hormone change occurs after a meal rich in carbohydrate, and what is its effect on the liver?
+- Glucagon rises, promoting glycogen breakdown. | Glucagon rises when blood glucose is low.
+* Insulin rises, promoting glycogen synthesis.
+- Insulin rises, promoting gluconeogenesis. | Insulin suppresses gluconeogenesis.
+- Glucagon rises, promoting fatty acid synthesis. | Glucagon inhibits fatty acid synthesis.
+> High blood glucose triggers insulin release from pancreatic β cells. In the liver, insulin favors storage as glycogen and fat.
+
+@mrg-b metabolic-regulation 3 1
+After three days without food, which fuel does the brain use in addition to glucose?
+- Fatty acids | Fatty acids bound to albumin do not cross the blood–brain barrier well enough to serve as fuel.
+- Glycogen from muscle | Muscle cannot release glucose, and its stores are used locally.
+- Triacylglycerols | These are broken down in adipose tissue and are not taken up by the brain.
+* Ketone bodies
+> Ketone bodies are small and water soluble, and they cross the blood–brain barrier. Using them lowers the need for glucose, which spares muscle protein.
+
+@mrg-c metabolic-regulation 3 2
+Glucokinase in the liver has a much higher Km for glucose than hexokinase in most other tissues. The consequence is that the liver:
+- takes up glucose first when blood glucose is low. | A high Km means low activity at low glucose.
+* takes up glucose mainly when blood glucose is high.
+- phosphorylates glucose at the same rate at all concentrations. | Its rate changes with glucose because it is far from saturated.
+- cannot phosphorylate glucose after a meal. | This is when glucokinase is most active.
+> Hexokinase is saturated at normal glucose levels, so other tissues are supplied first. Glucokinase responds in proportion to glucose, letting the liver store the excess.

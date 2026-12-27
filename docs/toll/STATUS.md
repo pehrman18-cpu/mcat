@@ -7,20 +7,21 @@ A free web app in `/toll/`, beside the tracker on the same GitHub Pages site. Op
 ## Completed
 Tested with automated tests and in desktop Chromium at iPhone size. **Not yet tried on an iPhone or in Safari.**
 - Question engine: grading, shuffled choices, adaptive mix, spaced repetition, variety across topics and sections
-- First pack: 60 original questions (9 CARS on 3 passages), using the tracker's 124 topic IDs
+- 476 original questions on the tracker's topic IDs: 336 standalone; 83 on 16 study passages with tables and figures; 57 CARS (8 passages of 580 to 650 words, 3 short ones). Every science and psych/soc topic has at least 3
+- Exam format: passage sets of 4 to 6 (5 to 7 for the long CARS passages) stay together; new science questions are tagged with the AAMC skill they test
+- Weak-topic practice: standalone questions on the weakest topics, from answers here and from the tracker
 - Rewards: 5/15/25 ladder, per-app rates, daily cap, maximum balance, midnight expiry
 - Screens: basic home, question, explanation; flag, note, report an error
 - Spending minutes: unlock an app for a chosen time, add time, lock early and keep the rest
-- Ready-made shortcut files, signed on a Mac by `toll/install.sh`. Their logic passes in a stand-in for the Shortcuts app; **they have never been signed, imported or run on real devices**
+- Ready-made shortcut files, signed on a Mac by `toll/install.sh`. Their logic passes in a stand-in for the Shortcuts app; the user reports the Instagram one works on their iPhone
 - Tracker connection, tested against the real `gcal-script.gs` in a simulated Google environment: daily results by topic go to the tracker; UWorld, AAMC and Anki results steer question choice here
 - Progress saved on the device; works offline; a question can't be swapped by leaving, or paid twice
 
 ## Outstanding, in order
-- [ ] Try the Shortcuts setup on a real iPhone
+- [ ] Try the other apps on the iPhone (the user reports Instagram works)
 - [ ] Settings screen (limits, rates, subjects, CARS, difficulty; the engine already supports these)
 - [ ] Backup and restore
 - [ ] Analytics and mastery map
-- [ ] More questions (60 now; about 200 is the first target)
 - [ ] Question pack import
 
 ## Known limitations
@@ -30,7 +31,7 @@ Tested with automated tests and in desktop Chromium at iPhone size. **Not yet tr
 - iOS 27 Shortcuts details came from published guides, not from Apple's manual or a phone, so wording may differ.
 - Each stop may open a new Safari tab.
 - Progress lives in one browser on one device. Clearing Safari's website data deletes it, and there is no backup yet.
-- 60 questions is about three days at 20 a day before repeats. They cover 54 of 124 topics.
+- 476 questions is about 24 days at 20 a day before only reviews are left. The three CARS strategy topics have no questions.
 - Calculations were recomputed by script. The rest of the science has had no independent expert review; use *Report an error* on anything doubtful.
 - Only first tries count toward tracker mastery; repeats count toward daily questions. The Claude iPhone widget doesn't count Scroll Toll yet.
 
@@ -38,3 +39,4 @@ Tested with automated tests and in desktop Chromium at iPhone size. **Not yet tr
 - Tests: `node --test toll/test/*.test.mjs`, `node toll/test/browser.mjs` and `node toll/test/browser-tracker.mjs` (the last two need Playwright)
 - `python3 toll/test/shortcuts_test.py` checks the shortcut files. After changing the app list, run `python3 toll/tools/shortcuts.py`
 - After changing any file in `toll/`: `node toll/tools/stamp.mjs`, so phones pick up the update
+- Questions are written in `toll/packs/src/*.txt`. After changing them: `node toll/tools/packs.mjs`, then the stamp command above

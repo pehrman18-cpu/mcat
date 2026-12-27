@@ -1,0 +1,595 @@
+%prodrug Hydrolysis of an ester prodrug
+Many drugs that contain a carboxylic acid are poorly absorbed because the acid is ionized in the intestine. One solution is to give the drug as an ester. The uncharged ester crosses membranes more easily, and esterases in blood and liver then release the active acid.
+
+Researchers prepared an ethyl ester of drug D, whose carboxylic acid group has a pKa of 4.4. They followed the hydrolysis of the ester at 37 °C in buffered water containing no enzyme. At each pH, the buffer kept the pH constant, and the concentration of ester was measured over time. A plot of the natural logarithm of the ester concentration against time was linear in every case. Table 1 gives the observed rate constants.
+
+Table 1. Hydrolysis of the ester without enzyme
+pH | k (h⁻¹) | Half-life (h)
+1.0 | 0.070 | 9.9
+5.0 | 0.00070 | 990
+9.0 | 0.070 | 9.9
+10.0 | 0.70 | 0.99
+
+In a second experiment, the ester was added at pH 7.4 to human plasma. Its half-life was 0.25 h. When the plasma was first treated with a compound that reacts irreversibly with active-site serine residues, the half-life rose to more than 100 h.
+
+@pro-1 kinetics 2 4
+What is the order of the hydrolysis reaction with respect to the ester at constant pH?
+- Zero order | A plot of concentration, not of its logarithm, would be linear.
+* First order
+- Second order | A plot of 1/concentration would be linear.
+- Third order | No result in the passage points to a third-order dependence.
+> A straight line for ln[ester] against time is the mark of a first-order reaction. The constant half-life at each pH agrees with this.
+
+@pro-2 kinetics 3 4
+Between pH 9.0 and pH 10.0, how does the rate depend on the hydroxide concentration?
+- It does not depend on it. | The rate constant changes when pH changes.
+- It is proportional to its square root. | This would raise k by a factor of about 3.
+* It is directly proportional to it.
+- It is proportional to its square. | This would raise k by a factor of 100.
+> Raising the pH by one unit raises [OH⁻] tenfold. Table 1 shows that k also rises tenfold, from 0.070 to 0.70 h⁻¹, so the reaction is first order in hydroxide.
+
+@pro-3 acids-and-bases 3 2
+At an intestinal pH of 6.4, what is the approximate ratio of ionized to un-ionized drug D (the free acid)?
+- 1:100 | This is the reverse of the correct ratio.
+- 1:2 | The ratio depends on a power of 10, not on the difference itself.
+- 2:1 | This is the difference between pH and pKa, not its antilog.
+* 100:1
+> By the Henderson–Hasselbalch equation, log([A⁻]/[HA]) = 6.4 − 4.4 = 2, so the ratio is 10² to 1. This explains why the free acid is absorbed poorly.
+
+@pro-4 carboxylic-acids-and-derivatives 3 1
+In the first step of ester hydrolysis at pH 10, hydroxide:
+* attacks the carbonyl carbon to give a tetrahedral intermediate.
+- attacks the ethyl CH₂ carbon in an SN2 reaction. | Base hydrolysis of ordinary esters breaks the acyl–oxygen bond, not the alkyl–oxygen bond.
+- protonates the carbonyl oxygen to activate it. | Activation by protonation occurs in acid.
+- removes a proton from the ethyl group to give ethylene. | Elimination of this kind does not occur under these conditions.
+> The mechanism is nucleophilic acyl substitution. The intermediate then collapses, expelling ethoxide and forming the acid, which is at once deprotonated.
+
+@pro-5 enzymes 3 2
+The results in treated plasma best support which conclusion?
+- The hydrolysis in plasma is caused by its slightly basic pH. | The treated plasma has the same pH, and there hydrolysis is slow.
+- The compound competes reversibly with the ester. | The passage says that it reacts irreversibly.
+* Hydrolysis in plasma depends on enzymes with a catalytic serine.
+- The compound converts the ester to a more stable molecule. | It is described as reacting with serine residues, not with the ester.
+> Blocking active-site serines nearly stopped the reaction. The plasma esterases must therefore use serine as a nucleophile, as serine proteases do.
+
+%stenosis Flow through a narrowed artery
+Narrowing of an artery, called stenosis, changes both the speed and the pressure of blood. To study this, engineers built a model artery from a rigid, horizontal tube with a radius of 4.0 mm. In the middle was a short section with a smaller radius. A fluid with the density of blood (1,000 kg/m³) was pumped through the tube at a constant flow rate, and the speed in the wide section was 0.20 m/s.
+
+Sensors recorded the pressure in the wide section before the narrowing (P₁) and within the narrowing (P₂). The measurements were repeated with narrow sections of three different radii. Results are shown in Table 1.
+
+Table 1. Pressure drop in the narrow section
+Radius of narrow section (mm) | Measured P₁ − P₂ (Pa)
+2.0 | 320
+1.6 | 790
+1.3 | 1,900
+
+The engineers compared the results with values from Bernoulli's equation, which assumes that no energy is lost to friction. At the smallest radius, a microphone on the tube wall just beyond the narrowing picked up a rumbling sound. Doctors listen for a similar sound, called a bruit, over the arteries of patients.
+
+@ste-1 fluids 2 2
+What is the speed of the fluid in the narrow section with a radius of 2.0 mm?
+- 0.05 m/s | Fluid speeds up, rather than slowing down, in a narrow section.
+- 0.40 m/s | This uses the ratio of the radii instead of the ratio of the areas.
+* 0.80 m/s
+- 3.2 m/s | This uses the fourth power of the ratio of the radii.
+= 0.2*(4/2)**2
+> By continuity, A₁v₁ = A₂v₂. Halving the radius cuts the area to one quarter, so the speed rises fourfold, to 0.80 m/s.
+
+@ste-2 fluids 4 4
+What pressure drop does Bernoulli's equation predict for the 2.0 mm section, and how does it compare with the measurement?
+- 150 Pa; the measured value is about twice as large. | This uses a speed of about 0.58 m/s in the narrow section.
+* 300 Pa; the measured value is slightly larger.
+- 320 Pa; the measured value is the same. | This leaves out the kinetic energy of the fluid in the wide section.
+- 640 Pa; the measured value is about half as large. | This omits the factor of ½ in the kinetic energy term.
+> P₁ − P₂ = ½ρ(v₂² − v₁²) = 500 × (0.64 − 0.04) = 300 Pa. The measured 320 Pa is a little higher because real fluid also loses energy to viscosity.
+
+@ste-3 fluids 3 2
+The sound recorded beyond the smallest narrowing is best explained by:
+- a drop in the total volume of fluid passing each second. | The pump kept the flow rate constant.
+- a fall in the fluid's viscosity as pressure drops. | Viscosity does not change noticeably with pressures of this size.
+- a rise in fluid density where the speed is greatest. | The fluid is effectively incompressible.
+* turbulence caused by the high speed of the fluid.
+> Turbulence becomes likely as speed rises. Irregular, swirling flow makes the wall vibrate, which is heard as a bruit.
+
+@ste-4 fluids 3 2
+In a real artery with a flexible wall, the low pressure inside a severe stenosis could cause the vessel to:
+- widen, because fast-moving fluid pushes outward harder. | The pressure on the wall falls where the speed rises.
+* collapse inward, because outside pressure exceeds inside pressure.
+- keep its shape, because pressure does not depend on speed. | Bernoulli's equation links the two.
+- widen, because the volume flow rate increases there. | The flow rate is the same along the vessel.
+> Where speed is highest, pressure is lowest. If pressure inside falls below that of the surrounding tissue, a flexible wall is pushed inward, which can close the artery briefly.
+
+@ste-5 experimental-design 3 3
+The engineers want to test whether fluid viscosity affects the measured pressure drop. Which experiment is best?
+* Repeat with fluids of equal density but different viscosity at the same flow rate.
+- Repeat with fluids of different density and viscosity at the same flow rate. | Density also changes the pressure drop, so the two effects would be confounded.
+- Repeat with the same fluid at several different flow rates. | This tests the effect of speed.
+- Repeat with the same fluid in tubes of several different radii. | This tests the effect of geometry, as was already done.
+> Only the variable of interest should change. Density and speed both appear in Bernoulli's equation, so both must be held constant.
+
+%pet Fluorine-18 and PET imaging
+Positron emission tomography (PET) forms images from molecules labeled with a radioactive nucleus. A common choice is fluorine-18, which has a half-life of 110 minutes and decays mainly by emitting a positron (β⁺). The positron travels a millimeter or so in tissue before it meets an electron. The two particles annihilate, and their mass is converted to two photons that travel in opposite directions, each with an energy of 511 keV. Detectors on opposite sides of the patient register the pair at almost the same time, which shows that the decay took place somewhere along the line between them.
+
+Fluorine-18 is made in a cyclotron by striking water enriched in oxygen-18 with protons. The product, ¹⁸F⁻ in water, is dried and dissolved in acetonitrile, a polar aprotic solvent. It then displaces a triflate group (CF₃SO₃⁻) from carbon 2 of a protected sugar. After the protecting groups are removed, the product is 2-[¹⁸F]fluoro-2-deoxy-D-glucose, or FDG.
+
+Cells take up FDG through glucose transporters, and hexokinase phosphorylates it. The next enzyme of glycolysis cannot act on the product because the hydroxyl group on carbon 2 is missing. FDG 6-phosphate therefore collects in cells that use glucose rapidly, such as those of many tumors.
+
+@pet-1 atomic-and-nuclear-phenomena 2 2
+What nucleus is formed when fluorine-18 emits a positron? (Atomic numbers: N = 7, O = 8, F = 9, Ne = 10)
+- Nitrogen-14 | This would result from alpha emission.
+* Oxygen-18
+- Fluorine-17 | This would result from loss of a neutron.
+- Neon-18 | This would result from β⁻ emission.
+> In positron emission, a proton becomes a neutron. The mass number stays at 18 and the atomic number falls from 9 to 8.
+
+@pet-2 atomic-and-nuclear-phenomena 3 2
+A hospital needs 100 MBq of FDG for a scan at 1:40 p.m. How much activity must be present at 8:10 a.m. the same day?
+- 200 MBq | This allows for one half-life instead of three.
+- 300 MBq | Activity changes by powers of two and does not rise by equal steps.
+* 800 MBq
+- 1,600 MBq | This allows for four half-lives.
+= 100*2**(330/110)
+> The interval is 5.5 hours, or 330 minutes, which is three half-lives. The starting activity must be 100 × 2³ = 800 MBq.
+
+@pet-3 substitution-and-elimination 3 2
+Why is the fluoride dissolved in acetonitrile instead of water for the displacement step?
+- Acetonitrile protonates the triflate group. | Acetonitrile is aprotic and does not donate protons.
+- Water would make fluoride radioactive. | Radioactivity depends on the nucleus, not on the solvent.
+- Acetonitrile stabilizes a carbocation at carbon 2. | The displacement goes by SN2, without a carbocation.
+* Water would make fluoride less nucleophilic.
+> Fluoride is small and forms strong hydrogen bonds with water, which hide it from the carbon. In a polar aprotic solvent it is far more reactive.
+
+@pet-4 substitution-and-elimination 3 1
+Triflate was chosen as the group to be displaced most likely because it is:
+* a very weak base that leaves easily.
+- a strong base that leaves easily. | Strong bases are poor leaving groups.
+- a strong nucleophile that attacks fluoride. | The group is displaced and does not attack.
+- a bulky group that prevents attack from behind. | An SN2 reaction needs access to the carbon from the side opposite the leaving group.
+> The negative charge of triflate is spread over three oxygens and is pulled by the CF₃ group. This makes it one of the best leaving groups, so the reaction is quick, which matters with a short half-life.
+
+@pet-5 glycolysis-and-gluconeogenesis 3 2
+Which glycolytic reaction cannot take place with FDG 6-phosphate?
+- Phosphorylation of glucose by hexokinase | The passage states that this reaction does take place.
+- Cleavage of fructose 1,6-bisphosphate by aldolase | The molecule never reaches this step.
+* Conversion of glucose 6-phosphate to fructose 6-phosphate
+- Transfer of phosphate from phosphoenolpyruvate to ADP | This occurs at the end of the pathway.
+> The step after hexokinase is an isomerization that forms a ketone at carbon 2. Without a hydroxyl group there, it cannot occur, and the charged product is trapped in the cell.
+
+@pet-6 light-and-em-radiation 3 2
+Compared with photons of visible light, the 511 keV photons detected in PET have:
+- a longer wavelength and travel faster. | All photons travel at c in a vacuum, and higher energy means a shorter wavelength.
+* a shorter wavelength and a higher frequency.
+- a shorter wavelength and a lower frequency. | Wavelength and frequency are inversely related.
+- the same wavelength but a greater intensity. | Photon energy fixes the wavelength; intensity depends on the number of photons.
+> E = hf = hc/λ. Visible photons carry about 2 to 3 eV, so a 511 keV photon has a frequency about 200,000 times as high.
+
+%pear Isolating a fruit fragrance
+A student set out to make isopentyl acetate, which smells of banana, by heating acetic acid with an excess of isopentyl alcohol and a little sulfuric acid. Water was removed as it formed. When the reaction seemed complete, the mixture contained the ester, unreacted alcohol, a small amount of acetic acid and the catalyst.
+
+The mixture was cooled and dissolved in diethyl ether. The ether solution was shaken in a separatory funnel with aqueous sodium bicarbonate, and the funnel was vented often. The aqueous layer was drained off. The ether layer was dried over magnesium sulfate and filtered, and the ether was evaporated. The remaining liquid was distilled. Data on the compounds are given in Table 1.
+
+Table 1. Properties of compounds in the mixture
+Compound | Molar mass (g/mol) | Boiling point (°C)
+Acetic acid | 60 | 118
+Isopentyl alcohol | 88 | 131
+Isopentyl acetate | 130 | 142
+Diethyl ether | 74 | 35
+
+The student recorded the IR spectrum of the distilled product. It had a strong absorption at 1,743 cm⁻¹ and another near 1,240 cm⁻¹. It also had a weak, broad absorption centered at 3,350 cm⁻¹.
+
+@pea-1 separation-and-purification 3 2
+Why was the funnel vented often during the bicarbonate wash?
+- Diethyl ether reacts with bicarbonate to form oxygen. | Ether does not react with bicarbonate.
+* Acids react with bicarbonate to form CO₂.
+- The ester breaks down to form ethylene. | The ester is stable to a short wash with a weak base.
+- Magnesium sulfate releases heat when it takes up water. | This salt was added in a later step.
+> HCO₃⁻ + H⁺ → H₂O + CO₂. Acetic acid and the sulfuric acid catalyst both react, and the gas would build up pressure in a closed funnel.
+
+@pea-2 separation-and-purification 3 2
+After the wash, in what form and in which layer is most of the leftover acetic acid?
+- As acetic acid, in the ether layer | Bicarbonate removes its proton.
+- As acetic acid, in the aqueous layer | It moves into this layer because it has lost its proton.
+- As acetate, in the ether layer | Ions dissolve poorly in ether.
+* As acetate, in the aqueous layer
+> Acetic acid (pKa 4.8) is a stronger acid than carbonic acid (pKa 6.4), so bicarbonate deprotonates it. The ion dissolves in water, but the neutral ester stays in ether.
+
+@pea-3 spectroscopy 3 4
+What does the absorption at 3,350 cm⁻¹ most likely show?
+* Some isopentyl alcohol remains in the product.
+- Some acetic acid remains in the product. | An acid O–H gives a very broad band from about 2,500 to 3,300 cm⁻¹.
+- The product contains a carbon–carbon double bond. | A C=C bond absorbs near 1,650 cm⁻¹.
+- The product is pure ester. | An ester has no O–H and does not absorb here.
+> A broad band near 3,200 to 3,550 cm⁻¹ is typical of an alcohol O–H. The alcohol was used in excess and boils only 11 °C below the ester, so some was carried over.
+
+@pea-4 equilibrium 3 2
+Which two features of the procedure raised the yield of ester at equilibrium?
+- Adding sulfuric acid and heating the mixture | A catalyst affects only the rate, and heating mainly speeds the reaction.
+- Adding sulfuric acid and removing water | The catalyst does not shift the equilibrium.
+* Using excess alcohol and removing water
+- Using excess alcohol and dissolving the mixture in ether | Ether was added after the reaction was over.
+> Esterification is reversible. By Le Châtelier's principle, adding a reactant and removing a product both shift it toward the ester.
+
+@pea-5 intermolecular-forces 3 4
+Acetic acid boils at a much higher temperature than diethyl ether, although its molar mass is lower. The best explanation is that acetic acid:
+- has stronger covalent bonds. | Covalent bonds are not broken on boiling.
+- has greater dispersion forces. | A smaller molecule with fewer electrons has weaker dispersion forces.
+- is fully ionized in the pure liquid. | Pure acetic acid is almost entirely un-ionized.
+* forms hydrogen bonds between its molecules.
+> Acetic acid molecules pair up through two hydrogen bonds. Ether molecules have no hydrogen on oxygen and cannot hydrogen bond with one another.
+
+%sensor An enzyme-based glucose sensor
+Many blood glucose meters use an electrochemical cell on a disposable strip. In one design, the enzyme glucose oxidase is fixed to a working electrode along with a mediator, ferricyanide, [Fe(CN)₆]³⁻. The enzyme oxidizes glucose to gluconolactone and its bound cofactor, FAD, is reduced to FADH₂. Ferricyanide then restores the FAD:
+
+FADH₂ + 2[Fe(CN)₆]³⁻ → FAD + 2[Fe(CN)₆]⁴⁻ + 2H⁺
+
+A potential applied by the meter oxidizes the ferrocyanide, [Fe(CN)₆]⁴⁻, back to ferricyanide at the working electrode. The resulting current is measured.
+
+A student tested the strips with glucose solutions of known concentration at 25 °C. The steady current is shown in Figure 1.
+
+~{"type":"line","cap":"Figure 1. Current from the test strip at different glucose concentrations","x":"Glucose (mM)","y":"Current (μA)","xs":[0,5,10,20,30,40],"ymax":12,"series":[{"name":"Current","v":[0.2,3.0,5.0,7.6,9.0,9.8]}]}
+
+When 1 mM ascorbic acid (vitamin C) was added to a sample with 5 mM glucose, the current rose to 3.9 μA. The enzyme does not act on ascorbic acid. A strip made without the enzyme gave a current of 0.9 μA with 1 mM ascorbic acid and no glucose.
+
+@sen-c redox-reactions 3 2
+What is the change in the oxidation state of iron when ferricyanide accepts an electron? (Cyanide has a charge of −1.)
+- From +2 to +3 | This is the change that takes place at the working electrode.
+* From +3 to +2
+- From −3 to −4 | These are the charges of the whole ions, not of iron.
+- From +6 to +5 | This ignores the 3− charge on the ion.
+> In [Fe(CN)₆]³⁻, six cyanides contribute −6 and the total is −3, so iron is +3. Gaining an electron makes it +2.
+
+@sen-d electrochemistry 3 2
+The working electrode, where ferrocyanide loses electrons, acts as the:
+- cathode, because reduction occurs there. | Loss of electrons is oxidation.
+- cathode, because electrons leave the electrode for the solution. | Electrons pass from ferrocyanide to the electrode.
+* anode, because oxidation occurs there.
+- anode, because reduction occurs there. | Reduction defines the cathode.
+> The electrode at which oxidation takes place is the anode in every kind of cell. Here the meter supplies the potential that drives it.
+
+@sen-e enzymes 3 4
+The curve in Figure 1 levels off at high glucose concentrations most likely because:
+- glucose is used up before the current can be measured. | Higher concentrations would then give no limit of this kind.
+- glucose oxidase is denatured by glucose. | The current would fall, not level off.
+- the electrode potential reverses at high glucose. | The meter applies a set potential.
+* most of the enzyme's active sites are occupied.
+> The current follows the rate of the enzyme reaction. As in any Michaelis–Menten system, the rate approaches a maximum when the enzyme is saturated.
+
+@sen-f electrochemistry 4 2
+A steady current of 9.65 μA flows for 10 s. About how many moles of glucose were oxidized? (F = 96,500 C/mol)
+- 1.0 × 10⁻¹⁰ mol | This is the number of moles of electrons released each second.
+* 5.0 × 10⁻¹⁰ mol
+- 1.0 × 10⁻⁹ mol | This is the number of moles of electrons; each glucose gives two.
+- 2.0 × 10⁻⁹ mol | This multiplies by two instead of dividing.
+= 9.65e-6*10/96500/2
+> Charge = 9.65 × 10⁻⁶ × 10 = 9.65 × 10⁻⁵ C, which is 1.0 × 10⁻⁹ mol of electrons. Each glucose gives two electrons (FAD → FADH₂), so 5.0 × 10⁻¹⁰ mol was oxidized.
+
+@sen-g experimental-design 4 3
+What do the results with ascorbic acid show?
+- It inhibits glucose oxidase, so the meter reads too low. | The current rose when ascorbic acid was added.
+* It gives up electrons without the enzyme, so the meter reads too high.
+- It is a substrate of glucose oxidase, so the meter reads too high. | The passage says the enzyme does not act on it, and the strip without enzyme still responded.
+- It has no effect, because the change is within random error. | The rise of 0.9 μA matches the current from ascorbic acid alone.
+> The strip without enzyme is the key control. It shows that ascorbic acid, a reducing agent, produces 0.9 μA by itself, the same amount added to the glucose signal.
+
+%kinase A resistant kinase
+Chronic myeloid leukemia is often driven by a kinase that is always active. Drugs that compete with ATP at the active site can control the disease, but resistance sometimes develops. Researchers studied a purified kinase in its normal (wild-type) form and in a mutant form, T1, found in a patient whose disease had returned. In T1, a threonine at the back of the ATP pocket is replaced by isoleucine.
+
+The initial rate of phosphorylation of a peptide was measured at different ATP concentrations, with and without 10 nM of drug R. The concentration of peptide was saturating. Table 1 shows the results.
+
+Table 1. Kinetic constants for ATP
+Enzyme | Drug R | Km for ATP (μM) | Vmax (units)
+Wild type | None | 20 | 100
+Wild type | 10 nM | 220 | 100
+T1 mutant | None | 22 | 95
+T1 mutant | 10 nM | 24 | 96
+
+A crystal structure of the wild-type enzyme showed a hydrogen bond between the hydroxyl group of the threonine and a nitrogen atom of drug R. ATP does not contact this threonine. A second drug, S, forms a covalent bond with a cysteine at the edge of the pocket. Drug S blocked the activity of both forms of the enzyme, and activity did not return when the unbound drug was washed away.
+
+@kin-1x enzymes 2 4
+How does drug R affect the wild-type enzyme?
+* As a competitive inhibitor with respect to ATP
+- As a noncompetitive inhibitor with respect to ATP | Vmax would fall and Km would stay the same.
+- As an uncompetitive inhibitor with respect to ATP | Both Km and Vmax would fall.
+- As an irreversible inhibitor of the ATP site | Vmax would fall, because active enzyme would be lost.
+> The drug raises the apparent Km from 20 to 220 μM and leaves Vmax at 100. Enough ATP can outcompete it, which defines competitive inhibition.
+
+@kin-2x enzymes 4 4
+What is the Ki of drug R for the wild-type enzyme? (Apparent Km = Km(1 + [I]/Ki))
+- 0.1 nM | This would raise Km by a factor of 101.
+* 1 nM
+- 10 nM | This would only double Km.
+- 100 nM | This would raise Km by 10%.
+= 10/(220/20-1)
+> The apparent Km rises by a factor of 220/20 = 11, so [I]/Ki = 10 and Ki = 10 nM/10 = 1 nM.
+
+@kin-3x amino-acids 3 2
+Why does the mutation most likely reduce binding of drug R but not of ATP?
+- Isoleucine is negatively charged and repels the drug. | Isoleucine is nonpolar and has no charge.
+- Isoleucine is smaller than threonine and leaves a gap. | Isoleucine has a larger side chain.
+* Isoleucine cannot form the hydrogen bond that holds the drug.
+- Isoleucine unfolds the active site. | The mutant's Km and Vmax for ATP are nearly normal.
+> Threonine has a hydroxyl group that bonds to the drug, and isoleucine has only hydrocarbon. ATP does not contact this residue, so its binding is almost unchanged.
+
+@kin-4x enzymes 3 2
+Which plot would be expected for the wild-type enzyme with and without drug R on a double-reciprocal graph?
+- Parallel lines | This is the pattern of uncompetitive inhibition.
+- Lines that meet on the x-axis | This is the pattern of noncompetitive inhibition.
+- A single line for both conditions | This would mean that the drug has no effect.
+* Lines that meet on the y-axis
+> The y-intercept is 1/Vmax, which does not change with a competitive inhibitor. The slope, Km/Vmax, rises.
+
+@kin-5x protein-function-and-analysis 3 3
+Which finding would best confirm that drug S works by bonding to the cysteine?
+- Drug S raises the Km for ATP in the wild-type enzyme. | Many inhibitors that do not form covalent bonds also do this.
+* Drug S does not inhibit a mutant without the cysteine.
+- Drug S inhibits the enzyme more strongly at higher concentration. | This is true of nearly all inhibitors.
+- Drug S has a higher molar mass than drug R. | Mass gives no evidence about the binding site.
+> Removing the proposed target and finding that the drug no longer works ties the effect to that residue. Mass spectrometry of the enzyme with bound drug would add further support.
+
+%channel Rescuing a misfolded channel
+Cystic fibrosis is an autosomal recessive disease caused by mutations in CFTR, a chloride channel in the plasma membrane of epithelial cells. In the most common mutation, F508del, three nucleotides are deleted and the protein lacks a single phenylalanine. The mutant protein folds slowly. Most of it is held in the endoplasmic reticulum, tagged with ubiquitin and destroyed.
+
+CFTR gains core sugars in the endoplasmic reticulum, giving a protein that runs at 150 kDa on a gel (band B). In the Golgi, the sugars are extended, and the protein runs at 170 kDa (band C).
+
+Researchers grew airway cells from a patient with two copies of F508del. They treated the cells with compound X, which was thought to aid folding, with compound Y, which was thought to hold the channel open, or with both. They measured band C as a percentage of total CFTR by Western blot, and chloride current as a percentage of that in normal cells.
+
+Table 1. Effect of the compounds on F508del cells
+Treatment | Band C (% of total) | Chloride current (% of normal)
+None | 4 | 3
+X | 30 | 14
+Y | 4 | 5
+X and Y | 31 | 39
+
+@cha-1 mutations-and-dna-repair 2 1
+F508del is best described as:
+- a missense mutation. | A missense mutation replaces one amino acid with another.
+- a nonsense mutation. | A nonsense mutation creates an early stop codon.
+- a frameshift mutation. | Loss of three nucleotides keeps the reading frame.
+* an in-frame deletion.
+> Removing three nucleotides takes out one codon's worth of sequence. The amino acids that follow are unchanged.
+
+@cha-2 organelles-and-cytoskeleton 3 2
+Where is CFTR that appears in band B but not in band C most likely to be?
+- In the plasma membrane | CFTR there has passed through the Golgi and runs as band C.
+* In the endoplasmic reticulum
+- In the lysosome | The passage describes destruction after tagging with ubiquitin, which takes place in proteasomes.
+- In the nucleus | Membrane proteins are made at the endoplasmic reticulum.
+> Band B has only the core sugars added in the endoplasmic reticulum. Reaching the Golgi would convert it to band C.
+
+@cha-3 protein-structure 3 4
+Which conclusion about compound X is best supported by Table 1?
+* It helps more of the mutant protein reach the Golgi.
+- It opens channels that are already in the plasma membrane. | X raised band C, which is a change in trafficking.
+- It increases transcription of the CFTR gene. | Total protein was not reported, and band C is given as a percentage of the total.
+- It restores the missing phenylalanine. | A small molecule that aids folding does not alter the sequence.
+> With X, band C rises from 4% to 30%. More protein has reached the Golgi, which is what better folding would allow.
+
+@cha-4 membranes-and-transport 4 4
+Why does compound Y have little effect alone but a large effect with X?
+- Y prevents X from being broken down by the cell. | Band C would then be higher with both than with X alone, but it is nearly the same.
+- Y moves CFTR to the plasma membrane more quickly than X does. | Y alone does not raise band C.
+- X and Y bind to the same site and compete. | Competition would make the combination weaker.
+* Y acts only on channels that have reached the plasma membrane.
+> With Y alone, few channels are at the surface to be opened. X supplies the channels, and Y makes each one conduct more, so the current rises from 14% to 39%.
+
+@cha-5 mendelian-genetics 3 2
+Two healthy parents have a child with cystic fibrosis. What is the probability that their next two children will both be unaffected?
+- 1/16 | This is the probability that both will be affected.
+- 1/4 | This is the probability that a single child will be affected.
+* 9/16
+- 3/4 | This is the probability that a single child will be unaffected.
+= (3/4)**2
+> Both parents must be carriers, so each child has a 3/4 chance of being unaffected. The births are independent: 3/4 × 3/4 = 9/16.
+
+%altitude Oxygen transport at altitude
+At high altitude, the partial pressure of oxygen in the alveoli is low. Some mammals that have lived at altitude for many generations have hemoglobin that differs from that of related lowland species. Investigators compared hemoglobin from a highland rodent and a lowland rodent. The purified proteins were placed in identical buffers at pH 7.4 and 37 °C, with 2,3-bisphosphoglycerate (2,3-BPG) at the concentration found in red cells. Figure 1 shows the results.
+
+~{"type":"line","cap":"Figure 1. Oxygen saturation of hemoglobin from two species","x":"Partial pressure of O₂ (mmHg)","y":"Saturation (%)","xs":[0,10,20,30,40,60,80,100],"ymax":100,"series":[{"name":"Highland","v":[0,14,50,76,88,96,98,99]},{"name":"Lowland","v":[0,5,20,50,72,90,95,97]}]}
+
+When 2,3-BPG was left out of the buffer, the two curves were almost the same, and both lay to the left of the curves in Figure 1. Sequencing showed that the highland β-chain has an asparagine in place of a lysine that faces the central cavity, where 2,3-BPG binds.
+
+A person who has recently moved to high altitude also shows changes. Breathing rate rises within minutes. Over several days, the concentration of 2,3-BPG in red cells rises, and over weeks the number of red cells increases.
+
+@alt-1 respiratory-system 2 4
+What is the P₅₀ of hemoglobin from the highland species, according to Figure 1?
+- 10 mmHg | Saturation is only about 14% at this pressure.
+* 20 mmHg
+- 30 mmHg | This is the P₅₀ of the lowland species.
+- 40 mmHg | Saturation is about 88% at this pressure.
+= 20
+> P₅₀ is the partial pressure at which half the binding sites are filled. The highland curve crosses 50% at 20 mmHg. A lower P₅₀ means a higher affinity.
+
+@alt-2 protein-function-and-analysis 3 2
+The results without 2,3-BPG suggest that the difference between the hemoglobins is due mainly to a difference in:
+* how strongly they bind 2,3-BPG.
+- the number of heme groups they contain. | This would cause a difference with or without 2,3-BPG.
+- their affinity for carbon monoxide. | Carbon monoxide was not tested.
+- the pH at which they were tested. | Both were tested at pH 7.4.
+> The curves came together when 2,3-BPG was removed. The proteins must have about the same affinity for oxygen itself and respond differently to 2,3-BPG.
+
+@alt-3 amino-acids 3 2
+How does the replacement of lysine by asparagine explain the results?
+- It adds a positive charge that attracts 2,3-BPG. | Lysine carries the positive charge, and it is lost.
+- It adds a negative charge that attracts oxygen. | Asparagine is uncharged, and oxygen is nonpolar.
+* It removes a positive charge that attracts 2,3-BPG.
+- It removes a hydrophobic side chain that binds heme. | Lysine is charged, and it lines the central cavity.
+> 2,3-BPG has several negative charges and is held by positive residues in the cavity. With one fewer, it binds more weakly and stabilizes the low-affinity T state less, so affinity for oxygen rises.
+
+@alt-4 respiratory-system 3 2
+The rise in 2,3-BPG in a person who has moved to high altitude helps mainly by:
+- increasing the loading of oxygen in the lungs. | Lower affinity slightly reduces loading.
+- increasing the solubility of oxygen in plasma. | 2,3-BPG acts on hemoglobin inside red cells.
+- shifting the dissociation curve to the left. | 2,3-BPG shifts the curve to the right.
+* increasing the release of oxygen in the tissues.
+> 2,3-BPG lowers the affinity of hemoglobin for oxygen, so more is released at the partial pressures found in tissues.
+
+@alt-5 endocrine-system 3 1
+The increase in red cells over several weeks is stimulated by a hormone that is released mainly by the:
+- anterior pituitary. | It releases hormones such as ACTH and TSH, not the one that raises red cell production.
+* kidneys.
+- spleen. | The spleen removes old red cells.
+- bone marrow. | The marrow is the target of the hormone.
+> Low oxygen in the kidney triggers release of erythropoietin. It acts on the bone marrow to increase red cell production.
+
+@alt-6 evolution-and-population-genetics 3 2
+Which observation would most strongly support the idea that the asparagine variant spread through natural selection at high altitude?
+- The variant is found in one individual at sea level. | A single occurrence may be a chance mutation.
+- The variant arose from a change of a single nucleotide. | The way a mutation arises does not show that it was favored.
+- The variant is present in all lowland populations. | This would argue against an advantage specific to altitude.
+* The variant is more common at higher altitudes.
+> Selection for an advantage at altitude predicts a link between allele frequency and altitude. Finding the same change in unrelated highland species would add support.
+
+%brownfat Heat from mitochondria
+Brown adipose tissue produces heat instead of storing energy. Its mitochondria contain uncoupling protein 1 (UCP1), a channel in the inner membrane that lets protons return to the matrix without passing through ATP synthase. Cold triggers the release of norepinephrine from sympathetic nerves. The hormone-like transmitter binds β-adrenergic receptors on brown fat cells and raises cAMP. This activates lipases, and the fatty acids they release both serve as fuel and open UCP1.
+
+Researchers compared normal mice with mice lacking UCP1. Both had been kept at 28 °C. The mice were moved to 5 °C, and body temperature was recorded. Figure 1 shows the averages for ten mice of each type.
+
+~{"type":"line","cap":"Figure 1. Body temperature after transfer to 5 °C","x":"Time at 5 °C (h)","y":"Body temperature (°C)","xs":[0,1,2,3,4],"ymin":24,"ymax":40,"series":[{"name":"Normal","v":[37.2,36.6,36.4,36.5,36.5]},{"name":"No UCP1","v":[37.1,34.6,31.8,29.2,27.0]}]}
+
+In a second experiment, brown fat mitochondria from normal mice were given fuel, ADP and phosphate. Adding fatty acids raised oxygen use from 40 to 180 units and lowered ATP production from 100 to 20 units.
+
+@bro-1 oxidative-phosphorylation 3 2
+Why does oxygen use rise when UCP1 opens?
+- Protons flow through ATP synthase more quickly. | Protons bypass ATP synthase, and ATP production falls.
+- UCP1 passes electrons directly to oxygen. | UCP1 carries protons, not electrons.
+* A smaller proton gradient lets electrons flow more easily.
+- A larger proton gradient pulls electrons to complex IV. | Opening the channel reduces the gradient.
+> The gradient opposes proton pumping and so holds back electron transport. When protons leak back, pumping and electron flow speed up, and more oxygen is reduced to water.
+
+@bro-2 bioenergetics 3 2
+In mitochondria with open UCP1, most of the energy released by oxidizing fatty acids is:
+* released as heat.
+- stored in ATP. | ATP production fell to 20 units.
+- stored in NADH. | NADH is oxidized quickly when electron transport speeds up.
+- used to make new fatty acids. | Fatty acids are being broken down.
+> The energy stored in the proton gradient is normally captured by ATP synthase. When protons return without doing work, that energy appears as heat.
+
+@bro-3 cell-signaling 3 2
+Which drug would most directly prevent heat production in brown fat on exposure to cold?
+- One that inhibits phosphodiesterase | This enzyme breaks down cAMP, so inhibiting it would increase the response.
+- One that activates adenylyl cyclase | This would raise cAMP and heat production.
+* One that blocks β-adrenergic receptors
+- One that blocks reuptake of norepinephrine | This would prolong the signal.
+> The signal runs from norepinephrine to the β-adrenergic receptor, a G protein, adenylyl cyclase, cAMP and lipase. Blocking the receptor stops it at the start.
+
+@bro-4 data-and-quantitative-skills 2 4
+Based on Figure 1, at about what average rate did body temperature fall in mice lacking UCP1 over the 4 hours?
+- 0.2 °C/h | This is close to the rate in normal mice.
+- 1.0 °C/h | This would leave the mice at about 33 °C.
+* 2.5 °C/h
+- 10 °C/h | This is the total fall, not the fall per hour.
+= (37.1-27)/4
+> Temperature fell from about 37.1 to 27.0 °C, a change of 10.1 °C over 4 hours, or about 2.5 °C per hour.
+
+@bro-5 metabolic-regulation 4 3
+Mice lacking UCP1 that are cooled gradually over several weeks survive at 5 °C. Which finding would best explain this?
+- Their ATP synthase has stopped working. | This would be fatal and would not produce controlled heat.
+- Their brown fat has regained UCP1. | The gene is missing, so the protein cannot be made.
+- Their skin blood vessels have widened. | This would increase heat loss.
+* Their muscles shiver continuously.
+> Heat can come from other sources. ATP hydrolysis during shivering releases heat, and training over weeks improves the endurance of muscle.
+
+%operon A copper-responsive operon
+A soil bacterium survives high levels of copper by pumping the metal out of the cell. The pump is encoded by the gene copP. Next to it lies copR, a separately transcribed gene that encodes a DNA-binding protein, CopR. A short sequence called the operator, O, overlaps the promoter of copP.
+
+To find out how copP is controlled, researchers replaced the copP coding sequence with the gene for a fluorescent protein. They grew several strains with and without added copper and measured fluorescence per cell.
+
+Table 1. Fluorescence of reporter strains (arbitrary units)
+Strain | No copper | With copper
+Normal copR, normal O | 5 | 100
+copR deleted, normal O | 98 | 101
+Normal copR, O mutated | 97 | 99
+copR deleted, normal copR on a plasmid | 6 | 98
+
+In a separate test, purified CopR was mixed with a labeled DNA fragment that contained O, and the mixture was run on a gel that keeps proteins folded. The labeled DNA moved more slowly in the presence of CopR than without it. When copper was added to the mixture, the DNA moved as it did without CopR.
+
+@ope-1 gene-regulation 3 4
+What role does CopR play in the control of copP?
+- An activator that needs copper to bind DNA | Deleting copR would then lower expression with copper.
+* A repressor that leaves DNA when copper is present
+- A repressor that needs copper to bind DNA | Expression would then be low with copper.
+- An activator that leaves DNA when copper is present | Copper would then lower expression.
+> Without CopR, expression is high all the time, so CopR represses. The gel shows that copper removes it from the DNA, which allows transcription.
+
+@ope-2 gene-regulation 3 2
+The system described is most like the:
+- trp operon, because a product of the pathway represses it. | In the trp operon, the small molecule helps the repressor bind.
+- trp operon, because the small molecule prevents repression. | Tryptophan promotes repression.
+- lac operon, because lactose binds the promoter. | The inducer binds the repressor protein, not the DNA.
+* lac operon, because the small molecule releases a repressor.
+> Copper acts as an inducer, like allolactose. This makes it an inducible system, turned on when the substance it handles is present.
+
+@ope-3 gene-regulation 3 3
+Why did the researchers test the strain with copR on a plasmid?
+* To show that loss of copR caused the change
+- To show that plasmids raise expression of all genes | The strain behaved normally, and this was not the question.
+- To show that CopR must be made next to its operator | The result shows the opposite: CopR works when made elsewhere.
+- To increase the number of copies of the reporter gene | The plasmid carried copR, not the reporter.
+> This is a complementation test. Restoring the gene brought back normal control, so the effect was not caused by accidental damage to nearby DNA. It also shows that CopR acts in trans.
+
+@ope-4 biotechnology 3 1
+In the gel experiment, the DNA moved more slowly with CopR because:
+- CopR cut the DNA into smaller pieces. | Smaller pieces would move faster.
+- CopR gave the DNA a greater negative charge. | Greater negative charge would speed movement toward the positive electrode.
+* the complex is larger than DNA alone.
+- CopR separated the two strands of the DNA. | Nothing suggests this, and binding of the intact protein explains the result.
+> This is an electrophoretic mobility shift assay. A bound protein adds size and slows the DNA in the gel.
+
+@ope-5 gene-regulation 4 2
+A strain has a mutant CopR that binds the operator normally but cannot bind copper. What fluorescence is expected without and with copper?
+- 5 and 100 | This is the pattern of the normal strain.
+* 5 and 5
+- 98 and 100 | This is the pattern when CopR is missing.
+- 98 and 5 | This would require copper to cause repression.
+> The mutant protein represses without copper and cannot be released when copper is added. The gene stays off, and the bacterium would be sensitive to copper.
+
+%desert Concentrating urine
+Antidiuretic hormone (ADH) lets the kidney save water. It binds V2 receptors on the basolateral membrane of collecting duct cells and raises cAMP. Vesicles containing the water channel aquaporin-2 (AQP2) then fuse with the apical membrane. Water leaves the tubule for the salty interstitium of the medulla.
+
+Physicians evaluated three patients who produced large volumes of dilute urine. Each was asked to drink nothing for eight hours and was then given an injection of desmopressin, a compound that acts like ADH at V2 receptors. Urine osmolarity was measured at the start, after eight hours without water, and one hour after the injection.
+
+Table 1. Urine osmolarity (mOsm/L)
+Person | Start | After 8 h without water | After desmopressin
+Healthy volunteer | 400 | 900 | 920
+Patient 1 | 90 | 110 | 650
+Patient 2 | 95 | 115 | 120
+Patient 3 | 100 | 700 | 710
+
+@des-a renal-system 3 4
+Which patient most likely has a failure of ADH secretion?
+* Patient 1
+- Patient 2 | This patient does not respond to desmopressin, so the kidney is at fault.
+- Patient 3 | This patient concentrates urine when deprived of water, so ADH is released and works.
+- Patients 1 and 2 | Only patient 1 responds when the missing hormone is replaced.
+> Patient 1 cannot concentrate urine without water but does so after desmopressin. The kidney responds normally, so the missing part is the hormone.
+
+@des-b cell-signaling 3 2
+Which defect could explain the results for patient 2?
+- Damage to the posterior pituitary | Desmopressin would then correct the problem.
+- Overproduction of ADH | This would give concentrated urine.
+- Drinking far more water than needed | The patient's urine would become concentrated without water.
+* A V2 receptor that does not signal
+> Patient 2 responds to neither natural ADH nor desmopressin. The fault must lie at or after the receptor, such as in the receptor itself or in AQP2.
+
+@des-c renal-system 3 2
+Which is the best explanation for patient 3?
+- Loss of the salt gradient in the medulla | Urine could not then reach 700 mOsm/L.
+* Excessive drinking of water
+- Lack of AQP2 | Urine would stay dilute without water.
+- Lack of V2 receptors | Urine would stay dilute without water.
+> The patient's ADH system works once drinking stops. A large intake of water had suppressed ADH and caused the dilute urine.
+
+@des-d membranes-and-transport 3 1
+Water moves through AQP2 by:
+- primary active transport, driven by ATP. | Aquaporins do not use ATP.
+- cotransport with Na⁺. | Aquaporins let water through and exclude ions.
+* osmosis, toward higher solute concentration.
+- osmosis, toward lower solute concentration. | Water moves toward the side with more solute.
+> Aquaporins are passive channels. The high osmolarity of the medullary interstitium draws water out of the tubule.
+
+@des-e endocrine-system 2 1
+Where is ADH synthesized, and from where is it released into the blood?
+- Synthesized and released in the anterior pituitary | The anterior pituitary makes hormones such as ACTH and growth hormone.
+- Synthesized and released in the posterior pituitary | The posterior pituitary stores and releases ADH but does not make it.
+- Synthesized in the adrenal cortex, released from the kidney | The adrenal cortex makes steroid hormones.
+* Synthesized in the hypothalamus, released from the posterior pituitary
+> Neurons in the hypothalamus make ADH and oxytocin. Their axons carry the hormones to the posterior pituitary, where they enter the blood.

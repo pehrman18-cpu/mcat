@@ -1,0 +1,500 @@
+@rep-a dna-replication 2 1
+During DNA replication, why is one strand made in short fragments?
+- DNA ligase can join only short pieces. | Ligase seals nicks between fragments of any length.
+- Helicase unwinds only one of the two strands. | Helicase separates both strands at the fork.
+* DNA polymerase adds nucleotides only to a 3′ end.
+- Primase works only on the leading strand. | Primase acts on both strands, and repeatedly on the lagging strand.
+> The template strands are antiparallel, but synthesis always runs 5′ to 3′. On the lagging strand, polymerase must move away from the fork and restart as more template is exposed.
+
+@rep-b dna-replication 3 2
+Cells grown for many generations in heavy nitrogen (¹⁵N) are moved to light nitrogen (¹⁴N). After two rounds of replication, what percentage of the DNA duplexes contain one heavy and one light strand?
+- 25% | Both original heavy strands survive, and each sits in a separate duplex.
+* 50%
+- 75% | At least half of the duplexes consist only of new strands.
+- 100% | This is the result after one round, not two.
+= 2/4*100
+> Replication is semiconservative. One heavy duplex gives four duplexes after two rounds, and the two original heavy strands end up in two of them.
+
+@rep-c dna-replication 3 2
+Most human somatic cells lose DNA from chromosome ends at each division. Why do germ cells avoid this?
+- Their chromosomes are circular. | Human nuclear chromosomes are linear in all cells.
+* They express telomerase.
+- Their DNA polymerase starts without a primer. | All known replicative DNA polymerases need a primer.
+- They remove telomeres before replication. | Telomeres protect the ends and are lengthened, not removed.
+> Removal of the last lagging-strand primer leaves a gap. Telomerase, a reverse transcriptase with a built-in RNA template, extends the 3′ end with repeats to compensate.
+
+@trs-a transcription-and-rna-processing 2 2
+A template strand of DNA reads 3′-TACGGT-5′. What is the sequence of the mRNA transcribed from it?
+* 5′-AUGCCA-3′
+- 5′-ACCGUA-3′ | This is the correct sequence read in the wrong direction.
+- 5′-UACGGU-3′ | This copies the template instead of complementing it.
+- 5′-ATGCCA-3′ | RNA contains uracil instead of thymine.
+> RNA polymerase reads the template 3′ to 5′ and builds RNA 5′ to 3′. Pairing T–A, A–U, C–G and G–C gives 5′-AUGCCA-3′.
+
+@trs-b transcription-and-rna-processing 3 2
+A single human gene encodes two proteins that share most of their sequence but differ in one internal segment. The most likely explanation is:
+- a frameshift mutation. | This would change every amino acid after the mutation.
+- the use of two different genetic codes. | Both mRNAs are read by the same cytosolic ribosomes and code.
+* alternative splicing.
+- the addition of a poly-A tail of variable length. | The tail is not translated.
+> Including or skipping an exon gives different mRNAs from the same pre-mRNA. This lets the number of proteins far exceed the number of genes.
+
+@trs-c transcription-and-rna-processing 3 1
+Which feature of a eukaryotic mRNA is recognized by the ribosomal machinery to start translation in most cases?
+- The 3′ poly-A signal | This sequence directs cleavage and tail addition in the nucleus.
+- The first intron | Introns are removed before the mRNA leaves the nucleus.
+- The promoter | The promoter is a DNA sequence that binds transcription machinery.
+* The 5′ cap
+> Initiation factors bind the 7-methylguanosine cap and bring in the small ribosomal subunit, which then scans for the start codon. The cap also protects the mRNA from exonucleases.
+
+@trl-a translation 2 1
+An anticodon reads 3′-UAC-5′. Which codon does it pair with, and what does this codon do?
+* 5′-AUG-3′, which starts translation
+- 5′-UAG-3′, which stops translation | Stop codons are recognized by release factors, not by tRNA.
+- 5′-GUA-3′, which codes for valine | This is the complementary sequence read in the wrong direction.
+- 5′-AUG-3′, which stops translation | The codon is right, but it codes for methionine and signals a start.
+> Codon and anticodon pair antiparallel: U with A, A with U and C with G. AUG codes for methionine and marks the start of the reading frame.
+
+@trl-b translation 3 2
+A drug blocks movement of the ribosome along mRNA after a peptide bond has formed. Immediately after the block, the growing chain is attached to a tRNA in which site?
+- The E site | The E site holds uncharged tRNA about to leave.
+- The P site | The chain reaches the P site only after the ribosome moves.
+* The A site
+- None, because the chain has been released | Release happens only when a stop codon enters the A site.
+> In peptide bond formation, the chain is transferred from the tRNA in the P site to the amino acid on the tRNA in the A site. Translocation would then move that tRNA to the P site.
+
+@trl-c translation 3 2
+A protein destined for secretion is synthesized in a cell whose signal recognition particle does not function. Where will the protein most likely be found?
+- The extracellular fluid | Reaching the outside requires entry into the endoplasmic reticulum.
+- The lumen of the Golgi | Proteins reach the Golgi from the endoplasmic reticulum.
+- The lysosome | Lysosomal enzymes also begin in the endoplasmic reticulum.
+* The cytosol
+> The signal recognition particle binds the signal sequence as it emerges and brings the ribosome to the rough ER. Without it, translation finishes on free ribosomes.
+
+@reg-a gene-regulation 3 2
+Treating cells with a histone deacetylase inhibitor increases transcription of many genes. The best explanation is that:
+- DNA becomes methylated at promoters. | Promoter methylation usually silences genes.
+* histones stay acetylated and hold DNA less tightly.
+- histones become more positively charged. | Acetylation removes positive charge from lysine.
+- RNA polymerase is directly acetylated and activated. | The effect works mainly through chromatin structure.
+> Acetylation neutralizes the positive charge on lysine and weakens its attraction to DNA's phosphates. The open chromatin is easier for transcription factors to reach.
+
+@reg-b gene-regulation 3 1
+An enhancer differs from a promoter in that an enhancer:
+- is made of protein. | Both are DNA sequences.
+- binds RNA polymerase II directly at the start site. | This describes the core promoter.
+* can act from a great distance and in either orientation.
+- is translated as part of the mRNA. | Neither sequence is normally translated.
+> Enhancers bind activator proteins, and looping of the DNA brings these near the promoter. The distance and orientation can therefore vary.
+
+@btc-a biotechnology 2 1
+Why is DNA polymerase from a heat-loving bacterium used in PCR?
+- It works without primers. | All DNA polymerases used in PCR need primers.
+* It survives the step that separates the strands.
+- It separates the two strands without any heat. | Strands are separated by heating to about 95 °C.
+- It joins DNA fragments together. | That is the role of DNA ligase.
+> Each cycle heats the sample to near boiling. An ordinary polymerase would denature and have to be replaced every cycle.
+
+@btc-b biotechnology 3 3
+A researcher wants to find out whether a treatment lowers the amount of a specific protein in liver cells. Which method is most suitable?
+- Northern blot | This detects RNA.
+- Southern blot | This detects DNA.
+- Reverse-transcription PCR | This measures mRNA, which does not always match protein levels.
+* Western blot
+> A Western blot separates proteins by size, transfers them to a membrane and detects one with a specific antibody. A loading control allows the amounts to be compared.
+
+@btc-c biotechnology 3 2
+Starting from 10 double-stranded copies of a target, about how many copies are present after 10 ideal cycles of PCR?
+- 100 | This multiplies copies by cycles.
+- 1,000 | This is close to 2¹⁰ alone, without the ten starting copies.
+* 10,000
+- 100,000 | This would need more than 13 cycles.
+= 10*2**10
+> The amount doubles each cycle: 10 × 2¹⁰ = 10 × 1,024, or about 10,000.
+
+@men-a mendelian-genetics 2 2
+A man with an X-linked recessive disorder has children with a woman who does not carry the allele. What is the probability that a given daughter will be a carrier?
+- 0% | This is the chance that a son inherits the allele.
+- 25% | This does not match any cross between these parents.
+- 50% | This would be the chance if the mother were the carrier.
+* 100%
+= 100
+> A father gives his only X chromosome to every daughter. All daughters inherit the recessive allele from him and a normal allele from their mother.
+
+@men-b mendelian-genetics 3 2
+In a test cross of AaBb with aabb, the offspring are 45% AaBb, 45% aabb, 5% Aabb and 5% aaBb. Which conclusion is best supported?
+- The genes are on different chromosomes. | Independent assortment would give about 25% of each class.
+* The genes are linked and about 10 map units apart.
+- The genes are linked and about 45 map units apart. | Distance is based on recombinant, not parental, offspring.
+- The genes are linked, with no crossing over between them. | No crossing over would give no Aabb or aaBb offspring.
+> The two rare classes are recombinants, 5% + 5% = 10%. One percent recombination corresponds to about one map unit.
+
+@mut-a mutations-and-dna-repair 3 1
+People with xeroderma pigmentosum cannot repair DNA damage caused by ultraviolet light. Which repair pathway is defective?
+- Mismatch repair | This corrects errors left by DNA polymerase.
+- Base excision repair | This replaces single damaged bases, such as deaminated cytosine.
+* Nucleotide excision repair
+- Homologous recombination | This repairs double-strand breaks.
+> Ultraviolet light joins neighboring pyrimidines into dimers that distort the helix. Nucleotide excision repair cuts out a short stretch around the damage and fills it in.
+
+@mut-b mutations-and-dna-repair 2 2
+A point mutation changes the codon UAC (tyrosine) to UAA. What is the most likely effect on the protein?
+- One amino acid is replaced by another. | This would be a missense mutation, but UAA does not code for an amino acid.
+- The protein is unchanged. | This would be a silent mutation.
+- Every amino acid after this point changes. | This would need an insertion or deletion that shifts the frame.
+* The protein is cut short.
+> UAA is a stop codon, so this is a nonsense mutation. Translation ends early, and the shortened protein is usually nonfunctional.
+
+@mei-a meiosis-and-genetic-variation 2 1
+During which stage do homologous chromosomes separate?
+* Anaphase I of meiosis
+- Anaphase II of meiosis | Sister chromatids separate at this stage.
+- Anaphase of mitosis | Sister chromatids separate at this stage.
+- Prophase I of meiosis | Homologs pair and cross over at this stage but do not separate.
+> Meiosis I separates homologs and halves the chromosome number. Meiosis II resembles mitosis and separates sister chromatids.
+
+@mei-b meiosis-and-genetic-variation 3 2
+A child has the karyotype 47,XYY. In which division did nondisjunction most likely occur?
+- Maternal meiosis I | The mother cannot contribute a Y chromosome.
+- Paternal meiosis I | This would give sperm with both an X and a Y.
+- Maternal meiosis II | The mother cannot contribute a Y chromosome.
+* Paternal meiosis II
+> The child received two Y chromosomes, which must come from the father. Two copies of the same Y are sister chromatids that failed to separate in meiosis II.
+
+@mei-c meiosis-and-genetic-variation 2 2
+Ignoring crossing over, how many genetically different gametes can an organism with 2n = 8 produce by independent assortment?
+- 4 | This is the number of chromosomes in each gamete.
+- 8 | This is the diploid number.
+* 16
+- 64 | This is 2⁶, which would apply to an organism with six pairs of chromosomes.
+= 2**4
+> Each of the n = 4 homologous pairs can line up in two ways, so there are 2⁴ = 16 combinations.
+
+@evo-a evolution-and-population-genetics 3 2
+A storm kills most of an island's lizards at random. The survivors have an unusually high frequency of a rare allele that has no effect on fitness. This change is an example of:
+- directional selection. | The allele has no effect on fitness, so selection is not acting on it.
+* genetic drift through a bottleneck.
+- gene flow from another population. | No lizards arrived from elsewhere.
+- a founder effect. | This occurs when a few individuals start a new population.
+> Drift is a random change in allele frequency and has the strongest effect in small populations. A sharp, random fall in numbers is a bottleneck.
+
+@evo-b evolution-and-population-genetics 3 2
+Very small and very large newborns both have lower survival than those of average weight. Which type of selection does this describe?
+* Stabilizing
+- Directional | This favors one extreme of the range.
+- Disruptive | This favors both extremes over the average.
+- Sexual | This concerns differences in mating success.
+> Selection against both extremes favors the middle. It narrows the variation in the trait while leaving the mean about the same.
+
+@mem-a membranes-and-transport 3 2
+The rate at which a molecule enters cells rises with its outside concentration and then levels off. The rate is unaffected when ATP is depleted. How does the molecule most likely enter?
+- Simple diffusion through the bilayer | The rate of simple diffusion does not level off.
+* Facilitated diffusion through a carrier
+- Primary active transport | This requires ATP directly.
+- Endocytosis | This process needs energy.
+> A plateau shows that the number of binding sites is limited, which points to a transport protein. Independence from ATP points to passive movement down a gradient.
+
+@org-a organelles-and-cytoskeleton 2 1
+Which cell would be expected to have the most extensive smooth endoplasmic reticulum?
+- A plasma cell that secretes antibodies | It needs abundant rough endoplasmic reticulum.
+- A pancreatic cell that secretes enzymes | It needs abundant rough endoplasmic reticulum.
+- A mature red blood cell | It has no membrane-bound organelles.
+* A testicular cell that makes testosterone
+> Smooth ER is the site of lipid and steroid synthesis and of detoxification. Cells that export protein are rich in rough ER.
+
+@org-b organelles-and-cytoskeleton 3 2
+A toxin prevents dynein from moving. Which process would be affected most directly?
+* Transport of vesicles from axon terminals to the cell body
+- Transport of vesicles from the cell body to axon terminals | Kinesin moves cargo toward the plus end of microtubules.
+- Contraction of the sarcomere | This depends on myosin and actin.
+- Resistance of skin cells to stretching | This depends on intermediate filaments such as keratin.
+> Dynein walks toward the minus end of microtubules, which in axons points to the cell body. It also powers the beating of cilia and flagella.
+
+@cyc-a cell-cycle-and-cancer 3 1
+A single inherited mutant copy of RB1 greatly raises the risk of retinoblastoma, but tumors appear only after the second copy is lost. RB1 is best classified as:
+- a proto-oncogene. | A mutation in one copy of a proto-oncogene is enough to promote growth.
+- an oncogene. | Oncogenes act dominantly through a gain of function.
+* a tumor suppressor gene.
+- a growth factor gene. | The Rb protein restrains the cycle and is not a growth factor.
+> Tumor suppressors usually need both copies to be lost, the "two-hit" model. Rb holds back E2F and so blocks entry into S phase.
+
+@cyc-b cell-cycle-and-cancer 3 2
+Cells lacking functional p53 are exposed to radiation that breaks their DNA. Compared with normal cells, they are more likely to:
+- stop permanently in G1. | p53 is needed for the G1 arrest that follows damage.
+* continue dividing with damaged DNA.
+- undergo apoptosis. | p53 promotes apoptosis when damage is severe.
+- repair their DNA before S phase. | Without arrest there is less time for repair.
+> p53 raises p21, which inhibits cyclin-dependent kinases and halts the cycle. Without it, damaged cells divide and collect mutations.
+
+@sig-a cell-signaling 3 2
+A toxin locks the α subunit of a Gs protein in its GTP-bound form. Which change is expected in the cell?
+- Adenylyl cyclase stops, and cAMP falls. | GTP-bound Gsα stimulates adenylyl cyclase.
+* Adenylyl cyclase stays active, and cAMP rises.
+- Phospholipase C stops, and cAMP falls. | Phospholipase C is activated by Gq, not Gs.
+- The receptor can no longer bind its ligand. | The toxin acts on the G protein, not on the binding site.
+> The α subunit normally turns itself off by hydrolyzing GTP. If it cannot, it keeps stimulating adenylyl cyclase, which is how cholera toxin causes massive fluid loss.
+
+@sig-b cell-signaling 2 1
+Which hormone acts mainly by binding to a receptor inside the cell and altering transcription?
+- Insulin | This peptide binds a receptor tyrosine kinase at the surface.
+- Glucagon | This peptide binds a G protein–coupled receptor.
+- Epinephrine | This catecholamine binds G protein–coupled receptors.
+* Cortisol
+> Steroid hormones cross the membrane and bind intracellular receptors that act as transcription factors. Their effects are slower to start and last longer.
+
+@sig-c cell-signaling 3 2
+One molecule of epinephrine can lead to the release of millions of glucose molecules. Which feature of the signaling pathway accounts for this?
+- Epinephrine is converted to glucose. | The hormone acts only as a signal.
+- The hormone binds irreversibly to its receptor. | Binding is reversible.
+* Each activated enzyme acts on many substrate molecules.
+- The receptor enters the nucleus and raises transcription. | This pathway acts through a surface receptor and kinases.
+> A cascade amplifies the signal at each step: one receptor activates several G proteins, each adenylyl cyclase makes many cAMP molecules, and each kinase modifies many targets.
+
+@prok-a prokaryotes-and-viruses 2 1
+Bacteria acquire a gene for antibiotic resistance from DNA released by dead cells in the medium. This process is called:
+- conjugation. | This needs direct contact between living cells.
+- transduction. | This needs a bacteriophage to carry the DNA.
+* transformation.
+- binary fission. | This is reproduction and does not bring in new DNA.
+> Transformation is the uptake of free DNA from the surroundings. Adding DNase would prevent it but would not stop conjugation or transduction.
+
+@prok-b prokaryotes-and-viruses 3 2
+Why does penicillin kill dividing bacteria but do little harm to human cells?
+- Human ribosomes are larger than bacterial ribosomes. | This explains the action of drugs that target ribosomes.
+- Human cells pump the drug out through an outer membrane. | Human cells have no outer membrane.
+- Bacteria lack a plasma membrane. | All cells have a plasma membrane.
+* Human cells do not make peptidoglycan.
+> Penicillin blocks the enzyme that cross-links peptidoglycan. A growing bacterium with a weak wall bursts from osmotic pressure.
+
+@prok-c prokaryotes-and-viruses 3 1
+Which enzyme must a retrovirus supply because its host cell does not normally provide it for the viral genome?
+- DNA ligase | Host cells have this enzyme.
+* Reverse transcriptase
+- RNA polymerase II | The host enzyme transcribes the integrated provirus.
+- DNA helicase | Host cells have this enzyme.
+> A retrovirus carries RNA that must be copied into DNA before integration. This RNA-dependent DNA synthesis makes reverse transcriptase a good drug target.
+
+@tis-a tissues-and-stem-cells 2 1
+A stem cell in adult bone marrow can form every type of blood cell but not nerve or liver cells. It is best described as:
+- totipotent. | A totipotent cell can form the whole embryo and the placenta.
+- pluripotent. | A pluripotent cell can form all three germ layers.
+* multipotent.
+- unipotent. | A unipotent cell forms only one cell type.
+> Potency narrows during development. Hematopoietic stem cells produce many cell types within one lineage, which is multipotency.
+
+@tis-b tissues-and-stem-cells 3 2
+Dying cells in a tissue shrink, cut their DNA into regular fragments and are engulfed without inflammation. Which process is occurring?
+* Apoptosis
+- Necrosis | Necrotic cells swell and burst, which causes inflammation.
+- Autophagy | In autophagy a cell digests its own components, often to survive.
+- Senescence | Senescent cells stop dividing but stay alive.
+> Apoptosis is programmed death carried out by caspases. Membrane-bound pieces are cleared by phagocytes before their contents leak out.
+
+@tis-c tissues-and-stem-cells 2 1
+Which epithelium is best suited to rapid gas exchange in the alveoli?
+- Stratified squamous | Several layers protect against abrasion but slow diffusion.
+- Simple columnar | Tall cells suit absorption and secretion, as in the intestine.
+- Pseudostratified ciliated columnar | This lines the trachea and moves mucus.
+* Simple squamous
+> The rate of diffusion rises as thickness falls. A single layer of flat cells gives the shortest path.
+
+@neu-a nervous-system 3 2
+A toxin blocks voltage-gated Na⁺ channels in axons. What is the most direct effect?
+- The resting potential moves close to 0 mV. | The resting potential depends mainly on K⁺ leak channels.
+* Action potentials cannot start or spread.
+- Repolarization is prolonged after each action potential. | Blocking K⁺ channels would have this effect.
+- Neurotransmitter stays in the synapse longer. | Blocking reuptake or breakdown would have this effect.
+> The rising phase depends on Na⁺ entering through voltage-gated channels. Tetrodotoxin acts in this way and causes paralysis.
+
+@neu-b nervous-system 3 2
+In multiple sclerosis, loss of myelin slows conduction because:
+- the axon's diameter becomes larger. | A larger diameter would speed conduction.
+- more ions are pumped by the Na⁺/K⁺ pump at the nodes. | Pump activity does not set the speed of conduction.
+* charge leaks across the membrane between nodes.
+- the neurons stop releasing neurotransmitter. | Myelin loss affects conduction along the axon.
+> Myelin raises membrane resistance and lowers capacitance, so current travels quickly to the next node. Without it, the current fades before it reaches threshold there.
+
+@end-a endocrine-system 3 2
+A patient has high T₄ and very low TSH. Which condition best explains these results?
+- Failure of the thyroid gland | Low T₄ would raise TSH through loss of feedback.
+- Failure of the anterior pituitary | Low TSH would lead to low T₄.
+- A tumor of the pituitary gland that secretes TSH | Both TSH and T₄ would be high.
+* Antibodies that stimulate the TSH receptor
+> The gland is being driven by something other than TSH, as in Graves disease. High T₄ then suppresses TSH by negative feedback.
+
+@end-b endocrine-system 3 1
+Blood calcium falls below normal. Which response restores it?
+- Calcitonin rises, and bone takes up calcium. | Calcitonin lowers blood calcium.
+* Parathyroid hormone rises, and bone releases calcium.
+- Parathyroid hormone falls, and the kidney excretes calcium. | This would lower blood calcium further.
+- Aldosterone rises, and the kidney reabsorbs calcium. | Aldosterone acts mainly on Na⁺ and K⁺.
+> Parathyroid hormone stimulates bone resorption, raises calcium reabsorption in the kidney and activates vitamin D, which increases absorption in the gut.
+
+@car-a cardiovascular-system 2 1
+Which vessel carries blood with the lowest oxygen content in an adult?
+* Pulmonary artery
+- Pulmonary vein | It returns oxygenated blood from the lungs.
+- Aorta | It carries oxygenated blood from the left ventricle.
+- Renal artery | It carries oxygenated blood from the aorta.
+> Arteries are defined by the direction of flow, away from the heart. The pulmonary artery carries blood returned from the body to the lungs.
+
+@car-b cardiovascular-system 3 2
+A person has a heart rate of 60 beats per minute, an end-diastolic volume of 120 mL and an end-systolic volume of 50 mL. What is the cardiac output?
+- 3.0 L/min | This uses the end-systolic volume as the stroke volume.
+* 4.2 L/min
+- 7.2 L/min | This uses the end-diastolic volume as the stroke volume.
+- 10.2 L/min | This adds the two volumes.
+= 60*(120-50)/1000
+> Stroke volume is 120 − 50 = 70 mL. Cardiac output is stroke volume times heart rate: 70 × 60 = 4,200 mL/min.
+
+@car-c cardiovascular-system 3 2
+In a person with severe liver disease, plasma albumin falls. Which effect on capillaries is expected?
+- Hydrostatic pressure rises, and fluid enters the capillaries. | Albumin sets osmotic, not hydrostatic, pressure.
+- Oncotic pressure rises, and fluid enters the capillaries. | Less albumin lowers oncotic pressure.
+* Oncotic pressure falls, and fluid collects in the tissues.
+- Capillary permeability falls, and the tissues dry out. | Albumin levels do not have this effect.
+> Albumin holds water in the plasma. With less of it, less fluid returns at the venous end of capillaries, which leads to edema.
+
+@res-a respiratory-system 2 2
+A person hyperventilates during a panic attack. What happens to arterial CO₂ and pH?
+- CO₂ rises and pH falls. | This happens in hypoventilation.
+- CO₂ rises and pH rises. | A rise in CO₂ makes blood more acidic.
+- CO₂ falls and pH falls. | A fall in CO₂ removes acid.
+* CO₂ falls and pH rises.
+> CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻. Blowing off CO₂ shifts the reaction to the left and lowers H⁺, a respiratory alkalosis.
+
+@res-b respiratory-system 3 2
+Premature infants often lack surfactant. Why does this make breathing difficult?
+- Hemoglobin cannot bind oxygen in the alveoli. | Surfactant has no effect on hemoglobin.
+* High surface tension makes small alveoli collapse.
+- Low surface tension makes the alveoli overinflate. | Lack of surfactant raises surface tension.
+- The diaphragm cannot contract. | The muscle works, but against a stiffer lung.
+> By Laplace's law, the pressure needed to keep an alveolus open is proportional to surface tension and inversely proportional to its radius. Surfactant lowers surface tension.
+
+@imm-a immune-and-lymphatic-systems 2 1
+A cell infected by a virus displays viral peptides on MHC class I. Which cell recognizes and kills it?
+- A helper (CD4⁺) T cell | Helper T cells recognize peptides on MHC class II.
+- A plasma cell | Plasma cells secrete antibodies.
+* A cytotoxic (CD8⁺) T cell
+- A neutrophil | Neutrophils engulf microbes without recognizing MHC and peptide.
+> All nucleated cells show samples of their own proteins on MHC class I. CD8⁺ T cells whose receptors match a foreign peptide trigger apoptosis of the cell.
+
+@imm-b immune-and-lymphatic-systems 3 2
+A newborn is protected against measles for a few months by antibodies received before birth. This protection is best described as:
+- active, natural immunity. | The infant did not make the antibodies.
+- active, artificial immunity. | This results from vaccination.
+* passive, natural immunity.
+- passive, artificial immunity. | This results from an injection of antibodies.
+> Maternal IgG crosses the placenta. The infant gains no memory cells, so the protection fades as the antibodies are broken down.
+
+@imm-c immune-and-lymphatic-systems 3 2
+The antibody response to a second exposure to an antigen is faster and larger than the first. Which statement best explains this?
+- Macrophages remember the antigen. | Classical immunological memory belongs to lymphocytes.
+- The antigen remains in the blood between exposures. | Memory persists after the antigen is cleared.
+- Naive B cells mutate as soon as the antigen returns. | The response depends on cells selected in the first exposure.
+* More antigen-specific cells are present at the start.
+> Clonal expansion in the primary response leaves long-lived memory B and T cells. They outnumber the original naive cells and respond more quickly.
+
+@dig-a digestive-system 2 1
+Where does most absorption of nutrients take place?
+- Stomach | Its main roles are storage, mixing and the start of protein digestion.
+* Small intestine
+- Large intestine | It absorbs mainly water and electrolytes.
+- Esophagus | It moves food and absorbs almost nothing.
+> Folds, villi and microvilli give the small intestine an enormous surface area. Enzymes from the pancreas and brush border act there too.
+
+@dig-b digestive-system 3 2
+A patient lacks enteropeptidase (enterokinase) in the duodenum. Digestion of which nutrient is most impaired?
+* Protein
+- Starch | Pancreatic amylase is secreted in active form.
+- Triacylglycerol | Pancreatic lipase does not depend on this enzyme for its main activity.
+- Sucrose | Brush-border sucrase digests this disaccharide.
+> Enteropeptidase converts trypsinogen to trypsin, and trypsin then activates the other pancreatic proteases. Without it, most protein passes through undigested.
+
+@dig-c digestive-system 3 1
+Acidic chyme enters the duodenum. Which hormone is released, and what is its main effect?
+- Gastrin, which increases acid secretion | Gastrin is released by the stomach in response to food.
+- Ghrelin, which increases appetite | Ghrelin is released mainly by the empty stomach.
+* Secretin, which increases bicarbonate secretion
+- Cholecystokinin, which increases acid secretion | Cholecystokinin responds to fat and protein, and stimulates bile and enzyme release.
+> Secretin signals the pancreas to release bicarbonate. Neutralizing the acid protects the duodenum and lets pancreatic enzymes work.
+
+@ren-a renal-system 3 2
+Which substance would normally be found in the glomerular filtrate but NOT in the final urine of a healthy person?
+- Urea | Some urea is excreted in urine.
+- Creatinine | It is filtered and excreted with almost no reabsorption.
+- Albumin | It is normally kept out of the filtrate by size and charge.
+* Glucose
+> Glucose is freely filtered and then completely reabsorbed in the proximal tubule. It appears in urine only when the transporters are saturated, as in untreated diabetes.
+
+@ren-b renal-system 3 2
+Blood pressure falls after blood loss. Which sequence follows in the kidney?
+* Renin is released, angiotensin II forms, and aldosterone rises.
+- Aldosterone falls, renin is released, and Na⁺ is excreted. | Losing Na⁺ would lower blood pressure further.
+- Angiotensin II forms, renin is inhibited, and blood vessels relax. | Angiotensin II constricts blood vessels.
+- Atrial natriuretic peptide rises, and Na⁺ is retained. | This peptide is released when the atria are stretched and promotes Na⁺ loss.
+> Juxtaglomerular cells sense the low pressure and release renin. Angiotensin II constricts vessels, and aldosterone increases Na⁺ reabsorption, which holds water in the body.
+
+@msk-a musculoskeletal-system 2 2
+During contraction of a sarcomere, which region keeps a constant length?
+- The I band | It shortens as thin filaments slide inward.
+- The H zone | It shortens as the filaments overlap more.
+* The A band
+- The distance between Z lines | It shortens, which is what contraction means.
+> The A band is the length of the thick filaments, which do not change length. Filaments slide past each other without shortening.
+
+@msk-b musculoskeletal-system 3 2
+After death, muscles become stiff because:
+* no ATP is available to detach myosin from actin.
+- Ca²⁺ can no longer reach troponin. | Ca²⁺ leaks into the cytosol and allows cross-bridges to form.
+- tropomyosin blocks the binding sites on actin. | This would prevent stiffness.
+- acetylcholine is released continuously. | Nerve activity stops after death.
+> ATP binding is what releases the myosin head. Without it, cross-bridges stay locked until the proteins break down.
+
+@msk-c musculoskeletal-system 3 1
+Which statement correctly describes cells of bone?
+- Osteoblasts break down bone in response to calcitonin. | Osteoblasts build bone.
+- Osteocytes divide to lengthen long bones. | Growth in length occurs in cartilage of the epiphyseal plate.
+- Chondrocytes release calcium from bone matrix. | Chondrocytes maintain cartilage.
+* Osteoclasts break down bone and release calcium.
+> Remodeling balances osteoblasts, which build bone, against osteoclasts, which resorb it. Parathyroid hormone shifts the balance toward resorption.
+
+@rpd-a reproduction-and-development 3 2
+A home pregnancy test detects hCG. What is the role of this hormone in early pregnancy?
+- It triggers ovulation in the current cycle. | Ovulation has already happened and is triggered by LH.
+- It stimulates contraction of the uterus. | Oxytocin has this effect.
+* It maintains the corpus luteum.
+- It inhibits progesterone secretion. | It keeps progesterone high.
+> hCG from the embryo mimics LH. The corpus luteum continues to secrete progesterone until the placenta takes over, so the endometrium is not shed.
+
+@rpd-b reproduction-and-development 2 1
+Which structure derives from ectoderm?
+- The heart | This derives from mesoderm.
+- The lining of the intestine | This derives from endoderm.
+* The spinal cord
+- Skeletal muscle | This derives from mesoderm.
+> Ectoderm forms the epidermis and the nervous system. The notochord, which is mesodermal, signals the overlying ectoderm to form the neural tube.
+
+@int-a integumentary-system 2 1
+In a cold environment, which response of the skin helps to conserve heat?
+- Dilation of arterioles in the dermis | This brings warm blood to the surface and increases heat loss.
+* Constriction of arterioles in the dermis
+- Increased secretion of sweat | Evaporation removes heat.
+- Flattening of the hairs | Raising the hairs traps air in furry mammals.
+> Less blood near the surface means a smaller temperature gradient between skin and air. Heat stays in the core of the body.
+
+@int-b integumentary-system 3 2
+A burn destroys the epidermis and most of the dermis over a large area. Which immediate problem results mainly from the loss of the epidermis?
+- Loss of the body's main fat store | Fat is stored in the hypodermis.
+- Loss of the ability to feel pressure in deep tissue | Deep receptors lie in the dermis and below.
+- Failure of blood vessels to constrict | Blood vessels are in the dermis.
+* Loss of water and entry of microbes
+> The outer epidermis, with its keratin and lipids, is the barrier that keeps water in and pathogens out. This is why fluid loss and infection are the main dangers of large burns.
+
+@int-c integumentary-system 3 2
+Skin exposed to ultraviolet light becomes darker over several days. Which statement best describes this response?
+- Keratinocytes lose their nuclei and become dark. | Loss of nuclei occurs in normal skin and does not cause tanning.
+- Blood flow to the dermis stays high for days. | This causes redness, not tanning.
+* Melanocytes supply more melanin.
+- Langerhans cells engulf melanin and die. | Langerhans cells are immune cells of the epidermis.
+> Melanin collects over the nuclei of keratinocytes and absorbs ultraviolet light, which protects DNA. The same skin needs sunlight to begin making vitamin D.
