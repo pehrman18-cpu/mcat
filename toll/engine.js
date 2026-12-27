@@ -68,7 +68,7 @@ export function validatePack(pack, topics) {
     if (!Array.isArray(q.c) || q.c.length !== 4 || !q.c.every(x => text(x))) e('needs exactly four choices.');
     else if (new Set(q.c.map(x => x.trim().toLowerCase())).size !== 4) e('two choices are the same.');
     if (!Number.isInteger(q.a) || q.a < 0 || q.a > 3) e('needs one correct answer (0 to 3).');
-    if (!Array.isArray(q.w) || q.w.length !== 4 || !q.w.every(x => text(x, 10))) e('needs a reason for each of the four choices.');
+    if (!Array.isArray(q.w) || q.w.length !== 4 || !q.w.every((x, i) => i === q.a || text(x, 10))) e('needs a reason for each wrong choice.');
     if (!text(q.x, 20)) e('explanation missing or too short.');
     // choices are shuffled on screen, so text must never point at a letter
     if ([q.x, ...(Array.isArray(q.w) ? q.w : [])].some(s => /\b(choice|option|answer) [A-D]\b/.test(String(s)))) e('explanation refers to a choice by letter.');
@@ -76,6 +76,9 @@ export function validatePack(pack, topics) {
   }
   return bad;
 }
+
+// Question packs, in the order they are loaded
+export const PACKS = ['core-1', 'cp', 'bb', 'ps', 'sets', 'cars'];
 
 export class Bank {
   constructor(topics, packs = []) { this.topics = topics; this.questions = new Map(); this.passages = new Map(); packs.forEach(p => this.add(p)); }
@@ -110,10 +113,10 @@ export function schedule(r, ok, slow, t) {
 }
 
 export function replay(events) {
-  const S = {settings: {...DEFAULTS}, answers: [], reviews: new Map(), flags: new Set(), notes: new Map(), reports: new Map(), lots: [], spends: new Map(), earnedByDay: {}, until: {}, opened: [], pending: null, recentShown: []};
+  const S = {settings: {...DEFAULTS}, answers: [], reviews: new Map(), flags: new Set(), notes: new Map(), reports: new Map(), lots: [], spends: new Map(), earnedByDay: {}, until: {}, opened: [], pending: null, lastShow: null, recentShown: []};
   for (const e of [...events].sort((a, b) => a.t - b.t || (a.n || 0) - (b.n || 0))) {
     if (e.k === 'set') S.settings = {...S.settings, ...e.v};
-    else if (e.k === 'show') { S.pending = e; S.recentShown.push(e.q); }
+    else if (e.k === 'show') { S.pending = S.lastShow = e; S.recentShown.push(e.q); }
     else if (e.k === 'ans') {
       S.answers.push(e);
       if (S.pending && S.pending.id === e.show) S.pending = null;
@@ -156,12 +159,17 @@ export function topicStats(S, bank, now, priors = {}) {
   for (const t in priors) if (bank.topics.has(t) && !M.has(t)) M.set(t, {n: 0, c: 0, wn: 0, wc: 0, sec: 0, last: 0});
   for (const [t, m] of M) {
     const p = priors[t], k = p ? Math.min(8, p.n / 2) : 0, seen = m.n + k;
-    m.acc = (m.wc + 1.8 + k * (p?.acc || 0)) / (m.wn + 3 + k);
+    m.seen = seen; m.acc = (m.wc + 1.8 + k * (p?.acc || 0)) / (m.wn + 3 + k);
     m.level = seen < 3 ? 'new' : m.acc < 0.6 ? 'weak' : seen >= 8 && m.acc >= 0.8 ? 'mastered' : 'developing';
     m.mastery = m.acc * Math.min(1, m.n / 8);
     m.avgSec = m.n ? m.sec / m.n : null;
   }
   return M;
+}
+
+// Topics to work on, weakest first: everything under 60%, and up to ten of the lowest under 75%, so there is always something to aim at.
+export function weakest(stats) {
+  return [...stats].filter(([, m]) => m.seen >= 3 && m.acc < 0.75).sort((a, b) => a[1].acc - b[1].acc).filter(([, m], i) => m.acc < 0.6 || i < 10).map(([t]) => t);
 }
 
 /* ---------- choosing the next question ---------- */
@@ -170,13 +178,18 @@ const weighted = (items, weight, rand) => {
   for (let i = 0; i < items.length; i++) { r -= w[i]; if (r < 0) return items[i]; }
   return items[items.length - 1];
 };
-export function selectQuestion(S, bank, now, rand = Math.random, priors = {}) {
-  const st = S.settings, stats = topicStats(S, bank, now, priors), topicOf = id => bank.questions.get(id)?.t;
-  const all = [...bank.questions.values()].filter(q => {
+export function selectQuestion(S, bank, now, rand = Math.random, priors = {}, focus = false) {
+  const st = S.settings, stats = topicStats(S, bank, now, priors), low = new Set(weakest(stats)), topicOf = id => bank.questions.get(id)?.t;
+  let all = [...bank.questions.values()].filter(q => {
     const t = bank.topics.get(q.t);
     return !S.reports.has(q.id) && q.d >= st.minDiff && q.d <= st.maxDiff && !st.offSubjects.includes(t.sid) && (st.cars || t.section !== 'cars');
   });
+  // weak-topic practice: standalone questions on the weakest topics only
+  if (focus) all = all.filter(q => !q.p && low.has(q.t));
   if (!all.length) return null;
+  // a passage stays until its questions are done, as on the exam, unless it was put aside for two hours
+  const from = S.lastShow && now - S.lastShow.t < 120 * MIN ? bank.questions.get(S.lastShow.q)?.p : null;
+  if (from && !focus) { const q = all.find(q => q.p === from && !S.reviews.has(q.id)); if (q) return {q, why: 'passage'}; }
   // variety: not the question just shown, and no topic three times in a row (dropped only if nothing else is left)
   const last = S.recentShown.slice(-2), stuck = last.length === 2 && topicOf(last[0]) === topicOf(last[1]) ? topicOf(last[0]) : null;
   let pool = all.filter(q => q.id !== last.at(-1) && q.t !== stuck);
@@ -187,7 +200,7 @@ export function selectQuestion(S, bank, now, rand = Math.random, priors = {}) {
   for (const q of pool) {
     const r = S.reviews.get(q.id), lv = stats.get(q.t)?.level || 'new';
     if (r) { if (r.due <= now) B.due.push(q); else if (lv === 'mastered' && now - r.seen > 14 * DAY) B.mastered.push(q); }
-    else (lv === 'weak' ? B.weak : lv === 'mastered' ? B.mastered : B.fresh).push(q);
+    else (low.has(q.t) ? B.weak : lv === 'mastered' ? B.mastered : B.fresh).push(q);
   }
   const kinds = Object.keys(B).filter(k => B[k].length && st.mix[k] > 0);
   if (!kinds.length) { // nothing new and nothing due: the one seen longest ago
@@ -230,14 +243,15 @@ export class Engine {
   ev(k, t, data) { return {id: this.uid(), k, t, ...data}; }
 
   // A question on screen stays until it is answered, so leaving and coming back never swaps it.
-  next(now, {mode = 'practice', app = null} = {}) {
+  next(now, {mode = 'practice', app = null, focus = false} = {}) {
     const p = this.S.pending;
     if (p && this.bank.questions.has(p.q)) return {view: this.view(p), events: []};
     const wait = this.waitMs(now); if (wait) return {wait, events: []};
-    const pick = selectQuestion(this.S, this.bank, now, this.rand, this.priors); if (!pick) return {empty: true, events: []};
+    const pick = selectQuestion(this.S, this.bank, now, this.rand, this.priors, focus); if (!pick) return {empty: true, events: []};
     const ord = [0, 1, 2, 3];
     // number lists stay in order but may run either way, so position gives nothing away
-    if (pick.q.keep) { if (this.rand() < 0.5) ord.reverse(); }
+    if (pick.q.keep === 2) {} // Roman-numeral choices have a fixed order
+    else if (pick.q.keep) { if (this.rand() < 0.5) ord.reverse(); }
     else for (let i = 3; i > 0; i--) { const j = Math.floor(this.rand() * (i + 1)); [ord[i], ord[j]] = [ord[j], ord[i]]; }
     const e = this.ev('show', now, {q: pick.q.id, ord, m: mode, app, why: pick.why});
     return {view: this.view(e), events: [e]};
@@ -245,7 +259,8 @@ export class Engine {
   waitMs(now) { const a = this.S.answers.at(-1); return a && !a.ok && a.m === 'gate' ? Math.max(0, a.t + this.S.settings.wrongDelay * 1000 - now) : 0; }
   view(show) {
     const q = this.bank.questions.get(show.q), t = this.bank.topics.get(q.t);
-    return {show, id: q.id, text: q.q, choices: show.ord.map(i => q.c[i]), passage: q.p ? this.bank.passages.get(q.p) : null,
+    const set = q.p ? [...this.bank.questions.values()].filter(x => x.p === q.p) : null;
+    return {show, skill: q.s, part: set && [set.indexOf(q) + 1, set.length], id: q.id, text: q.q, choices: show.ord.map(i => q.c[i]), passage: q.p ? this.bank.passages.get(q.p) : null,
       difficulty: q.d, topic: t, why: show.why, flagged: this.S.flags.has(q.id), note: this.S.notes.get(q.id) || ''};
   }
   // slot = position on screen, 0 to 3
@@ -272,6 +287,8 @@ export class Engine {
   }
   // What the phone needs to remember: every app that is open now and when it closes.
   openApps(now) { return Object.fromEntries(Object.keys(this.S.until).filter(a => this.until(a, now)).map(a => [a, this.until(a, now)])); }
+  // The weakest topics with their estimated accuracy, from answers here and results in the tracker.
+  weak(now) { const m = topicStats(this.S, this.bank, now, this.priors); return weakest(m).map(t => ({...this.bank.topics.get(t), acc: m.get(t).acc})); }
   summary(now) {
     const S = this.S, today = dayKey(now), A = S.answers, td = A.filter(a => dayKey(a.t) === today), days = new Set(A.map(a => dayKey(a.t)));
     let streak = 0, d = days.has(today) ? now : addDays(now, -1); while (days.has(dayKey(d))) { streak++; d = addDays(d, -1); }

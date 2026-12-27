@@ -1,0 +1,297 @@
+@nom-a nomenclature-and-functional-groups 2 1
+What is the IUPAC name of CH₃CH(OH)CH₂CH₂CH₃?
+- 4-Pentanol | Numbering must start from the end that gives the hydroxyl carbon the lower number.
+* 2-Pentanol
+- 2-Methylbutan-1-ol | The longest chain that includes the hydroxyl carbon has five carbons, not four.
+- 1-Methylbutanol | The CH₃ is part of the main chain, not a substituent.
+> The main chain has five carbons. Numbering from the end nearer the hydroxyl group places it on carbon 2, giving pentan-2-ol, also written 2-pentanol.
+
+@nom-b nomenclature-and-functional-groups 2 1
+The active form of vitamin A used in vision has a –CHO group at the end of a hydrocarbon chain. This functional group is:
+* an aldehyde.
+- a ketone. | A ketone's carbonyl carbon is bonded to two other carbons.
+- an alcohol. | An alcohol has an –OH group on a saturated carbon.
+- a carboxylic acid. | A carboxylic acid group is written –COOH.
+> A –CHO group is a carbonyl carbon bonded to at least one hydrogen. Retinal is an aldehyde, which lets it form an imine with a lysine of opsin.
+
+@nom-c nomenclature-and-functional-groups 3 1
+A drug contains a five-membered ring with the group –CO–O– as part of the ring. This ring is best classified as:
+- a lactam. | A lactam is a cyclic amide, containing –CO–N–.
+- a cyclic ether. | An ether oxygen has no carbonyl on the neighboring carbon.
+* a lactone.
+- a cyclic anhydride. | An anhydride has two carbonyls joined by one oxygen.
+> A cyclic ester is a lactone. It forms when a hydroxyl and a carboxyl group in the same molecule condense, and hydrolysis opens the ring.
+
+@iso-a isomerism-and-stereochemistry 2 1
+Two stereoisomers of a sugar differ in configuration at three of their four chiral centers. How are they related?
+- Enantiomers | Enantiomers differ at every chiral center.
+* Diastereomers
+- Epimers | Epimers differ at exactly one chiral center.
+- Constitutional isomers | Their atoms are connected in the same order.
+> Stereoisomers that are not mirror images are diastereomers. Differing at some, but not all, chiral centers means the two cannot be mirror images.
+
+@iso-b isomerism-and-stereochemistry 3 2
+A solution of a pure (R)-enantiomer has a specific rotation of +20°. A mixture of the two enantiomers has a specific rotation of −10°. What is the composition of the mixture?
+- 50% R and 50% S | A racemic mixture would have a rotation of zero.
+- 75% R and 25% S | This mixture would have a rotation of +10°.
+- 33% R and 67% S | This would give a rotation of about −7°.
+* 25% R and 75% S
+> The enantiomeric excess is 10/20 = 50%, and the negative sign means S is in excess. S is therefore 50% + 25% = 75%.
+
+@rea-a reactivity-principles 2 2
+Which of the following is the best leaving group in a substitution reaction?
+- F⁻ | HF is the weakest hydrogen halide acid, so F⁻ is the poorest leaving group of the halides.
+- OH⁻ | Hydroxide is a strong base and leaves poorly unless it is protonated.
+- NH₂⁻ | This is an extremely strong base and almost never leaves.
+* I⁻
+> Good leaving groups are weak bases that are stable after taking the bonding electrons. HI is a very strong acid, so its conjugate base, iodide, is very weak.
+
+@rea-b reactivity-principles 3 2
+Which of the following is the most acidic compound?
+- CH₃CH₂COOH | Alkyl groups do not withdraw electrons, so its pKa is near 4.9.
+- CH₂ClCH₂COOH | Chlorine is farther from the carboxyl group, so its inductive effect is weaker.
+* CH₃CCl₂COOH
+- CH₃CHClCOOH | One chlorine next to the carboxyl group helps, but two help more.
+> Electron-withdrawing groups stabilize the carboxylate through the inductive effect. The effect grows with the number of electronegative atoms and with their closeness to the charge.
+
+@rea-c reactivity-principles 3 2
+In a polar protic solvent, iodide is a better nucleophile than fluoride. Which statement best explains this?
+- Iodide is a stronger base than fluoride. | Fluoride is the stronger base, so basicity predicts the opposite order.
+* Fluoride is held more tightly by solvent.
+- Iodide is less polarizable than fluoride. | Iodide is much larger and more polarizable.
+- Fluoride has a larger ionic radius than iodide. | Fluoride is the smaller ion.
+> Small ions with concentrated charge hydrogen bond strongly to protic solvents, which must be stripped away before attack. In a polar aprotic solvent the order can reverse.
+
+@sub-a substitution-and-elimination 3 2
+The rate of the reaction of tert-butyl bromide with water does not change when a small amount of a stronger nucleophile is added. This is because:
+* the nucleophile reacts only after the rate-determining step.
+- the nucleophile cannot reach a primary carbon. | The carbon bearing the bromine is tertiary.
+- bromide is a poor leaving group. | Bromide is a good leaving group, which makes the reaction possible.
+- the reaction proceeds through a five-coordinate transition state. | That describes an SN2 reaction, whose rate depends on the nucleophile.
+> Tertiary halides react by SN1. Loss of the leaving group to form the carbocation is slow, and the nucleophile then attacks quickly, so its concentration and strength do not appear in the rate law.
+
+@sub-b substitution-and-elimination 4 2
+2-Bromo-2-methylbutane is heated with sodium ethoxide in ethanol. What is the major product?
+- 2-Methylbut-1-ene | This less substituted alkene is favored only with a bulky base such as tert-butoxide.
+* 2-Methylbut-2-ene
+- 3-Methylbut-1-ene | The double bond must form between the carbon bearing bromine and its neighbor.
+- 2-Ethoxy-2-methylbutane | SN2 attack cannot occur at a crowded tertiary carbon, and a strong base favors elimination.
+> A strong base with a tertiary halide gives E2. With a small base, the more substituted and more stable alkene predominates (Zaitsev's rule).
+
+@alc-a alcohols-and-ethers 2 1
+Which reagent converts a primary alcohol to an aldehyde without oxidizing it further?
+- Chromic acid, H₂CrO₄ | This strong aqueous oxidant carries the product on to a carboxylic acid.
+- Hot potassium permanganate, KMnO₄ | This also oxidizes a primary alcohol to a carboxylic acid.
+- Lithium aluminum hydride, LiAlH₄ | This is a reducing agent.
+* Pyridinium chlorochromate, PCC
+> PCC is used without water. The aldehyde does not form a hydrate, which is the species that would be oxidized to the acid.
+
+@alc-b alcohols-and-ethers 3 2
+Before substitution with a nucleophile, a chemist treats an alcohol with tosyl chloride. What is the purpose of this step?
+- To make the oxygen a stronger nucleophile | The tosylate oxygen is much less nucleophilic than an alkoxide.
+* To convert the hydroxyl into a good leaving group
+- To invert the configuration of the carbon | The C–O bond is not broken in this step, so the configuration is kept.
+- To oxidize the alcohol to a ketone | Tosyl chloride does not change the oxidation state of the carbon.
+> Hydroxide is a poor leaving group. Tosylate is a resonance-stabilized weak base, so it leaves easily when the nucleophile attacks in the next step.
+
+@alc-c alcohols-and-ethers 3 2
+A molecule contains both a ketone and an alcohol. A chemist wants to react the ketone with a Grignard reagent. Why should the alcohol be protected first?
+- The alcohol would reduce the ketone. | Alcohols do not reduce ketones under these conditions.
+- The alcohol would act as a leaving group. | Hydroxide leaves poorly and is not displaced by the reagent.
+* The alcohol would protonate the reagent.
+- The alcohol would form a carbocation in the base. | Carbocations form under acidic conditions.
+> A Grignard reagent is a very strong base as well as a nucleophile. The O–H proton is acidic enough to react with it before it can attack the carbonyl.
+
+@ald-a aldehydes-and-ketones 2 2
+Why are aldehydes generally more reactive than ketones toward nucleophiles?
+- Aldehydes have a stronger carbon–oxygen double bond. | A stronger bond would reduce reactivity.
+* Aldehydes are less crowded and less stabilized by alkyl groups.
+- Aldehydes have a good leaving group on the carbonyl carbon. | Hydride is a very poor leaving group; both compounds undergo addition.
+- Aldehydes have a less positive carbonyl carbon. | With only one alkyl donor, the carbon is more positive.
+> Ketones have two alkyl groups, which crowd the carbonyl carbon and donate electron density to it. An aldehyde has only one, so its carbon is more accessible and more electrophilic.
+
+@ald-b aldehydes-and-ketones 3 1
+A ketone reacts with a primary amine under mildly acidic conditions, and water is removed. What type of product forms?
+- An amide | An amide forms from a carboxylic acid derivative, not from a ketone.
+- An enamine | Enamines form from secondary amines.
+- An acetal | An acetal forms from alcohols.
+* An imine
+> The amine adds to the carbonyl to give a carbinolamine, which loses water to form a C=N bond. This is the linkage between retinal and opsin and between pyridoxal phosphate and enzymes.
+
+@ald-c aldehydes-and-ketones 4 2
+In an aldol reaction, a strong base removes a hydrogen from the carbon next to a carbonyl. This hydrogen is unusually acidic for a C–H bond because:
+- the carbon is sp hybridized. | The α-carbon is sp³ hybridized.
+- the α-carbon carries a partial positive charge larger than that of the carbonyl carbon. | The carbonyl carbon is the more positive one.
+* the resulting negative charge is shared with the oxygen.
+- the C–H bond is weakened by hydrogen bonding. | C–H groups are not significant hydrogen-bond donors here.
+> Removing an α-hydrogen gives an enolate, whose charge is delocalized onto the electronegative carbonyl oxygen. This lowers the pKa to around 20, against about 50 for an alkane.
+
+@cax-a carboxylic-acids-and-derivatives 3 1
+Which lists carboxylic acid derivatives in order of decreasing reactivity toward nucleophilic acyl substitution?
+- Amide > ester > anhydride > acyl chloride | This is the order of increasing reactivity.
+- Acyl chloride > ester > anhydride > amide | A carboxylate is a better leaving group than an alkoxide, so anhydrides react faster than esters.
+* Acyl chloride > anhydride > ester > amide
+- Anhydride > acyl chloride > amide > ester | Amides are less reactive than esters because nitrogen donates electrons more strongly.
+> Reactivity follows the leaving group and the amount of electron donation into the carbonyl. Chloride leaves best and donates least; an amine leaves worst and donates most.
+
+@cax-b carboxylic-acids-and-derivatives 3 2
+Heating an ester with aqueous NaOH goes essentially to completion, whereas acid-catalyzed hydrolysis reaches equilibrium. The difference is best explained by the fact that in base:
+- the ester is a better leaving group. | The ester is the substrate; the alkoxide is the leaving group in both cases.
+- hydroxide is regenerated at the end of the reaction. | Hydroxide is consumed, which is why it is a reactant and not a catalyst.
+- the alcohol product is removed as a gas. | The alcohol generally stays in solution.
+* the acid product is deprotonated.
+> Saponification ends with an acid–base step. The carboxylate is resonance stabilized and is not attacked by the alcohol, so the reaction is effectively irreversible.
+
+@ami-a amines 2 2
+Which compound is the strongest base in aqueous solution?
+* Ethylamine, CH₃CH₂NH₂
+- Aniline, C₆H₅NH₂ | Its lone pair is delocalized into the ring and is less available.
+- Acetamide, CH₃CONH₂ | Its lone pair is delocalized into the carbonyl, so it is nearly neutral.
+- Pyrrole, C₄H₄NH | Its lone pair is part of the aromatic system.
+> Basicity depends on how available the nitrogen lone pair is. In ethylamine it is localized, and the alkyl group donates electron density to stabilize the ammonium ion.
+
+@ami-b amines 3 2
+At which pH would the largest fraction of an amine drug (pKa of its conjugate acid = 9.4) be in the uncharged form that crosses membranes most easily?
+- 2.0 | Almost all of the amine is protonated in stomach-like acid.
+- 5.4 | Only about 1 in 10,000 molecules is uncharged.
+- 7.4 | About 1 in 100 molecules is uncharged.
+* 8.4
+> An amine is neutral when it has lost its proton, which is favored as pH rises. At pH 8.4, about 1 in 11 molecules is uncharged, far more than at the lower values.
+
+@ami-c amines 3 2
+Methylamine reacts with acetyl chloride to form an amide. Why are two equivalents of the amine normally used?
+- Two amines add to each carbonyl carbon. | Only one nitrogen ends up bonded to the acyl group.
+* One equivalent neutralizes the HCl that forms.
+- One equivalent oxidizes the acyl chloride. | No oxidation takes place.
+- One equivalent acts as the leaving group. | Chloride is the leaving group.
+> The reaction releases HCl, which would protonate the amine and remove its nucleophilic lone pair. The extra equivalent serves as a base.
+
+@aro-a aromatic-compounds 2 1
+Which species is aromatic?
+- Cyclobutadiene, a planar ring with 4 π electrons | Four does not fit 4n + 2; a planar ring with 4n π electrons is antiaromatic.
+- Cyclohexene, a ring with 2 π electrons in one double bond | It is not fully conjugated.
+* The cyclopentadienyl anion, a planar ring with 6 π electrons
+- Cyclooctatetraene, a tub-shaped ring with 8 π electrons | It is neither planar nor in line with 4n + 2.
+> Hückel's rule requires a planar, cyclic, fully conjugated system with 4n + 2 π electrons. The cyclopentadienyl anion has 6, from two double bonds and a lone pair.
+
+@aro-b aromatic-compounds 3 2
+Phenol (pKa 10) is far more acidic than cyclohexanol (pKa about 16). What best accounts for the difference?
+- Phenol has a weaker intermolecular hydrogen bond. | Differences in hydrogen bonding do not account for six pKa units.
+* The phenoxide charge is delocalized into the ring.
+- Cyclohexanol loses its proton to form an aromatic ion. | The cyclohexoxide ion is not aromatic.
+- The phenol oxygen is sp³ hybridized. | Hybridization of this kind would make it similar to cyclohexanol.
+> Acidity depends on the stability of the conjugate base. The phenoxide charge is shared with ring carbons through resonance, but the charge of an alkoxide stays on oxygen.
+
+@aro-c aromatic-compounds 3 1
+Ubiquinone accepts two electrons and two protons in the electron transport chain. What happens to its ring?
+* Its two carbonyl groups become hydroxyl groups, and the ring becomes aromatic.
+- Its two hydroxyl groups become carbonyl groups, and the ring becomes aromatic. | This describes the change in oxidation, in which aromaticity is lost.
+- Its ring opens to form a dicarboxylic acid. | The ring stays intact so the carrier can be used again.
+- Its isoprenoid tail is oxidized. | The tail anchors the carrier in the membrane and does not change.
+> Quinones are reduced to hydroquinones. Ubiquinone (a quinone) becomes ubiquinol, whose ring has a full aromatic system with two phenol groups.
+
+@sepa-a separation-and-purification 3 2
+A mixture of two compounds is run on a silica gel TLC plate in hexane/ethyl acetate. Compound X has an Rf of 0.2 and compound Y has an Rf of 0.8. Which conclusion is best supported?
+- X is less polar than Y. | The less polar compound moves farther on silica.
+- X has a lower molar mass than Y. | TLC on silica separates mainly by polarity, not by mass.
+* X is more polar than Y.
+- X is more soluble in hexane than Y. | Greater solubility in the nonpolar mobile phase would raise Rf.
+> Silica is polar and holds polar compounds back. A low Rf means strong interaction with the plate. In a silica column, Y would elute first.
+
+@sepa-b separation-and-purification 3 3
+Two liquids boil at 80 °C and 95 °C and do not decompose below 200 °C. Which technique would best separate them?
+- Simple distillation | This works well when boiling points differ by about 25 °C or more.
+* Fractional distillation
+- Vacuum distillation | Reduced pressure is mainly for liquids that boil or decompose at high temperature.
+- Recrystallization | This purifies solids.
+> A fractionating column gives repeated cycles of vaporization and condensation. Each one enriches the vapor in the lower-boiling liquid, which allows close boiling points to be separated.
+
+@spec-a spectroscopy 2 1
+Which IR absorption gives the best evidence that a sample is a carboxylic acid and not an ester?
+- A sharp peak between 1,730 and 1,750 cm⁻¹ | Both compounds have a carbonyl absorption in this region.
+- A peak near 1,200 cm⁻¹ | Both compounds have C–O single bonds.
+- Peaks just below 3,000 cm⁻¹ | These come from C–H bonds in both compounds.
+* A very broad band from 2,500 to 3,300 cm⁻¹
+> The O–H of a carboxylic acid is strongly hydrogen bonded, which gives a very broad band that overlaps the C–H region. An ester has no O–H.
+
+@spec-b spectroscopy 3 2
+How many signals and what splitting are expected in the ¹H NMR spectrum of diethyl ether, CH₃CH₂OCH₂CH₃?
+- One signal: a singlet | The CH₃ and CH₂ hydrogens are in different environments.
+* Two signals: a triplet and a quartet
+- Two signals: two singlets | Each set has neighbors that split it.
+- Four signals: two triplets and two quartets | The two ethyl groups are equivalent by symmetry.
+> The CH₃ hydrogens have two neighbors and appear as a triplet; the CH₂ hydrogens have three neighbors and appear as a quartet, farther downfield because of the oxygen.
+
+@exd-a experimental-design 2 3
+A researcher tests whether compound Z, dissolved in DMSO, slows the growth of cultured cells. Which is the most appropriate negative control?
+- Cells grown with no treatment at all | This would not show whether DMSO itself affects growth.
+* Cells treated with the same volume of DMSO
+- Cells treated with twice as much compound Z | This tests a dose effect; it is not a negative control.
+- Cells treated with a drug known to stop growth | This is a positive control.
+> A vehicle control receives everything except the tested compound. Any difference from the treated cells can then be assigned to compound Z and not to its solvent.
+
+@exd-b experimental-design 3 3
+To find out whether an enzyme's rate depends on pH, a student measures rates at five pH values, using a different temperature for each. What is the main flaw?
+- There is no dependent variable. | The rate is the dependent variable.
+- The number of pH values is too small to see any trend. | Five values are enough to suggest a trend.
+* The effect of pH cannot be separated from that of temperature.
+- The enzyme concentration was used as the independent variable. | The independent variable is pH.
+> Only the independent variable should differ between conditions. Temperature is confounded with pH here, so either could cause the differences in rate.
+
+@exd-c experimental-design 3 3
+A team claims that protein K is required for wound closure. Which result would most directly support this claim?
+- Protein K is abundant at the edges of healing wounds. | This shows an association, not a requirement.
+- Adding extra protein K to normal tissue makes wounds close sooner. | This suggests it can help, not that it is needed.
+- Wounds that close quickly contain more protein K. | This is a correlation; fast closure could raise protein K.
+* Wounds lacking protein K fail to close until it is restored.
+> A claim that something is required is tested by removing it. Restoring it (a rescue) rules out other effects of the removal.
+
+@mea-a measurement-and-error 2 4
+A balance is checked with a 10.00 g standard. Five readings are 10.42, 10.41, 10.42, 10.43 and 10.42 g. The balance is:
+- accurate and precise. | The readings are about 0.4 g away from the true value.
+- accurate but not precise. | The readings agree closely with one another and miss the true value.
+* precise but not accurate.
+- neither accurate nor precise. | The spread of the readings is only 0.02 g.
+> Precision is agreement between repeated measurements; accuracy is closeness to the true value. A consistent offset like this one is a systematic error that calibration can correct.
+
+@mea-b measurement-and-error 3 3
+Which change would reduce random error but NOT systematic error in a measurement of reaction time?
+* Averaging many more trials
+- Recalibrating the timer against a standard | This corrects a consistent offset, which is systematic.
+- Subtracting the known delay of the equipment | A constant delay is a systematic error.
+- Replacing a stopwatch that runs slow | A slow stopwatch biases every reading in the same direction.
+> Random errors vary in both directions and tend to cancel when averaged. A systematic error shifts every trial the same way, so the average keeps it.
+
+@mea-c measurement-and-error 2 4
+A sample has a mass of 4.50 g and a volume of 1.5 mL. How should its density be reported?
+- 3 g/mL | One significant figure drops information that the measurements support.
+* 3.0 g/mL
+- 3.00 g/mL | This has three significant figures, but the volume has only two.
+- 3.000 g/mL | This claims more precision than either measurement has.
+> In multiplication and division, the result keeps as many significant figures as the least precise value. The volume has two, so the density is 3.0 g/mL.
+
+@dat-a data-and-quantitative-skills 2 4
+What is the approximate value of log₁₀(4.0 × 10⁻⁶)?
+- −6.4 | The logarithm of a number larger than 1 × 10⁻⁶ must be above −6.
+* −5.4
+- −4.6 | This would be the logarithm of about 2.5 × 10⁻⁵.
+- −2.0 | This multiplies the numbers instead of adding logarithms.
+= Math.log10(4e-6)
+> log(ab) = log a + log b, so this is log 4.0 + (−6) = 0.6 − 6 = −5.4.
+
+@dat-b data-and-quantitative-skills 3 4
+A plot of ln(rate constant) against 1/T gives a straight line. What does the slope of the line equal?
+- Ea/R | The line slopes downward, so the slope is negative.
+* −Ea/R
+- ln A | This is the y-intercept.
+- −Ea | The gas constant must be included.
+> Taking the natural logarithm of the Arrhenius equation gives ln k = −(Ea/R)(1/T) + ln A, which has the form y = mx + b.
+
+@dat-c data-and-quantitative-skills 2 4
+An infusion runs at 2.0 mL/min and contains a drug at 0.50 mg/mL. How much drug is given in 1.5 hours?
+- 1.5 mg | This uses hours without converting them to minutes.
+- 45 mg | This is the amount given in 45 minutes.
+* 90 mg
+- 180 mg | This is the volume given, in mL, not the mass of drug.
+= 2*0.5*90
+> The rate is 2.0 × 0.50 = 1.0 mg/min. Over 90 minutes, this gives 90 mg.

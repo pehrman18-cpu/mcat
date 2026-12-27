@@ -1,4 +1,5 @@
-import {Engine, Bank, buildTopics, LETTERS} from './engine.js';
+import {Engine, Bank, buildTopics, LETTERS, PACKS} from './engine.js';
+import {passageHTML} from './figure.js';
 import * as store from './store.js';
 import {unlockLink, setupHTML, texts} from './shortcuts.js';
 import * as tracker from './tracker.js';
@@ -8,7 +9,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 const mins = s => Math.floor(s / 60), qs = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 let app = new URLSearchParams(location.search).get('app');
 const channel = 'BroadcastChannel' in self ? new BroadcastChannel('scroll-toll') : null;
-let E, view = null, result = null, screen = 'home', busy = false, secs = 0, tick = 0, waitTimer;
+const SKILLS = ['', 'knowledge of concepts', 'reasoning and problem solving', 'research design', 'data and statistics'];
+let focus = false, E, view = null, result = null, screen = 'home', busy = false, secs = 0, tick = 0, waitTimer;
 
 // Time counts only while the question is visible.
 const clock = () => { const now = performance.now(); if (tick) secs += (now - tick) / 1000; tick = document.visibilityState === 'visible' ? now : 0; };
@@ -16,13 +18,13 @@ const refresh = async () => E.load(await store.all());
 const save = async events => { await store.append(events); await refresh(); if (events.length) channel?.postMessage('changed'); };
 const say = t => { live.textContent = ''; setTimeout(() => { live.textContent = t; }, 50); };
 const at = t => new Date(t).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}), here = () => new URL('./', location.href.split(/[?#]/)[0]).href;
-const gate = () => app ? {mode: 'gate', app} : {mode: 'practice'};
+const gate = () => app ? {mode: 'gate', app} : {mode: 'practice', focus};
 const appName = () => E.S.settings.apps[app]?.name;
 function fail(e) { console.error(e); main.innerHTML = `<h1>Something went wrong</h1><p>${esc(e.message)}</p><button class="btn" data-a="reload">Reload</button>`; }
 
 function home() {
-  clearTimeout(waitTimer); screen = 'home'; view = result = app = null;
-  const s = E.summary(Date.now()), st = E.S.settings, pct = s.today ? Math.round(100 * s.todayCorrect / s.today) : null;
+  clearTimeout(waitTimer); screen = 'home'; view = result = app = null; focus = false;
+  const weak = E.weak(Date.now()), s = E.summary(Date.now()), st = E.S.settings, pct = s.today ? Math.round(100 * s.todayCorrect / s.today) : null;
   main.innerHTML = `<h1>Scroll Toll</h1>
   <p class="time">${mins(s.balance)}<small>min earned</small></p>
   <p class="mute">${s.balance ? st.expiry === 'day' ? 'Use them today: they expire at midnight.' : 'Ready to use.' : 'Answer a question to earn time.'}</p>
@@ -30,6 +32,8 @@ function home() {
   <p class="mute">${s.today} of ${qs(st.dailyGoal, 'question')} today</p>
   <dl><dt>Accuracy today</dt><dd>${pct == null ? '–' : pct + '%'}</dd><dt>Correct in a row</dt><dd>${s.run}</dd><dt>Study streak</dt><dd>${qs(s.streak, 'day')}</dd><dt>Ready to review</dt><dd>${s.due}</dd><dt>Answered in total</dt><dd>${s.total}</dd></dl>
   <button class="btn" data-a="next">${E.S.pending ? 'Continue question' : 'Answer a question'}</button>
+  <h2 class="gap">Weakest topics</h2>${weak.length ? `<dl>${weak.slice(0, 3).map(t => `<dt>${esc(t.name)}<small>${esc(t.subject)}</small></dt><dd>${Math.round(t.acc * 100)}%</dd>`).join('')}</dl>${E.S.pending ? '' : '<button class="btn alt" data-a="weak">Practice weak topics</button>'}`
+    : `<p class="mute">${tracker.load() ? 'None found yet. They appear after a few answers on a topic, here or in your tracker.' : 'They appear after a few answers on a topic. Connect your tracker to use your UWorld and AAMC results.'}</p>`}
   <h2 class="gap">Your apps</h2>${appList(st.apps, false)}<details${Object.keys(E.openApps(Date.now())).some(k => st.apps[k]?.stream) ? ' open' : ''}><summary>Streaming</summary>${appList(st.apps, true)}</details>
   <p><button class="link" data-a="setup">Set up Shortcuts</button></p><p><button class="link" data-a="link">${tracker.load() ? 'Tracker connection' : 'Connect to MCAT tracker'}</button></p>`;
 }
@@ -66,7 +70,7 @@ const bar = () => `<div class="bar"><button class="link" data-a="home">Done</but
 async function next() {
   await refresh(); const r = E.next(Date.now(), gate());
   if (r.wait) return waiting(r.wait);
-  if (r.empty) { screen = 'empty'; main.innerHTML = `${bar()}<h2>No questions match your settings</h2><p>Turn a subject back on or widen the difficulty range.</p>`; return; }
+  if (r.empty) { screen = 'empty'; main.innerHTML = `${bar()}${focus ? '<h2>No weak topics left to practice</h2><p>Answer some general questions to keep the list up to date.</p>' : '<h2>No questions match your settings</h2><p>Turn a subject back on or widen the difficulty range.</p>'}`; return; }
   await save(r.events); const same = view?.show.id === r.view.show.id && !result;
   if (!same) { secs = 0; tick = 0; clock(); }
   view = r.view; result = null; question(); scrollTo(0, 0);
@@ -76,8 +80,10 @@ function waiting(ms) {
   main.innerHTML = `${bar()}<h2>Next question in <span id="left"></span></h2><p class="mute">Take a moment with the last explanation.</p>`;
   (function step() { const l = Math.ceil((end - Date.now()) / 1000); if (l <= 0) return act('next'); document.getElementById('left').textContent = l + ' s'; waitTimer = setTimeout(step, 250); })();
 }
-const head = () => `${bar()}<p class="meta">${esc(view.topic.subject)}: ${esc(view.topic.name)}<br>Difficulty ${view.difficulty} of 5</p>
-  ${view.passage ? `<article class="passage" aria-label="Passage">${view.passage.text.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')}</article>` : ''}`;
+const head = () => `${bar()}<p class="meta">${esc(view.topic.subject)}: ${esc(view.topic.name)}<br>${view.part ? `Passage question ${view.part[0]} of ${view.part[1]}` : 'Standalone question'}, difficulty ${view.difficulty} of 5${view.skill ? `<br>Tests ${SKILLS[view.skill]}` : ''}</p>
+  ${view.passage ? passageBox() : ''}`;
+// Study passages use invented data, so nobody should cite them as findings.
+const passageBox = () => `<article class="passage" aria-label="Passage">${passageHTML(view.passage)}${view.topic.section !== 'cars' ? '<p class="mute"><small>Written for practice. The data are invented.</small></p>' : ''}</article>`;
 function question() {
   screen = 'question';
   main.innerHTML = `${appName() ? `<p class="mute">Answer correctly to earn time for ${esc(appName())}.</p>` : ''}${head()}
@@ -89,9 +95,9 @@ function answered() {
   const earned = !r.ok ? 'No time earned. This one will come back for review.' : rw.s ? `+${rw.s / 60} min${rw.run > 1 ? `, ${rw.run} correct in a row` : ''}${rw.limit ? `. ${rw.limit === 'daily' ? 'You reached today\'s earning limit' : 'Your balance is full'}` : ''}.`
     : rw.limit === 'daily' ? 'You already reached today\'s earning limit.' : 'Your balance is full, so no time was added.';
   main.innerHTML = `${bar()}<section class="result ${r.ok ? 'yes' : 'no'}"><h2 tabindex="-1" id="rh">${r.ok ? 'Correct' : 'Not quite'}</h2><p>${earned}</p><p>${esc(r.explain)}</p></section>
-  ${view.passage ? `<details><summary>Show passage</summary><article class="passage">${view.passage.text.split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')}</article></details>` : ''}
+  ${view.passage ? `<details><summary>Show passage</summary>${passageBox()}</details>` : ''}
   <p class="stem">${esc(view.text)}</p><fieldset>${view.choices.map((c, i) => { const g = i === r.correctSlot, m = i === r.slot && !g;
-    return `<div class="opt done ${g ? 'good' : m ? 'miss' : ''}"><b>${LETTERS[i]}</b><div>${g ? `<em>Correct answer${i === r.slot ? ', your choice' : ''}</em><br>` : m ? '<em>Your choice</em><br>' : ''}${esc(c)}<small>${esc(r.reasons[i])}</small></div></div>`; }).join('')}</fieldset>
+    return `<div class="opt done ${g ? 'good' : m ? 'miss' : ''}"><b>${LETTERS[i]}</b><div>${g ? `<em>Correct answer${i === r.slot ? ', your choice' : ''}</em><br>` : m ? '<em>Your choice</em><br>' : ''}${esc(c)}${r.reasons[i] ? `<small>${esc(r.reasons[i])}</small>` : ''}</div></div>`; }).join('')}</fieldset>
   <div class="tools"><button class="link" data-a="flag" aria-pressed="${view.flagged}">${view.flagged ? 'Remove flag' : 'Flag as difficult'}</button><button class="link" data-a="note">${view.note ? 'Edit note' : 'Add note'}</button><button class="link" data-a="report">Report an error</button></div><div id="extra"></div>
   <div class="foot">${appName() && mins(E.summary(Date.now()).balance) ? `<div class="two"><button class="btn alt" data-a="next">Next question</button><button class="btn" data-a="app" data-app="${esc(app)}">Open ${esc(appName())}</button></div>` : '<button class="btn" data-a="next">Next question</button>'}</div>`;
   scrollTo(0, 0); document.getElementById('rh').focus({preventScroll: true});
@@ -105,7 +111,7 @@ async function submit() {
   result = r; answered(); syncSoon();
 }
 const actions = {
-  home, next, setup, app: el => appScreen(el.dataset.app),
+  home, next, setup, weak() { focus = true; return next(); }, app: el => appScreen(el.dataset.app),
   async unlock(el) { const k = app; await refresh(); await save(E.unlock(k, Number(el.dataset.min) * 60, Date.now())); await appScreen(k); goTo(k); },
   async again() { await refresh(); if (E.until(app, Date.now())) goTo(app); else await appScreen(app); },
   async lock() { const k = app; await refresh(); await save(E.lock(k, Date.now())); await appScreen(k); launch(E.openApps(Date.now()), 0, ''); },
@@ -130,8 +136,8 @@ channel?.addEventListener('message', async () => { if (E && screen === 'home' &&
 
 try {
   await store.open();
-  const pack = await fetch('packs/core-1.json').then(r => { if (!r.ok) throw new Error('The questions could not be loaded.'); return r.json(); });
-  E = new Engine(new Bank(buildTopics(window.OUTLINE), [pack])); await refresh();
+  const packs = await Promise.all(PACKS.map(p => fetch(`packs/${p}.json`).then(r => { if (!r.ok) throw new Error('The questions could not be loaded.'); return r.json(); })));
+  E = new Engine(new Bank(buildTopics(window.OUTLINE), packs)); await refresh();
   E.priors = tracker.load()?.priors || {}; found = tracker.readLink(location.hash);
   if (location.hash.startsWith('#connect')) history.replaceState(null, '', location.pathname); // keep the phrase out of the address bar and history
   addEventListener('hashchange', () => { if (location.hash.startsWith('#connect')) location.reload(); });

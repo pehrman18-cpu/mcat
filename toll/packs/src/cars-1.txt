@@ -1,0 +1,493 @@
+%translate The visible translator
+Reviewers like to praise a translation by saying that it does not read like one. The sentences flow; the dialogue is natural; one forgets that the author ever wrote in another language. It is meant as the highest compliment, and translators, who are seldom complimented at all, have learned to accept it gratefully. I want to suggest that it is a strange thing to be praised for, rather like congratulating an ambassador on having been mistaken for a native of the country to which she was sent.
+
+The case for fluency is easy to state. Readers come to a novel for the novel, not for a lesson in comparative grammar. If the original seemed effortless to its first readers, then an awkward translation is unfaithful to the very thing that matters most, the experience of reading it. On this view, a translator who leaves foreign idioms standing in the text is like a host who leaves the ladder in the living room so that guests will know the ceiling was recently painted.
+
+There is something right in this, and those who scorn it usually have not tried to read three hundred pages of principled awkwardness. But the argument passes too quickly over the word "effortless." Effortless for whom? A proverb that slid past its first readers did so because they had heard it from their grandmothers. To replace it with a proverb of our own preserves the ease and discards the grandmothers. The reader of the smooth version is not having the experience of the original reader. He is having his own experience, with the furniture rearranged, and being told that he has traveled.
+
+Nor is the loss merely one of local color. Languages divide up the world differently, and a good deal of what a foreign book has to teach lies in the places where its divisions do not match ours. A language with separate words for the uncle on one's mother's side and the uncle on one's father's side is telling us something about inheritance, obligation and who may be asked for money. The fluent translator writes "uncle," and a whole system of family life vanishes without leaving so much as a gap. That is the real trouble with invisible translation: not that it changes things, for all translation does so, but that it hides the fact of having changed them.
+
+What, then, should a translator do? Certainly not produce a text so loyal to foreign syntax that no one will finish it. An unread book teaches nothing. The translators I most admire are fluent nearly everywhere, and then, at a few carefully chosen points, they are not. A term of address is left as it was. A proverb is given word for word, and the reader is trusted to work out what it means from the scene around it. These small resistances do not spoil the illusion; they correct it. They remind us that someone else's life is being described, and that we have been let into it by a person who had to make decisions at the door.
+
+It will be objected that readers do not want to be reminded. Perhaps not. But readers also did not want, until they were given it, a novel without a hero or a painting without a story. Taste is not a fixed quantity to which translators must adjust. It is partly their creation, and a public that has been fed only on smoothness will naturally mistake any texture for a flaw.
+
+@tr-1 main-idea-and-purpose 3
+Which statement best captures the author's main argument about translation?
+- Translators should follow the syntax of the original as closely as possible. | The author rejects this, noting that no one would finish such a text.
+* Translators should be mostly fluent but let the foreignness show at chosen points.
+- Translators should aim to give readers the same experience as the original readers. | The author argues that fluent translation only appears to do this.
+- Translators deserve far more public recognition than they now receive. | The lack of compliments is mentioned in passing and is not the argument.
+> The fifth paragraph gives the author's position: fluent "nearly everywhere," with "small resistances." The earlier paragraphs prepare for it by weighing the case for complete fluency.
+
+@tr-2 meaning-in-context 3
+When the author writes that replacing a proverb "preserves the ease and discards the grandmothers," the word "grandmothers" stands for:
+- elderly readers who dislike modern translations. | The passage is not about the age of readers.
+- old-fashioned expressions that no longer have meaning. | The proverb was familiar and meaningful to its first readers.
+- translators of earlier generations. | The grandmothers are the people from whom the first readers heard the proverb.
+* the shared culture that made the proverb familiar.
+> The first readers found the proverb easy because they had grown up with it. A substitute proverb is just as easy for us, but it has lost that link to a particular way of life.
+
+@tr-3 argument-structure 3
+What purpose does the example of words for "uncle" serve in the passage?
+* It shows that fluent translation can hide what is lost.
+- It shows that some languages are richer than others. | The author says that languages divide the world differently, not that some are better.
+- It shows that some words cannot be translated at all. | "Uncle" is a translation; the problem is what it hides.
+- It shows that readers are not interested in foreign families. | The author makes no such claim.
+> The example supports the claim that the loss is not "merely one of local color." A system of family obligations vanishes "without leaving so much as a gap."
+
+@tr-4 assumptions-and-implications 4
+The author's reply to the objection in the final paragraph depends on which assumption?
+- Most readers already prefer translations with foreign features. | The author grants that readers may not want to be reminded.
+- Novels without heroes are better than those with heroes. | The example shows only that tastes can change.
+* What readers come to enjoy can be shaped by what they are given.
+- Translators have more influence on the public than novelists do. | No comparison of this kind is made.
+> The reply is that taste is "partly their creation." If preferences were fixed, the fact that readers do not now want reminders would be a strong objection.
+
+@tr-5 applying-to-new-contexts 4
+Which approach to filming a play would the author of the passage most likely admire?
+- A film that hides every sign that the story was written for the stage | This corresponds to the invisible translation that the author criticizes.
+* A film that uses natural settings but keeps a few openly theatrical moments
+- A film that records a stage performance with a single fixed camera | This corresponds to extreme loyalty to the original form.
+- A film that moves the story to a different country and period | This would replace the original's world with another.
+> The preferred method is fluency in general with a few visible reminders of the source. Such moments would "correct" the illusion without spoiling it.
+
+@tr-6 integrating-new-information 4
+Which finding, if true, would most seriously challenge the author's recommendation?
+- Many translators are paid less than the authors they translate. | Pay has no bearing on which method is best.
+- Some languages have more words for relatives than others do. | This agrees with the author's own example.
+- Readers of fluent translations often finish the books they start. | The author already accepts that fluency makes a book readable.
+* Readers usually skip untranslated terms.
+> The recommendation relies on trusting the reader to work out what a foreign term means "from the scene around it." If readers skip such terms, the small resistances would not do their work.
+
+%gifts The trouble with gifts
+Economists have long been puzzled by presents. If I spend forty dollars on a sweater for you, and you would have paid no more than twenty-five for it, then fifteen dollars has simply evaporated. Multiply this by a nation's birthdays and holidays, and the waste is enormous. The remedy is obvious: give cash. That nearly everyone finds this remedy faintly insulting is, to a certain kind of economist, evidence of how much education remains to be done.
+
+Anthropologists have been less puzzled, because they never supposed that the point of a gift was to deliver goods. In many of the societies they have studied, gifts travel in circles. A necklace is passed from island to island, admired and passed on again, and no one is any richer at the end than at the beginning. What has been created is not wealth but obligation. To accept is to agree to a relationship and to owe something to it; to refuse is close to a declaration of war. Seen in this light, the sweater is not a failed attempt at supplying knitwear. It is a small, woolen claim that we are the sort of people who give each other things.
+
+This account explains what the economist's cannot: why the price tag is removed, why it is rude to repay a gift at once and in the exact amount, why cash will do for a nephew but not for a spouse. A debt that is settled exactly is a debt that is over. Friends take care never to be quite even, because to be even would be to be finished.
+
+So far, so good; and it has become usual at this point for writers to shake their heads over the coldness of economists and recommend the warmth of the gift. I am less sure. Those who praise societies held together by gifts have generally visited them, and have not had to live in one. An obligation without a price is also an obligation without a limit. The tenant who receives a goose from the landlord at midwinter cannot say how much gratitude is owed for a goose, and the landlord is unlikely to tell him. He will find out in the spring, when he is asked to vote a certain way, or to say nothing about the state of the roof. Had he bought the goose, he would have been out some money and free to complain.
+
+The market's coldness, in other words, has something to be said for it. When I pay the plumber, I do not have to love him, or remember his birthday, or wonder what he will want of me in June. Money lets strangers deal with one another without becoming anything else to one another, and people who have escaped from villages into cities have often described this as a kind of oxygen. It is no accident that those who write most tenderly about the gift tend to have plumbers.
+
+None of this means that we should wrap banknotes for our wives and husbands. It means that the gift and the sale are not a warm thing and a cold thing, but two ways of arranging what people owe one another, each of which becomes monstrous when it is applied where the other belongs. The economist who would pay his dinner host is absurd. The employer who tells her staff that they are "a family," and then asks them to work on Sunday, is something worse.
+
+@gi-1 main-idea-and-purpose 3
+The primary purpose of the passage about gifts is to:
+- argue that cash is the most sensible gift. | The author presents this view with irony and rejects it.
+- show that societies based on gifts are superior to modern ones. | The fourth paragraph criticizes this idea.
+- explain how necklaces are exchanged between islands. | This is an example used in the second paragraph.
+* argue that gifts and markets each have their place.
+> The final paragraph states the conclusion: both are ways of arranging what people owe, and each "becomes monstrous when it is applied where the other belongs."
+
+@gi-2 tone-and-attitude 3
+The author's attitude toward writers who "recommend the warmth of the gift" is best described as:
+- warm agreement. | The author says "I am less sure" and then gives reasons for doubt.
+* mild mockery.
+- bitter anger. | The tone is light and ironic.
+- complete indifference. | The author takes trouble to answer them.
+> Remarks such as "have generally visited them, and have not had to live in one" and "tend to have plumbers" tease these writers for praising a way of life from which they are safely distant.
+
+@gi-3 passage-structure 3
+What is the function of the fourth paragraph, which describes the tenant and the goose?
+- It gives further support for the anthropologists' praise of gifts. | The anthropologists explain gifts, and this paragraph shows their danger.
+- It returns to the economists' claim that gifts waste money. | The concern here is power, not waste.
+* It turns from explaining gifts to showing how they can be used for control.
+- It describes a historical event that ended the custom of gifts. | The tenant is a general illustration.
+> "So far, so good" marks the turn. The explanation in the earlier paragraphs is accepted, and the author then points out the cost of an obligation "without a limit."
+
+@gi-4 evaluating-evidence 4
+Which claim in the passage is given the LEAST support?
+- An unsettled debt can keep a friendship going. | The author supports this with the custom of not repaying at once or exactly.
+* People who left villages valued their freedom.
+- A gift from a powerful person may bring unclear demands. | The story of the tenant develops this claim.
+- Gifts in some societies create relationships and not wealth. | The example of the necklace supports this.
+> The author says that such people "have often described this as a kind of oxygen" but names no one and quotes no source. The other claims are backed by an example or an explanation.
+
+@gi-5 applying-to-new-contexts 4
+Which situation best illustrates the kind of misuse that the author calls "something worse"?
+* A company tells unpaid interns that their loyalty is its own reward.
+- A guest leaves money on the table after dinner at a friend's home. | This is the "absurd" case, in which the market enters a friendship.
+- A shop charges its regular customers the same price as strangers. | This is an ordinary sale, applied where it belongs.
+- A neighbor returns a borrowed tool along with a jar of jam. | This is ordinary giving between neighbors.
+> The employer who calls her staff "a family" uses the language of gifts to get work without paying. Asking interns to accept loyalty in place of wages does the same.
+
+@gi-6 integrating-new-information 4
+Suppose that tenants who received geese could refuse them without any consequence. How would this affect the author's argument?
+- It would strengthen the claim that gifts create obligation. | Gifts that can be refused freely create less obligation.
+- It would strengthen the claim that gifts waste money. | The economists' claim does not depend on refusal.
+* It would weaken the claim that such gifts give the landlord power.
+- It would have no effect, because the author approves of the landlord. | The author presents the landlord as taking advantage of the tenant.
+> The danger comes from an obligation that the tenant can neither measure nor avoid. If refusal were free, the goose would lose most of its hold.
+
+%archive What the archive keeps
+Historians are sometimes pictured as detectives, and the archive as the scene of the crime, with everything left exactly where it fell. The comparison flatters both. A crime scene is an accident; nobody arranges it for the benefit of the police. An archive is an arrangement from beginning to end. Someone decided that these letters were worth a shelf and those were not. Someone wrote the labels. Before that, someone could write, had paper, and expected that what was written might matter to somebody else.
+
+It follows that the archive does not record the past so much as it records which parts of the past had clerks. We know a great deal about medieval monasteries' disputes over fishponds, because monasteries kept records and liked to win. About what the fishermen thought of the matter we know next to nothing. A careless historian will conclude that the fishermen had no opinion. A more careful one will note that there is no evidence. But "no evidence" can still mislead, if it suggests an empty space where nothing happened to be preserved. The silence of the fishermen was not an accident of damp or mice. It was produced by the same arrangements that produced the noise of the monks.
+
+One response, popular in recent decades, has been to read the records "against the grain": to look in the documents of the powerful for traces of those they ruled. A court that tried a servant for theft had to write down, among other things, what the servant said. A tax collector's complaint about villages that hide their grain tells us, behind his back, that villagers were organized enough to hide it. Some of the best history of our time has been written this way, and it has shown that the archive knows more than it meant to tell.
+
+I do not wish to take anything away from this work. But its success has encouraged a hope that seems to me misplaced, the hope that with enough ingenuity every silence can be made to speak. The servant's words in the court record are answers to questions she did not choose, set down by a man who may have tidied them, on what was probably the worst day of her life. To read them as her voice is to forget the courtroom. We may learn from them what a servant could say to a judge. What she said to her sister is another matter, and it is gone.
+
+The temptation at this point is to supply it. We know the period, we know the type, we know how it must have felt. Novelists do this openly and well. When historians do it, usually with a "perhaps" that shrinks from page to page, they are moved by generosity: having noticed that someone was silenced, they cannot bear to leave her so. Yet there is something high-handed in it. She was spoken for in life by masters and magistrates; now she is spoken for by us, and it is not clear that she would find the change as great as we do.
+
+There is, I think, another way to be generous, which is to describe the silence itself: to say who kept the records and why, what questions were asked and which were not, and where, precisely, our knowledge stops. This does not make for a satisfying story. It gives us the outline of a person and declines to color it in. But an honest outline has its own eloquence. It shows the reader that something was here, and that its absence has a cause.
+
+@ar-1 main-idea-and-purpose 3
+Which sentence best states the author's central recommendation to historians?
+- They should rely only on records written by the people being studied. | Such records often do not exist, which is the problem discussed.
+- They should use imagination to restore the voices of the silenced. | The author calls this "high-handed."
+* They should explain the causes and limits of silences instead of filling them.
+- They should stop reading records against the grain. | The author praises this work and warns only against expecting too much.
+> The last paragraph proposes "to describe the silence itself," including who kept the records and "where, precisely, our knowledge stops."
+
+@ar-2 argument-structure 3
+Why does the author contrast an archive with a crime scene?
+* To stress that archives result from deliberate choices
+- To suggest that historians should be trained as detectives | The comparison is introduced in order to be rejected.
+- To argue that most archives contain evidence of crimes | The passage makes no such claim.
+- To show that archives are less useful than physical evidence | Usefulness is not being compared.
+> "A crime scene is an accident... An archive is an arrangement from beginning to end." This claim supports the later argument that silences are produced.
+
+@ar-3 meaning-in-context 3
+In saying that a tax collector's complaint informs us "behind his back," the author means that the complaint:
+- was written in secret and hidden from his superiors. | The phrase concerns what the document reveals, not how it was kept.
+- was changed by villagers after he had written it. | Nothing suggests that the text was altered.
+- contains lies that historians have since exposed. | The complaint is taken as true.
+* reveals something that he did not intend to tell us.
+> He meant to complain about hidden grain. Without intending it, he also showed that the villagers could cooperate. The archive, the author adds, "knows more than it meant to tell."
+
+@ar-4 assumptions-and-implications 3
+What does the author imply about the servant's recorded words?
+- They are worthless as historical evidence. | The author says that they show "what a servant could say to a judge."
+* They show little of her private thoughts.
+- They were probably invented by the clerk. | The clerk "may have tidied them," which is much weaker.
+- They prove that she was not guilty of theft. | Guilt is not discussed.
+> The author's point is that the setting shaped the words. "To read them as her voice is to forget the courtroom."
+
+@ar-5 applying-to-new-contexts 4
+A museum has a portrait of a wealthy family with an unnamed servant in the background. Which label would the author prefer?
+- "The maid, perhaps called Anne, seems to dream of her home village." | This fills the silence with invention.
+- "A wealthy family at home, painted in the 1700s." | This leaves out the servant altogether.
+* "The servant's name, unlike the family's, was not recorded."
+- "The servant's face shows the suffering of her class." | This speaks for her on the basis of her type.
+> The author wants the outline of the missing person shown along with the reason for the gap. This label points out the silence and who produced it.
+
+@ar-6 integrating-new-information 4
+A historian finds letters written by a servant to her sister in the same period. How would the author most likely regard them?
+- As no more useful than the court records | The author treats private talk between sisters as exactly what the court records lack.
+- As proof that no silences in the archive are produced | One survival does not show that other silences have no cause.
+- As evidence that invented voices are usually accurate | One set of letters could not show this, and the author's objection is not only to error.
+* As valuable, while asking how and why they came to be kept
+> Such letters would supply what the author says is "gone." But the passage also insists that every record was kept by someone for some reason, and that this should be explained.
+
+%apology The grammar of apology
+"I'm sorry if anyone was offended" is a sentence that nobody has ever been pleased to receive. It has the words of an apology and none of the effect. Its defects have been listed often enough: the "if," which doubts that any harm occurred; the "anyone," which declines to look at the person harmed; the passive verb, from which the speaker has quietly walked away. It is tempting to conclude that a real apology is simply one with better grammar, in which these evasions have been corrected. Several books of advice now teach readers to do just that, with lists of steps.
+
+The steps are sensible. One should name what one did, accept responsibility, express regret, offer to make amends and promise not to do it again. An apology that omits any of them is likely to be a poor one. But it does not follow that an apology containing all of them is a good one, any more than a letter with a date, a greeting and a signature is a love letter. We have all heard the complete performance, delivered by a person who had plainly studied it, and come away feeling that we had been handled.
+
+What was missing? The usual answer is sincerity: the speaker did not mean it. I think that this is true but unhelpful, because it sends us looking in the wrong place. We cannot see into the speaker, and often the speaker cannot either. People who apologize are commonly in a state of some confusion, in which shame, irritation and a wish for dinner are all present. If we had to wait for a pure heart, few apologies would ever be accepted.
+
+A better answer looks not at what lies behind the apology but at what lies in front of it. An apology hands something over. Before it, the two of us had rival accounts of what happened, and I was defending mine. When I apologize, I stop. I give you the authority to say what I did, and I leave you free to do as you like with it: to forgive, to refuse, to be angry for another week. This is why an apology followed by "so can we please move on?" collapses at once. The speaker has handed over the keys and then asked for them back.
+
+This explains some things that sincerity does not. It explains why a grudging apology, dragged out of someone who still thinks that he was half right, can nevertheless be accepted and do its work; he gave way, and that was what was needed. It explains why an apology may be spoiled by too much feeling. The offender who weeps, who says that he is a monster and cannot forgive himself, is no doubt sincere. But he has made himself the subject of the conversation, and the injured person now finds that she has to comfort him.
+
+It explains, finally, why institutions find apology so difficult. It is often said that a corporation cannot apologize because it has no feelings to be sincere with. But that is not the obstacle. A corporation is perfectly able to give up its defense of its own account. It could open its files, accept the description given by those it injured and submit to their judgment of what is owed. Its lawyers will advise against this, and from their point of view they will be right. What they recognize, more clearly than the authors of books of advice, is that a real apology costs something, and that what it costs is control.
+
+@ap-1 main-idea-and-purpose 3
+The author's main claim about apology is that it depends chiefly on:
+- following a complete list of steps. | The author says that an apology with all the steps may still fail.
+- the sincerity of the speaker's feelings. | The author calls this answer "true but unhelpful."
+- the use of precise and active language. | Better grammar is described as tempting but not enough.
+* giving up control of the account.
+> The fourth paragraph says that an apology "hands something over," and the last sentence says that what it costs "is control."
+
+@ap-2 passage-structure 3
+How does the third paragraph contribute to the development of the argument about apology?
+- It offers the author's own solution to the problem. | The solution comes in the fourth paragraph.
+* It considers a common explanation and finds it inadequate.
+- It gives an example of an apology that succeeded. | No example is given in this paragraph.
+- It answers critics of the author's theory. | The theory has not yet been stated.
+> The paragraph takes up sincerity, "the usual answer," and explains why it "sends us looking in the wrong place." This clears the way for the better answer that follows.
+
+@ap-3 argument-structure 3
+The comparison with a love letter is meant to show that:
+* having all the parts is not enough.
+- apologies should be written and not spoken. | The comparison is about form and content, not about writing.
+- an apology should express affection. | The comparison is not about feelings of love.
+- letters are more sincere than speech. | No such claim is made.
+> A letter can have a date, greeting and signature without being a love letter. In the same way, an apology can have every step and still fail.
+
+@ap-4 evaluating-evidence 4
+How does the example of the weeping offender support the author's position?
+- It shows that apologies are usually insincere. | The offender is described as "no doubt sincere."
+- It shows that men and women apologize differently. | The pronouns are part of an illustration, not of a claim.
+- It shows that strong feeling is needed for an apology to succeed. | It shows that too much feeling can spoil one.
+* It shows that a sincere apology can fail.
+> If sincerity were what mattered, this apology should succeed. It fails because the offender keeps the attention on himself, so nothing has been handed over.
+
+@ap-5 applying-to-new-contexts 4
+Based on the passage, which apology would the author consider most successful?
+- "I feel terrible. I haven't slept, and I don't know how you can stand me." | This makes the speaker the subject.
+- "I broke your trust, I regret it, and I hope we can now put this behind us." | This asks for the keys back.
+* "I see parts of it differently, but you're right. Take your time."
+- "I'm sorry that the situation caused you distress." | This avoids saying who did what.
+> The author allows for a grudging apology from someone who "still thinks that he was half right," as long as he gives way. This one accepts the other's account and leaves the response open.
+
+@ap-6 integrating-new-information 4
+A hospital that admits its errors fully, opens its records and lets patients help decide on compensation finds that it is sued less often. This finding would most directly:
+- contradict the author's claim that institutions have no feelings. | The author says that this is not the obstacle and does not rely on it.
+* challenge the lawyers' view that such an apology is unwise.
+- show that the hospital's apologies are not real. | They match the author's description of a real apology.
+- support the view that apologies need sincerity. | The finding concerns giving up control, not feelings.
+> The author says that lawyers advise against giving up control and are right "from their point of view." If openness reduces lawsuits, that advice may be mistaken even on its own terms.
+
+%improv The myth of the unprepared
+Audiences love to be told that a solo was made up on the spot. Something in us leans forward at the word "improvised," as if we had been promised a glimpse of music being born. The popular image of the jazz musician has been built around this moment: eyes closed, untaught or at least unteachable, he opens his mouth or his horn, and out comes whatever he happens to feel.
+
+Musicians themselves have been trying to correct this picture for the better part of a century. They have pointed to the years of practice, the recordings slowed down and copied note by note, the hundreds of tunes learned in every key. One can lay two recordings of the same player side by side and find the same phrases turning up, sometimes in the same places. A certain kind of critic takes this discovery as a scandal. If the phrases were ready beforehand, then the claim to improvise was a kind of fraud, and what we heard was only composition in a hurry.
+
+Both the romantic and the critic make the same mistake. They suppose that to improvise is to start from nothing, and they differ only on whether it has ever been done. But no one starts from nothing. When you speak to a friend, you do not invent your words, and most of your phrases have served before. It would be odd to conclude that your conversation was recited. What is new is not the material but the fit: this phrase, now, in answer to that remark, to this person, who has just looked out of the window. A conversation is unprepared in the way that matters, although everything in it was prepared.
+
+So, too, with the solo. The drummer does something unexpected at the end of the eighth bar, and the pianist leaves a gap where a chord should be. The soloist who has only memorized will play what he was going to play. The soloist who has truly learned will hear the gap and use it. The practiced phrases are not what he plays instead of listening; they are what leave him free to listen, because his fingers no longer need his attention. Preparation is not the enemy of spontaneity but its price.
+
+This is worth saying because the myth is not harmless. It was attached, from early on, mainly to Black musicians, and it carried a compliment with a hook in it. To say that a man plays by pure instinct is to say that he does not know what he is doing. Reviewers who would never have described a violinist as a "natural" used the word freely of saxophonists who could have explained to them, had they asked, exactly what they had substituted for the expected harmony and why. The praise for feeling was, among other things, a way of not noticing the thought.
+
+It does harm to beginners also. Told that improvisation comes from within, they look within, find very little there, and conclude that they lack the gift. A teacher who says instead, "Learn these forty phrases, then forget that you learned them," sounds dull by comparison. But she is offering them the only door there is.
+
+I do not think that knowing all this need spoil anyone's evening. The romantic is right to lean forward; something is indeed being made in front of him that did not exist before and will not be repeated. He is wrong only about what it is made of. It is not made of nothing. It is made of ten thousand hours, spent precisely so that this minute could be answered.
+
+@im-1 main-idea-and-purpose 3
+Which statement best summarizes the author's view of improvisation?
+- It is composition that has been disguised as something else. | This is the view of the critic, whom the author rejects.
+- It is the free expression of feeling by untrained musicians. | This is the romantic image that the author corrects.
+* It is the use of prepared material in response to the moment.
+- It is a skill that cannot be taught to beginners. | The author describes how it can be taught.
+> The third and fourth paragraphs argue that what is new is "not the material but the fit." Preparation frees the player to listen and respond.
+
+@im-2 argument-structure 3
+According to the author, what mistake do the romantic and the critic share?
+* They both think that real improvisation would have to start from nothing.
+- They both think that jazz is inferior to classical music. | This is not said of either.
+- They both think that musicians hide the fact that they practice. | The musicians have tried to correct the picture.
+- They both think that no two solos are ever alike. | The critic points out that phrases are repeated.
+> "They suppose that to improvise is to start from nothing, and they differ only on whether it has ever been done."
+
+@im-3 meaning-in-context 3
+What does the author mean by calling the reviewers' praise "a compliment with a hook in it"?
+- The praise was meant to attract readers to the review. | The hook refers to a hidden harm to the musician.
+- The praise was given only to musicians who used memorable phrases. | This confuses the image with a term from songwriting.
+- The praise was often withdrawn in later reviews. | The passage does not say this.
+* The praise contained an insult about the musician's understanding.
+> To say that a man plays by instinct "is to say that he does not know what he is doing." The praise denied the thought behind the music.
+
+@im-4 evaluating-evidence 4
+The author compares improvisation with conversation. Which fact would most weaken this comparison?
+- People often repeat favorite phrases when they talk. | This agrees with the comparison.
+* Most soloists fix the order of their phrases in advance.
+- Some conversations are between people who do not know each other well. | How well people know each other does not affect the point.
+- Musicians often practice alone. | The author accepts that much of the preparation is done in advance.
+> The comparison depends on phrases being chosen in answer to what has just happened. If soloists kept to a fixed plan, their playing would be closer to reciting a speech.
+
+@im-5 applying-to-new-contexts 4
+Which example is most similar to the relationship that the author sees between preparation and spontaneity?
+- A tourist who reads aloud from a phrase book | This is recitation without any response to the listener.
+- A child who draws without having had any lessons | This matches the myth of the unprepared.
+* A chess player whose study helps her in a new position
+- An actor who delivers the same speech in the same way each night | This resembles the soloist who "has only memorized."
+> Knowledge that has become automatic leaves attention free for what is happening now. In the author's words, preparation is the "price" of spontaneity.
+
+@im-6 assumptions-and-implications 3
+The passage suggests that a beginner who is told to "play what you feel" is likely to:
+- become a better listener than one who learns phrases. | The author says that learned phrases make listening possible.
+- repeat the same phrases in every solo. | The beginner would have few phrases to repeat.
+- become more interested in the history of jazz. | The passage gives no reason to think this.
+* give up because of a mistaken belief about talent.
+> Beginners who look within "find very little there, and conclude that they lack the gift." The author sees this as harm done by the myth.
+
+%clocks Minding the time
+Before the railways, noon was a local matter. When the sun stood highest over a town, it was twelve o'clock there, and if the next town along the road was four minutes behind, nobody was troubled, because nobody could get there fast enough to notice. The standard time that replaced this patchwork is often presented as a triumph of reason over muddle. It would be more accurate to say that it was a triumph of timetables over the sun, and that the muddle had not been felt as one until there were trains to miss.
+
+The change that mattered more had come earlier, and more quietly. Historians have described how, in the first factory towns, employers struggled to teach a new kind of labor. The weaver at home had worked in bursts, long days toward the end of the week and idle ones at its beginning, and had judged his work by the piece. The factory wanted him from bell to bell. What it bought was not cloth but hours, and an hour, once bought, could be wasted, stolen or saved. Our ordinary speech still carries the marks of this purchase. We spend time, and are told not to squander it, as if each of us had been issued a sum at birth.
+
+It is usual to tell this as a story of loss, and there is loss in it. But the tellers sometimes forget what the workers did next. The first generation, it has been said, fought against the clock. The second fought about it. They formed committees for the ten-hour day; they demanded that the factory clock be visible, having learned that some masters slowed it in the afternoon; they struck for overtime at time and a half. They had accepted the terms of their employers and turned them into weapons. You cannot demand a shorter day until you agree that a day is a thing that can be measured.
+
+I mention this because we are now being told that the clock's reign is over. Work, we hear, has become flexible. The office is wherever one's telephone is, and what matters is not the hours but the result. This is offered to us as a liberation, and it has some of the charm of the weaver's cottage, down to the working at home. Those who offer it seldom mention that the weaver, paid by the piece, often worked through the night when prices fell.
+
+For the clock, whatever else it did, had two hands, and it struck at the end of the day as well as at the beginning. An hour that had been sold was plainly marked off from the hour that had not, and the worker who walked out of the gate at six was, until morning, nobody's employee. It was a hard bargain, but it had an edge, and one could stand on the other side of it. The message that arrives at ten at night, marked "no rush," has no edge. No one has ordered us to answer. We are simply free to, at any time, which turns out to mean at all times.
+
+It would be foolish to long for the factory bell. The generations that lived under it did not love it, and they had better reasons for their dislike than we have for our nostalgia. But they understood something that is worth recovering. They knew that time which is not counted does not therefore belong to you. More often, it belongs to whoever asks for it last.
+
+@cl-1 main-idea-and-purpose 3
+Which statement best expresses the main point of the passage about time?
+- Standard time was a triumph of reason over local confusion. | The author questions this way of telling the story.
+- Workers were happier before the introduction of factories. | The author notes that home weavers often worked through the night.
+- Employers have always used clocks to cheat their workers. | This is one detail about some masters.
+* Fixed hours gave workers a limit that flexible work lacks.
+> The passage moves from the arrival of the clock to workers' use of it and then to its decline. The closing lines warn that uncounted time tends to belong to others.
+
+@cl-2 passage-structure 4
+What is the role of the discussion of railways and noon in the first paragraph?
+- To present the main historical event that the passage will analyze | The author says that "the change that mattered more had come earlier."
+* To introduce the idea that measures of time serve particular interests
+- To show that people before the railways were careless about time | Nobody was troubled, because the differences had no effect.
+- To argue that solar time should be brought back | The author makes no such proposal.
+> Standard time is called a triumph "of timetables over the sun." This prepares the reader to see factory time as something made for a purpose.
+
+@cl-3 meaning-in-context 3
+When the author says that the workers' bargain "had an edge," the word "edge" refers to:
+* a clear boundary between work time and free time.
+- an advantage that employers have over their workers. | The author presents the edge as useful to workers.
+- a harsh or cutting quality. | The bargain is called hard, but the edge is something to stand on the other side of.
+- a sense of excitement or danger. | Nothing in the context suggests this.
+> The worker who left at six was "until morning, nobody's employee." One could stand "on the other side" of the edge, so it is a dividing line.
+
+@cl-4 assumptions-and-implications 4
+The statement "You cannot demand a shorter day until you agree that a day is a thing that can be measured" implies that:
+- workers were wrong to accept the measurement of time. | The author presents it as something that gave them power.
+- the length of the working day never changed. | The workers fought for a ten-hour day.
+* accepting an opponent's terms can be useful.
+- employers introduced clocks in order to shorten the day. | They introduced them in order to buy hours.
+> The workers "had accepted the terms of their employers and turned them into weapons." The idea of measured time was the basis for their demands.
+
+@cl-5 applying-to-new-contexts 4
+Which modern policy would the author most likely support?
+- A rule that lets employees choose where they work | This is the flexibility that the author views with suspicion.
+- A system that pays for finished projects instead of hours | This resembles the piece rates of the weaver.
+- A program that rewards employees for quick replies at any hour | This would remove the edge altogether.
+* A law that bars employers from sending messages after a set hour
+> The author values a visible end to the working day. Such a law would restore the edge that the ten o'clock message removes.
+
+@cl-6 integrating-new-information 4
+Suppose that a survey found that employees with flexible hours work fewer total hours and report more control over their evenings. This result would:
+- support the claim that the second generation fought about the clock. | The survey has no bearing on that history.
+* weaken the claim that uncounted time tends to belong to others.
+- support the comparison between flexible work and the weaver's cottage. | The author uses the comparison to suggest overwork.
+- weaken the claim that standard time was made for the railways. | The survey has no bearing on this claim.
+> The author argues that without fixed limits, work spreads to "all times." Shorter hours and more control would suggest the opposite.
+
+%ruins In praise of the unrestored
+There is a small abbey, not far from where I grew up, of which three walls and most of a window survive. Every few years someone proposes to rebuild it. The drawings are always handsome. The scholars have established the height of the vault and the color of the floor tiles, and there is no doubt that the thing could be done, and done accurately. And every few years the proposal fails, not because of its cost, which has more than once been offered in full, but because the people of the district, when it comes to the point, do not want it.
+
+Their reluctance is generally put down to sentiment. Ruins are picturesque; they look well on postcards; the ivy has its admirers. I think that this does the people an injustice. They are not confusing decay with beauty. They have understood, without quite being able to say so, that a rebuilt abbey would be a different kind of object from a ruined one, and that it would tell them less.
+
+Consider what a restoration shows. It shows a building at one moment, usually the moment of its greatest splendor, scrubbed of everything that came after. It is, in this respect, a very good illustration. A ruin shows a building and what happened to it. The missing roof is not merely an absence of roof; it is the lead stripped off to pay for a king's war. The odd notches in the south wall are where a farmer, two centuries later, set the beams of a cowshed. The visitor who learns to read such things is not looking at the Middle Ages through a cloudy window. She is looking at time, which is not a thing that one often gets to see.
+
+The advocates of rebuilding have a respectable answer. Most visitors, they say, do not learn to read such things. They see a heap of stones, take a photograph and leave. A reconstruction would at least give them something true to take home, in place of a vague impression of gloom. And what right have the few who can read a wall to keep the many from seeing an abbey?
+
+The point about the many deserves more respect than it usually gets from lovers of ruins, among whom a certain satisfaction at being few is not unknown. But the remedy does not fit the complaint. If people cannot read the wall, one might teach them: a sign, a guide, a drawing held up against the sky at the right spot so that the vault appears for a moment where it used to be. The drawing can be put away again. What it adds, it does not take from the stones. A reconstruction answers the question that visitors arrive with, "What did it look like?", and by answering so completely it sees to it that they will not think of another.
+
+I would not turn this into a rule. A bridge that people need should be mended, and a church still in use has every right to a new roof; those buildings have not finished their lives, and repair is part of living. There are cities, too, where a square destroyed in a single night was rebuilt stone for stone by those who remembered it, and it would take a cold heart to tell them that they should have kept the rubble for its honesty. They were not illustrating the past. They were refusing to let someone else have the last word on it.
+
+But the abbey has no such claim. Nobody alive has lost it. What is there now is not the remains of something that we ought to have; it is a thing in its own right, which took five hundred years to make, and which no one, however well funded, knows how to put back.
+
+@ru-1 main-idea-and-purpose 3
+The author's main reason for opposing the rebuilding of the abbey is that:
+- no one knows what the building originally looked like. | Scholars have established its details, and it could be done accurately.
+- the money would be better spent elsewhere. | The cost "has more than once been offered in full."
+* a ruin records a history that a reconstruction would erase.
+- the ruin is more beautiful than the original building. | The author says that people "are not confusing decay with beauty."
+> A restoration shows one moment, but a ruin shows "a building and what happened to it." The conclusion calls it "a thing in its own right."
+
+@ru-2 tone-and-attitude 3
+How does the author regard the argument that most visitors cannot "read" the ruin?
+* As a fair concern that calls for a different solution
+- As a foolish claim made by people who dislike history | The author calls the answer "respectable."
+- As a decisive reason to rebuild the abbey | The author says that "the remedy does not fit the complaint."
+- As a cover for the wish to make money | The author does not question the advocates' motives.
+> The point "deserves more respect than it usually gets." The author then proposes signs, guides and drawings, which help visitors without changing the stones.
+
+@ru-3 evaluating-evidence 3
+The notches in the south wall are mentioned as evidence that:
+- the abbey was badly built. | They were cut two centuries later by a farmer.
+- farmers are to blame for the ruin. | The author does not criticize the farmer.
+- the scholars made mistakes in their drawings. | The drawings concern the building as it originally was.
+* the ruin preserves traces of later uses.
+> The notches show where a cowshed stood. They support the claim that a ruin displays the passage of time and not a single period.
+
+@ru-4 argument-structure 4
+The author discusses the city square rebuilt after its destruction in order to:
+- give an example of a restoration that failed. | The author defends this restoration.
+* show when rebuilding is justified.
+- prove that accurate reconstruction is impossible. | It was rebuilt "stone for stone."
+- argue that rubble should be kept as a memorial. | The author says that it would take "a cold heart" to say so.
+> The square was rebuilt "by those who remembered it." The contrast comes in the next paragraph: "Nobody alive has lost" the abbey.
+
+@ru-5 applying-to-new-contexts 4
+Which project would the author be most likely to approve of?
+- Painting faded ancient statues with their original colors | This would cover what time has done to the object.
+- Removing later additions so that a castle looks as it did when new | This would erase later history.
+- Building a full-size copy of a temple on its original foundations | This is the kind of reconstruction that the author opposes.
+* Offering a viewer at a ruin that shows the lost building on a screen
+> The author favors aids like "a drawing held up against the sky," because "what it adds, it does not take from the stones." A screen works in the same way.
+
+@ru-6 integrating-new-information 4
+Which finding would most weaken the author's claim about the effect of a reconstruction on visitors?
+- Visitors to rebuilt sites spend more money than visitors to ruins. | Spending does not show what visitors think about.
+- Most visitors to ruins take at least one photograph. | The advocates of rebuilding have already said this.
+* Visitors to rebuilt sites ask more about later history.
+- Rebuilt sites cost more to maintain than ruins. | Cost is not part of the claim.
+> The author says that a reconstruction answers the first question so completely that visitors "will not think of another." If they in fact ask more questions, this claim would be in doubt.
+
+%expert The amateur's place
+In the eighteenth century a country clergyman with a good microscope could make a contribution to science before lunch. His descendants cannot. Knowledge has grown so large, and its instruments so costly, that the frontier has moved out of walking distance. This is generally accepted as the price of progress, and the amateur, where the word is used at all, has come to mean someone who does a thing badly.
+
+Lately, however, the amateur has been invited back. Thousands of volunteers count birds in their gardens, sort photographs of galaxies on their home computers and send in readings from rain gauges. The projects are described as "citizen science," and the descriptions are enthusiastic. Science, we are told, is being made democratic. The wall between expert and public is coming down.
+
+I count birds myself, and I would be sorry to stop. But I have begun to wonder about the wall. When I send in my numbers, I have not chosen the question. I do not know which other data mine will be set beside, or what would count as a surprise. I have been asked to look out of the window at eight in the morning and report what I see, and the instructions, quite rightly, tell me not to be clever. In this respect my position is less like that of the clergyman than like that of his gardener, who was also asked, from time to time, to bring in anything unusual.
+
+It may be answered that the work gets done, and this is true and important. No professor could afford to station observers in forty thousand gardens. Because of us, it is known that certain species are arriving earlier each spring, and no one could have known it otherwise. If the aim is knowledge, then we are useful, and it is no insult to be useful. My quarrel is not with the projects but with the word that has been draped over them. To collect data for a study designed by others is a service. It is not a share in government. We do not say that a census makes the population into demographers.
+
+There are cases that come nearer to deserving the word. In more than one town, residents who suspected their water have taken samples because the authorities would not, learned enough chemistry to argue about the results and forced a question onto the table that no expert had thought, or cared, to ask. They were not tidy. Their first samples were often badly taken, and professionals pointed this out with some satisfaction. But they had done the thing that the clergyman did and that I do not do. They had decided what was worth finding out.
+
+It is just here that institutions grow cautious, and one can see why. A public that supplies answers is a convenience. A public that supplies questions is a nuisance; its questions are awkward, badly phrased and frequently mistaken. Yet the history of medicine alone would furnish a long list of matters that were not studied because those who suffered from them were not among those who decided what to study. Expertise is good at finding what it looks for. It has no special gift for noticing where it is not looking.
+
+I shall go on counting my birds. I should only like it to be called by its name, and I should like the other thing, when it occurs, not to be mistaken for ignorance because it arrives without an invitation. If the wall is really to come down, it will not be because the public has been allowed to carry bricks.
+
+@ex-1 main-idea-and-purpose 3
+Which statement best expresses the author's central claim about citizen science?
+- Volunteers should stop taking part in projects that were designed by experts. | The author intends to continue counting birds.
+- Data collected by volunteers are usually unreliable. | The author says that the data have revealed important changes.
+- Amateurs in the past did better work than experts do now. | The author accepts that the frontier has moved out of reach.
+* Science is democratic when the public helps choose questions.
+> The author separates "a service" from "a share in government." The residents who tested their water come nearer to democracy because they "decided what was worth finding out."
+
+@ex-2 meaning-in-context 3
+The final image of the public being "allowed to carry bricks" refers to:
+- volunteers who oppose the work of experts. | Those who carry bricks are helping with work directed by others.
+* volunteers who only do assigned work.
+- residents who take their own water samples. | They act without an invitation, which is the opposite case.
+- experts who refuse to share their results. | The image is about the public.
+> Carrying bricks is labor on someone else's project. The author has described counting birds in the same way, as answering a question that others have chosen.
+
+@ex-3 argument-structure 3
+What is the author's purpose in mentioning a census?
+- To show that governments depend on volunteers | The comparison is not about how a census is staffed.
+- To argue that a census is a poor source of knowledge | The usefulness of the data is not questioned.
+* To show that supplying data does not make people researchers
+- To suggest that volunteers should be counted | This takes the example literally.
+> "We do not say that a census makes the population into demographers." By analogy, volunteers who send in counts are not thereby partners in directing science.
+
+@ex-4 tone-and-attitude 3
+The author's attitude toward the residents who tested their own water is best described as:
+* respectful, with an awareness of their faults.
+- scornful, because their samples were badly taken. | The scorn is that of the professionals, and the author does not share it.
+- enthusiastic, without any reservation. | The author notes that "they were not tidy."
+- uncertain whether they achieved anything. | They "forced a question onto the table."
+> The author admits that their methods were poor at first but gives them credit for doing what the clergyman did, which is choosing the question.
+
+@ex-5 applying-to-new-contexts 4
+Which project would best fit the author's idea of a more democratic science?
+- Patients wear a device that sends their heart rate to a research team. | The patients supply data for a study designed by others.
+- Players of a video game help to fold proteins chosen by a laboratory. | The laboratory chooses the problem.
+- Students repeat a famous experiment and compare their results with the original. | The question has already been asked and answered.
+* Patients with a rare disease help to decide which of its symptoms will be studied.
+> What matters to the author is a share in deciding what is worth finding out. In the other cases, the public does work that has been designed by others.
+
+@ex-6 integrating-new-information 4
+Which discovery would most strengthen the author's claim about expertise in the sixth paragraph?
+- Experts and volunteers count birds with equal accuracy. | This concerns the quality of data, not the choice of questions.
+* An illness was ignored until its sufferers demanded research.
+- Most questions suggested by the public have already been answered. | This would weaken the claim that experts overlook important questions.
+- Instruments for research have become less expensive. | Cost is not part of this claim.
+> The author says that expertise "has no special gift for noticing where it is not looking." An illness that was overlooked until patients spoke up is a clear example.

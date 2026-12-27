@@ -134,12 +134,23 @@ test('at the gate a wrong answer imposes a short wait; practice does not', () =>
 
 test('60 days of use: every question is reached, misses return, streak and totals are right', () => {
   const e = make([], 3), rand = seeded(9), missed = new Map(); let returned = 0;
-  for (let d = 0; d < 60; d++) for (let i = 0; i < 12; i++) {
+  for (let d = 0; d < 60; d++) for (let i = 0; i < 20; i++) {
     const day = new Date(T0); day.setDate(day.getDate() + d); const t = day.getTime() + i * 20 * MIN;
     const r = answer(e, t, rand() < 0.65), a = r.events[0]; if (missed.has(a.q)) returned++; if (!a.ok) missed.set(a.q, t);
   }
   const end = e.events.at(-1).t, s = e.summary(end);
-  assert.equal(s.total, 720); assert.equal(s.streak, 60); assert.equal(new Set(e.S.answers.map(a => a.q)).size, e.bank.questions.size); assert.ok(returned > 50);
+  assert.equal(s.total, 1200); assert.equal(s.streak, 60); assert.equal(new Set(e.S.answers.map(a => a.q)).size, e.bank.questions.size); assert.ok(returned > 50);
   for (const [d, sec] of Object.entries(e.S.earnedByDay)) assert.ok(sec <= 3600, d);
   assert.equal(dayKey(end), Object.keys(e.S.earnedByDay).sort().at(-1));
 });
+
+test('a passage stays until its questions are done; weak-topic practice gives only standalone questions on weak topics', () => {
+  const e = make([], 5), first = [...e.bank.questions.values()].find(q => q.p === 'altitude'); e.load([e.ev('show', T0, {q: first.id, ord: [0, 1, 2, 3], m: 'practice'})]); run(e, e.submit(0, 60, T0 + 1000));
+  const ids = []; for (let i = 1; i <= 5; i++) ids.push(answer(e, T0 + i * MIN, i % 2 === 0) && e.S.answers.at(-1).q);
+  assert.deepEqual(ids, [...e.bank.questions.values()].filter(q => q.p === 'altitude').slice(1).map(q => q.id)); assert.notEqual(e.bank.questions.get(run(e, e.next(T0 + 9 * MIN)).view.id).p, 'altitude');
+  const f = make([], 6); assert.ok(f.next(T0, {focus: true}).empty, 'nothing known yet');
+  f.priors = {'cp.physics.magnetism': {n: 30, acc: 0.4}, 'bb.biochemistry.lipids': {n: 30, acc: 0.68}, 'ps.psychology.stress': {n: 30, acc: 0.9}};
+  assert.deepEqual(f.weak(T0).map(t => t.name), ['Magnetism', 'Lipids']);
+  for (let i = 0; i < 9; i++) { answer(f, T0 + i * MIN, false, {focus: true}); const q = f.bank.questions.get(f.S.answers.at(-1).q); assert.ok(!q.p && ['cp.physics.magnetism', 'bb.biochemistry.lipids'].includes(q.t)); }
+});
+test('Roman-numeral choices are never reordered', () => { const e = make(), q = [...e.bank.questions.values()].find(q => q.keep === 2); assert.ok(q); for (let i = 0; i < 20; i++) { const b = new Bank(topics, [{schema: 1, id: 'one', questions: [q]}]); assert.deepEqual(new Engine(b, [], {rand: seeded(i)}).next(T0).view.show.ord, [0, 1, 2, 3]); } });

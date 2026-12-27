@@ -8,7 +8,7 @@ const srv = http.createServer((q, r) => { let f = path.join(root, decodeURICompo
 await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); const url = `http://127.0.0.1:${srv.address().port}/toll/`;
 const b = await chromium.launch(), ctx = await b.newContext({...devices['iPhone 15 Pro'], defaultBrowserType: undefined, reducedMotion: 'reduce'}), errors = [];
 const watch = p => { p.on('pageerror', e => errors.push(e.message)); p.on('console', m => m.type() === 'error' && errors.push(m.text())); return p; };
-const Q = new Map(packs[0].questions.map(q => [q.q, q])), shot = (p, n, full = true) => shots && p.screenshot({path: path.join(shots, n + '.png'), fullPage: full});
+const Q = new Map(packs.flatMap(k => k.questions).map(q => [q.q, q])), shot = (p, n, full = true) => shots && p.screenshot({path: path.join(shots, n + '.png'), fullPage: full});
 const pick = async (p, ok) => { const q = Q.get(await p.locator('legend.stem').innerText()), want = ok ? q.c[q.a] : q.c[(q.a + 1) % 4]; await p.locator('.opt', {has: p.getByText(want, {exact: true})}).click(); return q; };
 const mins = p => p.locator('.time').innerText().then(parseFloat);
 try {
@@ -21,7 +21,7 @@ try {
   await pick(p2, true); await p2.locator('#go').click(); await p2.waitForFunction(s => document.querySelector('legend.stem')?.innerText !== s, stem); assert.match(await p2.locator('.bar').innerText(), /^Done\s+5 min/, 'second tab earns nothing extra'); await p2.close();
   await p.getByRole('button', {name: 'Add note'}).click(); await p.getByLabel('Your note').fill('<img src=x onerror=alert(1)>'); await p.getByRole('button', {name: 'Save note'}).click(); await p.getByRole('button', {name: 'Edit note'}).waitFor();
   await p.getByRole('button', {name: 'Next question'}).click(); await pick(p, false); await p.locator('#go').click(); await p.getByRole('heading', {name: 'Not quite'}).waitFor(); await shot(p, 'wrong');
-  assert.equal(await p.locator('.opt small').count(), 4); assert.equal(await p.locator('.opt.good').count(), 1);
+  assert.ok(await p.locator('.opt small').count() >= 3); assert.equal(await p.locator('.opt.good').count(), 1);
   await p.getByRole('button', {name: 'Done'}).click(); await p.reload(); assert.equal(await mins(p), 5); assert.match(await p.locator('dl').innerText(), /50%/); await shot(p, 'home');
   // spend: the link carries the closing time; coming back shows the app as open; locking returns the time
   const sent = async () => { await p.waitForFunction(() => document.documentElement.dataset.link); return p.evaluate(() => { const d = document.documentElement.dataset, m = JSON.parse(new URL(d.link).searchParams.get('text')); delete d.link; return m; }); };
@@ -35,6 +35,16 @@ try {
   await p.goto(url + '?app=netflix'); await p.getByRole('button', {name: /^\d min$/}).click(); assert.equal((await sent()).open, 'nflx://'); await p.getByRole('button', {name: 'Lock now'}).click(); await p.getByRole('heading', {name: 'Open Netflix'}).waitFor(); await sent();
   await p.goto(url + '?app=snapchat'); await p.getByRole('button', {name: /^\d min$/}).click(); m = await sent(); assert.equal(m.open, 'snapchat://'); assert.ok(m.state.snapchat);
   await p.getByRole('button', {name: 'Lock now'}).click(); await p.getByRole('heading', {name: 'Open Snapchat'}).waitFor(); await sent(); await p.goto(url);
+  // passages: tables and figures draw, fit the screen, and stay on one passage; weak topics can be practised on their own
+  const c2 = await b.newContext({...devices['iPhone 15 Pro'], defaultBrowserType: undefined}), k = watch(await c2.newPage()); await k.goto(url);
+  const seed = list => k.evaluate(async list => { const s = await import('./store.js'); await s.append(list); }, list), T = Date.now() - 6e5;
+  await seed([{id: 'sh1', k: 'show', t: T, q: 'alt-1', ord: [0, 1, 2, 3], m: 'practice'}]); await k.reload(); await k.getByRole('button', {name: 'Continue question'}).click();
+  assert.match(await k.locator('.meta').innerText(), /Passage question 1 of 6/); assert.equal(await k.locator('.plot polyline').count(), 2); await shot(k, 'figure'); assert.ok(await k.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await pick(k, true); await k.locator('#go').click(); await k.getByRole('button', {name: 'Next question'}).click(); await k.getByText('Passage question 2 of 6').waitFor(); await pick(k, true); await k.locator('#go').click(); await k.getByRole('heading', {name: 'Correct', exact: true}).waitFor();
+  for (const [q, n] of [['slm-1', 'bars'], ['cha-1', 'table'], ['bond-b', 'roman'], ['tr-1', 'cars']]) { await seed([{id: 'sh-' + q, k: 'show', t: Date.now(), q, ord: [0, 1, 2, 3], m: 'practice'}]); await k.reload(); await k.getByRole('button', {name: 'Continue question'}).click(); await k.locator('legend.stem').waitFor(); await shot(k, n);
+    assert.ok(await k.evaluate(() => document.documentElement.scrollWidth <= innerWidth), q + ' is too wide'); await pick(k, true); await k.locator('#go').click(); await k.getByRole('heading', {name: 'Correct', exact: true}).waitFor(); }
+  await seed(Array.from({length: 6}, (_, i) => ({id: 'w' + i, k: 'ans', t: T + i, q: 'h' + i, topic: 'cp.physics.magnetism', ok: false, sec: 40, m: 'practice'}))); await k.goto(url); await k.getByRole('button', {name: 'Practice weak topics'}).waitFor(); assert.match(await k.locator('main').innerText(), /Weakest topics\s+Magnetism/); await shot(k, 'weak');
+  await k.getByRole('button', {name: 'Practice weak topics'}).click(); for (let i = 0; i < 2; i++) { assert.match(await k.locator('.meta').innerText(), /Magnetism\s+Standalone question/); await pick(k, true); await k.locator('#go').click(); await k.getByRole('button', {name: 'Next question'}).click(); await k.locator('legend.stem, h2').first().waitFor(); } await c2.close();
   await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(async () => (await caches.keys()).some(k => k.startsWith('toll-'))); await p.reload(); await ctx.setOffline(true);
   await p.goto(url + '?app=reddit'); await p.getByRole('button', {name: 'Answer a question'}).click(); await p.locator('legend.stem').waitFor(); assert.match(await p.locator('main').innerText(), /earn time for Reddit/);
   await pick(p, false); await p.locator('#go').click(); await p.getByRole('button', {name: 'Next question'}).click(); await p.getByText('Next question in').waitFor(); await p.locator('legend.stem').waitFor({timeout: 20000});
