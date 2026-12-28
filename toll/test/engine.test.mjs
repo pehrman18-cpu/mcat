@@ -65,7 +65,8 @@ test('app rates scale the ladder; daily cap and maximum balance hold', () => {
   assert.equal(answer(e, T0, true, {app: 'reddit'}).reward.s / 60, 10);
   const r = answer(e, T0 + MIN, true, {app: 'reddit'}).reward; assert.equal(r.s / 60, 15); assert.equal(r.limit, 'daily');
   assert.equal(answer(e, T0 + 2 * MIN, true).reward.s, 0);
-  const f = make(); for (let i = 0; i < 6; i++) answer(f, T0 + i * MIN, true); assert.equal(f.summary(T0 + 10 * MIN).balance / 60, 30);
+  const f = make(); for (let i = 0; i < 6; i++) answer(f, T0 + i * MIN, true); assert.equal(f.summary(T0 + 10 * MIN).balance / 60, 50);
+  const g = make(); setTo(g, {maxBalance: 30}); for (let i = 0; i < 6; i++) answer(g, T0 + i * MIN, true); assert.equal(g.summary(T0 + 10 * MIN).balance / 60, 30);
 });
 
 test('unlocking spends minutes, extends time left, and locking early gives back only what is unused', () => {
@@ -78,8 +79,15 @@ test('unlocking spends minutes, extends time left, and locking early gives back 
   put(e.unlock('instagram', 60, now + 4 * MIN)); put(e.lock('instagram', now + 4 * MIN + 30000)); assert.equal(balance(e.S, now + 5 * MIN), 300 + 7 * 60 - 30, 'an earlier, already locked unlock is not paid back again');
 });
 
-test('minutes lapse at midnight, and returned minutes keep the original expiry', () => {
-  const e = make(); answer(e, T0, true); const midnight = new Date(2026, 11, 29).getTime();
+test('unused minutes carry over, up to the maximum; old midnight minutes are kept only if still valid', () => {
+  const e = make(); for (let i = 0; i < 6; i++) answer(e, T0 + i * MIN, true); assert.equal(balance(e.S, T0 + DAY), 3000);
+  assert.equal(answer(e, T0 + DAY, true).reward.s, 300); assert.equal(answer(e, T0 + DAY + MIN, true).reward.s, 300); assert.equal(answer(e, T0 + DAY + 2 * MIN, true).reward.limit, 'balance'); assert.equal(balance(e.S, T0 + 9 * DAY), 3600);
+  const f = make(), old = (id, t, exp) => ({id, k: 'earn', t, s: 300, exp}), mid = new Date(2026, 11, 29).getTime(); f.load([old('x', T0 - DAY, new Date(2026, 11, 28).getTime()), old('y', T0, mid)]);
+  f.load([...f.events, ...f.keepOld(T0 + MIN)]); assert.equal(balance(f.S, mid + DAY), 300); assert.deepEqual(f.keepOld(T0 + 2 * MIN), []);
+});
+
+test('with midnight expiry on, minutes lapse and returned minutes keep the original expiry', () => {
+  const e = make(); setTo(e, {expiry: 'day'}); answer(e, T0, true); const midnight = new Date(2026, 11, 29).getTime();
   e.load([...e.events, ...e.unlock('instagram', 300, midnight - 2 * MIN)]); e.load([...e.events, ...e.lock('instagram', midnight - MIN)]);
   assert.equal(balance(e.S, midnight - 1), 240); assert.equal(balance(e.S, midnight), 0);
 });
@@ -137,6 +145,7 @@ test('60 days of use: every question is reached, misses return, streak and total
   for (let d = 0; d < 60; d++) for (let i = 0; i < 20; i++) {
     const day = new Date(T0); day.setDate(day.getDate() + d); const t = day.getTime() + i * 20 * MIN;
     const r = answer(e, t, rand() < 0.65), a = r.events[0]; if (missed.has(a.q)) returned++; if (!a.ok) missed.set(a.q, t);
+    if (balance(e.S, t + 2000)) e.load([...e.events, ...e.unlock('instagram', balance(e.S, t + 2000), t + 2000)]);
   }
   const end = e.events.at(-1).t, s = e.summary(end);
   assert.equal(s.total, 1200); assert.equal(s.streak, 60); assert.equal(new Set(e.S.answers.map(a => a.q)).size, e.bank.questions.size); assert.ok(returned > 50);

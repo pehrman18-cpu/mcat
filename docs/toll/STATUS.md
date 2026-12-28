@@ -10,9 +10,9 @@ Tested with automated tests and in desktop Chromium at iPhone size. **Not yet tr
 - 476 original questions on the tracker's topic IDs: 336 standalone; 83 on 16 study passages with tables and figures; 57 CARS (8 passages of 580 to 650 words, 3 short ones). Every science and psych/soc topic has at least 3
 - Exam format: passage sets of 4 to 6 (5 to 7 for the long CARS passages) stay together; new science questions are tagged with the AAMC skill they test
 - Weak-topic practice: standalone questions on the weakest topics, from answers here and from the tracker
-- Rewards: 5/15/25 ladder, per-app rates, daily cap, maximum balance, midnight expiry
+- Rewards: 5/15/25 ladder, per-app rates, daily cap of 60 minutes; unused minutes carry over, up to 60
 - Screens: basic home, question, explanation; flag, note, report an error
-- Spending minutes: unlock an app for a chosen time, add time, lock early and keep the rest
+- Spending minutes: unlock an app for a chosen time (Snapchat from 1 minute), add time, lock early and keep the rest
 - Ready-made shortcut files, signed on a Mac by `toll/install.sh`. Their logic passes in a stand-in for the Shortcuts app; the user reports the Instagram one works on their iPhone
 - Tracker connection, tested against the real `gcal-script.gs` in a simulated Google environment: daily results by topic go to the tracker; UWorld, AAMC and Anki results steer question choice here
 - Progress saved on the device; works offline; a question can't be swapped by leaving, or paid twice

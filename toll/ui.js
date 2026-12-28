@@ -27,7 +27,7 @@ function home() {
   const weak = E.weak(Date.now()), s = E.summary(Date.now()), st = E.S.settings, pct = s.today ? Math.round(100 * s.todayCorrect / s.today) : null;
   main.innerHTML = `<h1>Scroll Toll</h1>
   <p class="time">${mins(s.balance)}<small>min earned</small></p>
-  <p class="mute">${s.balance ? st.expiry === 'day' ? 'Use them today: they expire at midnight.' : 'Ready to use.' : 'Answer a question to earn time.'}</p>
+  <p class="mute">${s.balance ? st.expiry === 'day' ? 'Use them today: they expire at midnight.' : `Unused minutes carry over to the next day, up to ${st.maxBalance}.` : 'Answer a question to earn time.'}</p>
   <div class="goal" role="progressbar" aria-label="Daily question goal" aria-valuemin="0" aria-valuemax="${st.dailyGoal}" aria-valuenow="${Math.min(s.today, st.dailyGoal)}"><i style="width:${Math.min(100, 100 * s.today / st.dailyGoal)}%"></i></div>
   <p class="mute">${s.today} of ${qs(st.dailyGoal, 'question')} today</p>
   <dl><dt>Accuracy today</dt><dd>${pct == null ? '–' : pct + '%'}</dd><dt>Correct in a row</dt><dd>${s.run}</dd><dt>Study streak</dt><dd>${qs(s.streak, 'day')}</dd><dt>Ready to review</dt><dd>${s.due}</dd><dt>Answered in total</dt><dd>${s.total}</dd></dl>
@@ -53,7 +53,7 @@ let found = null, syncT; const syncSoon = () => { clearTimeout(syncT); syncT = s
 async function appScreen(k) {
   await refresh(); app = k; screen = 'app'; view = result = null;
   const a = E.S.settings.apps[k], now = Date.now(), u = E.until(k, now), left = mins(E.summary(now).balance); if (!a) return home();
-  const sizes = [...new Set([5, 10, 15, left].filter(m => m <= left && m > 0))].sort((x, y) => x - y);
+  const sizes = [...new Set([...(a.sizes || [5, 10, 15]), left].filter(m => m <= left && m > 0))].sort((x, y) => x - y);
   main.innerHTML = `${bar()}<h2 class="big">${u ? `${esc(a.name)} is open until ${at(u)}` : `Open ${esc(a.name)}`}</h2>
   ${u ? `<p class="mute">The clock keeps running if you leave ${esc(a.name)}. Lock it to keep unused minutes.</p><button class="btn" data-a="again">Go to ${esc(a.name)}</button><button class="btn alt" data-a="lock">Lock now</button>` : ''}
   ${left ? `<fieldset class="sizes"><legend>${u ? 'Add time' : 'How long?'}</legend>${sizes.map(m => `<button class="btn${u ? ' alt' : ''}" data-a="unlock" data-min="${m}">${m} min</button>`).join('')}</fieldset>` : u ? '' : '<p>You have no earned time.</p>'}
@@ -137,7 +137,7 @@ channel?.addEventListener('message', async () => { if (E && screen === 'home' &&
 try {
   await store.open();
   const packs = await Promise.all(PACKS.map(p => fetch(`packs/${p}.json`).then(r => { if (!r.ok) throw new Error('The questions could not be loaded.'); return r.json(); })));
-  E = new Engine(new Bank(buildTopics(window.OUTLINE), packs)); await refresh();
+  E = new Engine(new Bank(buildTopics(window.OUTLINE), packs)); await refresh(); await save(E.keepOld(Date.now())).catch(e => { if (e?.name !== 'ConstraintError') throw e; });
   E.priors = tracker.load()?.priors || {}; found = tracker.readLink(location.hash);
   if (location.hash.startsWith('#connect')) history.replaceState(null, '', location.pathname); // keep the phrase out of the address bar and history
   addEventListener('hashchange', () => { if (location.hash.startsWith('#connect')) location.reload(); });
