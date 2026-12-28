@@ -4,6 +4,7 @@
 //   ans   {show, q, pick, ok, sec}    it was answered (id is derived from the show id, so it can only be stored once)
 //   earn  {ans, s, exp}               seconds credited; exp = when they lapse (null = never)
 //   spend {s, app, until} / refund {spend, s, app}   an app was unlocked until that time / locked early, unused time given back
+//   keep {}                          minutes that had not lapsed by then no longer lapse
 //   flag {q, on} / note {q, text} / report {q, on, text} / set {v}
 
 export const DAY = 864e5, MIN = 6e4;
@@ -11,14 +12,14 @@ export const LETTERS = ['A', 'B', 'C', 'D'];
 
 export const DEFAULTS = {
   ladder: [5, 15, 25],          // total minutes for a run of 1, 2, 3 correct; then the run restarts
-  dailyCap: 60, maxBalance: 30, // minutes; 0 = no limit on the daily cap
-  expiry: 'day',                // 'day' (midnight), 'never', or minutes as a number
+  dailyCap: 60, maxBalance: 60, // minutes; 0 = no limit on the daily cap
+  expiry: 'never',              // 'day' (midnight), 'never' (carries over, up to maxBalance), or minutes as a number
   wrongDelay: 15,               // seconds to read the explanation before the next question
   minDiff: 1, maxDiff: 5,
   cars: true, offSubjects: [],  // subject ids switched off, e.g. 'cp.physics'
   mix: {weak: 40, due: 30, fresh: 20, mastered: 10},
   dailyGoal: 20, weeklyGoal: 120, timer: false,
-  apps: {instagram: {name: 'Instagram', per: 5, url: 'instagram://'}, tiktok: {name: 'TikTok', per: 5, url: 'tiktok://'}, snapchat: {name: 'Snapchat', per: 5, url: 'snapchat://'},
+  apps: {instagram: {name: 'Instagram', per: 5, url: 'instagram://'}, tiktok: {name: 'TikTok', per: 5, url: 'tiktok://'}, snapchat: {name: 'Snapchat', per: 5, url: 'snapchat://', sizes: [1, 2, 5, 10]},
     reddit: {name: 'Reddit', per: 10, url: 'reddit://'}, youtube: {name: 'YouTube', per: 10, url: 'youtube://'},
     // Web links are used where no app link is published. If one opens the website instead, the app itself is still unlocked.
     netflix: {name: 'Netflix', per: 10, url: 'nflx://', stream: true}, hulu: {name: 'Hulu', per: 10, url: 'hulu://', stream: true},
@@ -123,6 +124,7 @@ export function replay(events) {
       S.reviews.set(e.q, schedule(S.reviews.get(e.q), e.ok, e.sec > (e.p ? 240 : 120), e.t));
     }
     else if (e.k === 'earn') { S.lots.push({left: e.s, exp: e.exp, id: e.id}); const d = dayKey(e.t); S.earnedByDay[d] = (S.earnedByDay[d] || 0) + e.s; }
+    else if (e.k === 'keep') { for (const l of S.lots) if (l.exp > e.t) l.exp = null; }
     else if (e.k === 'spend') {
       let need = e.s; const used = [];
       for (const l of live(S.lots, e.t)) { const x = Math.min(l.left, need); if (x > 0) { l.left -= x; need -= x; used.push([l, x]); } }
@@ -256,6 +258,8 @@ export class Engine {
     const e = this.ev('show', now, {q: pick.q.id, ord, m: mode, app, why: pick.why});
     return {view: this.view(e), events: [e]};
   }
+  // Minutes earned under the old midnight rule carry over too, but only those still valid. The fixed id makes it happen once.
+  keepOld(now) { return this.S.settings.expiry === 'never' && !this.events.some(e => e.k === 'keep') && this.S.lots.some(l => l.exp > now) ? [{id: 'keep-1', k: 'keep', t: now}] : []; }
   waitMs(now) { const a = this.S.answers.at(-1); return a && !a.ok && a.m === 'gate' ? Math.max(0, a.t + this.S.settings.wrongDelay * 1000 - now) : 0; }
   view(show) {
     const q = this.bank.questions.get(show.q), t = this.bank.topics.get(q.t);
