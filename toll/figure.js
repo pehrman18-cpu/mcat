@@ -11,7 +11,7 @@ export function figureHTML(f) {
   } else {
     const w = (W - L - R) / f.cats.length, s = f.series[0];
     f.cats.forEach((c, i) => { const m = L + w * (i + .5), v = s.v[i], e = s.err?.[i], b = Math.min(48, w * .5), t = y(v), z = y(lo);
-      out.push(`<path class="bar" d="M${m - b / 2} ${z}V${t + 4}q0 -4 4 -4H${m + b / 2 - 4}q4 0 4 4V${z}Z"/><text x="${m}" y="${H - B + 16}" text-anchor="middle">${esc(c)}</text>`);
+      out.push(`<path class="column" d="M${m - b / 2} ${z}V${t + 4}q0 -4 4 -4H${m + b / 2 - 4}q4 0 4 4V${z}Z"/><text x="${m}" y="${H - B + 16}" text-anchor="middle">${esc(c)}</text>`);
       if (e) out.push(`<path class="err" d="M${m} ${y(v + e)}V${y(v - e)}M${m - 6} ${y(v + e)}h12M${m - 6} ${y(v - e)}h12"/>`); });
   }
   const data = f.series.map(s => `${s.name}: ${s.v.map((v, i) => `${(f.xs || f.cats)[i]}, ${v}`).join('; ')}`).join('. ');

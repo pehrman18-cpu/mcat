@@ -34,6 +34,9 @@ fieldset{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}legend{pa
 .setup li{margin-bottom:10px}.setup ol{padding-left:22px}.say{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0 0;overflow-wrap:anywhere}.setup h2{margin-top:28px}summary{min-height:44px;padding:10px 0;color:var(--acc);font-weight:600;cursor:pointer}
 
 .stem{white-space:pre-line}
+input[type=text]{width:100%;min-height:52px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit}
+.file{position:relative;text-align:center;cursor:pointer}.file input{position:absolute;inset:0;opacity:0;width:100%}.file:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.opt span small{margin-top:2px}
 dt small{display:block;color:var(--mute)}
 .scroll{overflow-x:auto;margin:16px 0}
 .passage table{border-collapse:collapse;font:15px/1.35 system-ui,-apple-system,sans-serif;width:100%}
@@ -48,4 +51,4 @@ figcaption{font-weight:600}
 .grid{stroke:var(--line);stroke-width:.6}.axis{stroke:var(--mute)}
 .s0,.s1{fill:none;stroke-width:2;stroke:#5b8def}.s1{stroke:#c98500;stroke-dasharray:6 4}
 .m0,.m1{fill:#5b8def;stroke:var(--bg);stroke-width:1.5}.m1{fill:#c98500}
-.bar{fill:#5b8def}.err{fill:none;stroke:var(--ink);stroke-width:1.5}
+.column{fill:#5b8def}.err{fill:none;stroke:var(--ink);stroke-width:1.5}
