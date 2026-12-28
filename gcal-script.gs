@@ -1,10 +1,11 @@
-// MCAT Mastery Tracker: Google Calendar feed for the Planner + sync between your devices. (script v4)
+// MCAT Mastery Tracker: Google Calendar feed for the Planner + sync between your devices. (script v5)
 // 1) script.google.com > New project > replace everything with this file.
 // 2) Set KEY to the same secret phrase you enter in the app (Planner > Google Calendar).
 // 3) Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Copy the /exec URL into the app.
 // Updating from v1 or v2: paste over the old code (keep your KEY), Save, then Deploy > Manage deployments > pencil > Version: New version > Deploy. The URL stays the same.
 // Sync data is stored in this script's own properties (not your Drive): only the latest value of each item, so storage stays small.
 // Deletions are remembered for 60 days. v2 history is converted automatically on first use.
+// v5 also keeps a copy of the Anki deck you choose in the add-on (question_decks), for Scroll Toll. It is stored apart from the sync data.
 // ?action=widget (no phrase) gives only your study streak and today's counts, for the Claude iPhone widget.
 // It only shares event titles, times, colors and calendar names, and only with someone who has both the URL and the KEY.
 const KEY = 'PUT-YOUR-SECRET-PHRASE-HERE';
@@ -14,7 +15,8 @@ function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.action === 'widget') return out(widgetSummary());
   if (KEY.indexOf('PUT-YOUR') === 0 || p.key !== KEY) return out({error: 'Wrong secret phrase'});
-  if (p.action === 'ping') return out({v: 4});
+  if (p.action === 'ping') return out({v: 5});
+  if (p.action === 'cards') return out(getCards(p.h || ''));
   if (p.action === 'pull') return out(pull(p.dev || '', Number(p.since) || 0));
   const tz = Session.getScriptTimeZone();
   const start = Utilities.parseDate(p.start, tz, 'yyyy-MM-dd');
@@ -45,6 +47,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
+    if (body.cards) return out(putCards(body.cards));
     const props = PropertiesService.getScriptProperties();
     migrate(props);
     const ts = Math.max(Date.now(), Number(props.getProperty('meta:last') || 0) + 1), dev = body.dev || '', upd = {};
@@ -61,6 +64,27 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// The deck is one compressed text, cut into pieces that fit the size limit of a property.
+function putCards(c) {
+  const z = String(c.z || ''), h = String(c.h || ''), n = Math.ceil(z.length / 8000), up = PropertiesService.getUserProperties();
+  if (!h || !z || z.length > 450000) return {error: 'The deck is too large to store.'};
+  const old = JSON.parse(up.getProperty('cards') || '{"n":0}'), set = {cards: JSON.stringify({h: h, n: n})};
+  for (let i = 0; i < n; i++) set['cards_' + i] = z.slice(i * 8000, (i + 1) * 8000);
+  for (let i = n; i < old.n; i++) up.deleteProperty('cards_' + i);
+  up.setProperties(set);
+  return {ok: true, cards: h};
+}
+function getCards(have) {
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const all = PropertiesService.getUserProperties().getProperties();
+    if (!all.cards) return {h: ''};
+    const m = JSON.parse(all.cards); if (m.h === have) return {h: m.h};
+    let z = ''; for (let i = 0; i < m.n; i++) z += all['cards_' + i] || '';
+    return {h: m.h, z: z};
+  } finally { lock.releaseLock(); }
 }
 
 // Returns everything changed after `since` that another device wrote, in the same shape v2 clients expect.

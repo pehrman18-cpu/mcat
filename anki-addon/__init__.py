@@ -1,9 +1,10 @@
 """MCAT Tracker Live Sync: sends your Anki progress for the decks you choose to your MCAT Mastery Tracker,
 through the same Google Apps Script the tracker already uses: daily counts (reviews, Again, new cards),
-per-topic stats (cards, mature, retention) and deck totals. No card text leaves Anki.
+per-topic stats (cards, mature, retention) and deck totals. The text of the decks in question_decks is sent too,
+to the same script only, so Scroll Toll can ask about them. No other card text leaves Anki.
 Topic assignments come from _mcat_tracker_map.json, which the tracker writes into Anki's media folder
 whenever it syncs with Anki on your computer."""
-import json, os, threading, time, urllib.request
+import base64, gzip, hashlib, html, json, os, re, threading, time, urllib.request
 from datetime import datetime
 
 from aqt import mw, gui_hooks
@@ -149,6 +150,81 @@ def _trim_sent():
         _last_sent.pop(k, None)
 
 
+_KEEP_TAG = re.compile(r"AAMC|UWorld_Books|MileDown|KhanAcademy|Kaplan")
+
+
+def _plain(s, limit=None):
+    """Card HTML as plain text. Pictures become [IMG]."""
+    s = re.sub(r"<img[^>]*>", " [IMG] ", s)
+    s = re.sub(r"(?s)<(style|script).*?</\1>", " ", s)
+    s = re.sub(r"<(sub|sup|b|i|u|em|strong|span|font|a)\b[^>]*>|</(sub|sup|b|i|u|em|strong|span|font|a)>", "", s)
+    s = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+    return s if limit is None or len(s) <= limit else s[:limit].rsplit(" ", 1)[0] + "…"
+
+
+def deck_cards(db, dids):
+    """Every note with a card in these decks: [note id, text with {{c1::blanks}}, extra text, tags]."""
+    ds = ",".join(str(int(i)) for i in dids)
+    out = []
+    for nid, flds, tags in db.all(f"select id, flds, tags from notes where id in "
+                                  f"(select nid from cards where did in ({ds}) or odid in ({ds})) order by id"):
+        f = flds.split("\x1f")
+        text, extra = _plain(f[0]), _plain(f[1] if len(f) > 1 else "", 600)
+        if "{{c" not in text and extra:      # an ordinary front and back card
+            text, extra = f"{text} {{{{c1::{_plain(f[1], 200)}}}}}", ""
+        out.append([nid, text, extra.replace("[IMG]", "").strip(), [t for t in tags.split() if _KEEP_TAG.search(t)]])
+    return out
+
+
+def pack_cards(cards):
+    raw = json.dumps({"cards": cards}, ensure_ascii=False, separators=(",", ":")).encode()
+    return {"h": hashlib.sha256(raw).hexdigest()[:16], "z": base64.b64encode(gzip.compress(raw, 9, mtime=0)).decode()}
+
+
+_cards_mod = None      # collection state at the last look, so an unchanged collection costs nothing
+_cards_busy = False
+
+
+def push_cards():
+    global _cards_mod, _cards_busy
+    c = _cfg()
+    url, key, names = (c.get("web_app_url") or "").strip(), (c.get("secret_phrase") or "").strip(), c.get("question_decks") or []
+    if not url or not key or not names or not mw.col or _cards_busy or _cards_mod == mw.col.mod:
+        return
+    dids = _deck_ids(mw.col, names)
+    if not dids:      # deck renamed or not there: keep the copy that was sent before
+        return
+    mod, p = mw.col.mod, pack_cards(deck_cards(mw.col.db, dids))
+    if _last_sent.get("cards") == p["h"]:
+        _cards_mod = mod
+        return
+    if len(p["z"]) > 450000:
+        print("MCAT Tracker Live Sync: the question deck is too large to send")
+        _cards_mod = mod
+        return
+    _cards_busy = True
+
+    def send():
+        global _cards_mod, _cards_busy
+        try:
+            req = urllib.request.Request(url, data=json.dumps({"key": key, "cards": p}).encode(),
+                                         headers={"Content-Type": "text/plain;charset=utf-8"})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                resp = json.loads(r.read().decode() or "{}")
+            if resp.get("cards") != p["h"]:      # script versions before 5 answer ok without storing anything
+                raise RuntimeError(resp.get("error") or "the Google script needs version 5")
+            with _lock:
+                _last_sent["cards"] = p["h"]
+            _save_sent()
+            _cards_mod = mod
+        except Exception as e:      # tried again at the next look
+            print("MCAT Tracker Live Sync:", e)
+        finally:
+            _cards_busy = False
+
+    threading.Thread(target=send, daemon=True).start()
+
+
 def push(days=2, force=False, topics=False):
     c = _cfg()
     url, key, decks = (c.get("web_app_url") or "").strip(), (c.get("secret_phrase") or "").strip(), c.get("decks") or []
@@ -207,7 +283,20 @@ def _state_changed(new_state, old_state):
         push(topics=True)
 
 
+def _start_cards():
+    global _cards_timer, _cards_mod
+    _cards_mod = None      # another profile may have been opened
+    push_cards()
+    if _cards_timer is None:
+        _cards_timer = QTimer(mw)
+        _cards_timer.timeout.connect(push_cards)
+        _cards_timer.start(3 * 60 * 1000)      # other add-ons can fill the deck at any time
+
+
+_cards_timer = None
 gui_hooks.reviewer_did_answer_card.append(lambda *a: _debounced())
 gui_hooks.state_did_change.append(_state_changed)
 gui_hooks.sync_did_finish.append(lambda: push(days=7, topics=True))   # picks up reviews done on your phone
 gui_hooks.profile_did_open.append(lambda: QTimer.singleShot(5000, lambda: push(days=7, topics=True)))
+gui_hooks.sync_did_finish.append(push_cards)
+gui_hooks.profile_did_open.append(lambda: QTimer.singleShot(8000, _start_cards))

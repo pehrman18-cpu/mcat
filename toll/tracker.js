@@ -1,16 +1,17 @@
 // Shares results with the MCAT Mastery Tracker through the user's own Google script (the tracker's existing sync).
 // Sends one short text per day:  "x:<date>:<device>" = "code n c r|code n c r"
 //   code = topic, n and c = first tries and how many were correct, r = repeat tries.
+// Fill-in-the-blank cards are left out: they test recall, not exam questions.
 // Only first tries count toward mastery, because spaced repetition would otherwise inflate it.
 // The script has limited storage shared with the tracker, which is why this is so compact.
-import {dayKey} from './engine.js';
+import {dayKey} from './engine.js'; import {unpack} from './deck.js';
 const KEY = 'scroll-toll-sync', HOURS = 36e5;
 
 export function topicCode(id) { let h = 2166136261; for (let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619); return (h >>> 0).toString(36).slice(-5); }
 export function dayItems(S, dev) {
   const seen = new Set(), days = {};
   for (const a of S.answers) {
-    const first = !seen.has(a.q); seen.add(a.q); if (S.reports.has(a.q)) continue;
+    if (a.card) continue; const first = !seen.has(a.q); seen.add(a.q); if (S.reports.has(a.q)) continue;
     const d = days[dayKey(a.t)] ||= {}, x = d[topicCode(a.topic)] ||= [0, 0, 0];
     if (first) { x[0]++; if (a.ok) x[1]++; } else x[2]++;
   }
@@ -36,7 +37,8 @@ export const disconnect = () => localStorage.removeItem(KEY);
 export const connect = ({url, key}) => { const old = load(); keep({url, key, dev: old?.dev || 'st' + Math.random().toString(36).slice(2, 8), sent: {}, priors: old?.priors || {}, pulled: 0}); };
 
 let busy = false;
-export async function sync(E, {force = false} = {}) {
+// deck = {h, save(cards, h)}: fetches the Anki deck that the add-on stored in the script, if it changed.
+export async function sync(E, {force = false, deck = null} = {}) {
   let c = load(); if (!c || busy) return c; busy = true;
   const call = async (q, body) => {
     const r = await fetch(c.url + q, body ? {method: 'POST', body: JSON.stringify({key: c.key, dev: c.dev, ...body})} : {}), t = await r.text();
@@ -49,6 +51,11 @@ export async function sync(E, {force = false} = {}) {
     if (force || Date.now() - c.pulled > 6 * HOURS) {
       const j = await call(`?key=${encodeURIComponent(c.key)}&action=pull&dev=${encodeURIComponent(c.dev)}&since=0`);
       c.priors = priorsFrom(Object.assign({}, ...(j.batches || []).map(b => b.set || {})), E.bank.topics); c.pulled = Date.now();
+    }
+    if (deck && (force || Date.now() - (c.deckAt || 0) > HOURS / 2)) {
+      const q = a => call(`?key=${encodeURIComponent(c.key)}&action=${a}`); c.script = (await q('ping')).v || 0;
+      if (c.script >= 5) { const j = await q('cards&h=' + encodeURIComponent(deck.h || '')); c.deckSeen = !!j.h; if (j.z) await deck.save(await unpack(j.z), j.h); }
+      c.deckAt = Date.now();
     }
     c.err = ''; c.at = Date.now();
   } catch (e) { c.err = e instanceof TypeError ? 'Offline. It will try again later.' : e.message; }

@@ -1,11 +1,12 @@
 // Runs the tracker and Scroll Toll in separate browser profiles (like a home-screen app and Safari) against the real gcal-script.gs.
-import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import {createRequire} from 'node:module'; import assert from 'node:assert/strict'; import {packs, read} from './load.mjs';
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import {createRequire} from 'node:module'; import assert from 'node:assert/strict'; import {gzipSync} from 'node:zlib'; import {packs, read} from './load.mjs';
 const {chromium, devices} = createRequire(import.meta.url)('playwright'), root = path.resolve(import.meta.dirname, '../..'), shots = process.argv[2], Q = new Map(packs.flatMap(k => k.questions).map(q => [q.q, q]));
 const type = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json'};
 const srv = http.createServer((q, r) => { let f = path.join(root, new URL(q.url, 'http://x').pathname); if (f.endsWith('/')) f += 'index.html'; if (!fs.existsSync(f)) return r.writeHead(404).end(); r.writeHead(200, {'content-type': type[path.extname(f)] || 'application/octet-stream'}).end(fs.readFileSync(f)); });
 await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); const base = `http://127.0.0.1:${srv.address().port}/`, U = 'https://script.google.com/macros/s/TEST/exec', K = 'krebs-atp-1';
 const store = {}, props = {getProperties: () => ({...store}), getProperty: k => store[k] ?? null, setProperties: o => Object.assign(store, o), deleteProperty: k => delete store[k]};
-const gs = vm.createContext({PropertiesService: {getScriptProperties: () => props}, LockService: {getScriptLock: () => ({waitLock() {}, releaseLock() {}})}, ContentService: {createTextOutput: t => ({setMimeType: () => t}), MimeType: {}}, Session: {getScriptTimeZone: () => 'UTC'}, Utilities: {parseDate: s => new Date(s), formatDate: d => d.toISOString().slice(0, 10)}, CalendarApp: {getAllCalendars: () => []}, console, Date, Math, JSON});
+const mine = {}, userProps = {getProperties: () => ({...mine}), getProperty: k => mine[k] ?? null, setProperties: o => { for (const v of Object.values(o)) assert.ok(v.length <= 9000); Object.assign(mine, o); }, deleteProperty: k => delete mine[k]};
+const gs = vm.createContext({PropertiesService: {getScriptProperties: () => props, getUserProperties: () => userProps}, LockService: {getScriptLock: () => ({waitLock() {}, releaseLock() {}})}, ContentService: {createTextOutput: t => ({setMimeType: () => t}), MimeType: {}}, Session: {getScriptTimeZone: () => 'UTC'}, Utilities: {parseDate: s => new Date(s), formatDate: d => d.toISOString().slice(0, 10)}, CalendarApp: {getAllCalendars: () => []}, console, Date, Math, JSON});
 vm.runInContext(read('gcal-script.gs').replace('PUT-YOUR-SECRET-PHRASE-HERE', K), gs);
 const b = await chromium.launch(), errors = [], today = new Date().toLocaleDateString('en-CA'), weak = 'cp.physics.fluids';
 async function profile() {
@@ -38,6 +39,13 @@ try {
   await t1.evaluate(t => window.MCAT.stats(t), q1.t); for (const v of ['dashboard', 'content', 'practice', 'analytics', 'planner']) { await t1.goto(base + '#' + v); assert.ok(!/NaN|undefined/.test(await t1.locator('#v-' + v).innerText()), v); }
   await t1.reload(); await t1.waitForFunction(() => window.MCAT?.S.records.length); assert.equal((await toll(t1)).length, got.length, 'kept after reload');
   const late = await tracker([], {dev: 'old', since: Date.now() + 1e6, sig: {}}); assert.equal((await toll(late)).reduce((a, r) => a + r.n, 0), 2, 'a device that had skipped them catches up');
+  // the Anki deck: sent by the add-on, stored apart from the sync data, picked up by Scroll Toll
+  const big = Array.from({length: 400}, (_, i) => [i + 1, `Invented fact number ${i} ${Math.random().toString(36).repeat(3)} is about {{c1::mitochondria}} here.`, '', ['2A-Cells_Organelles']]);
+  const post = (cards, h) => JSON.parse(gs.doPost({postData: {contents: JSON.stringify({key: K, cards: {h, z: gzipSync(JSON.stringify({cards})).toString('base64')}})}})), before = Object.keys(store).length;
+  assert.equal(post(big, 'h1').cards, 'h1'); assert.ok(+JSON.parse(mine.cards).n > 1); assert.equal(Object.keys(store).length, before); assert.match(gs.doGet({parameter: {action: 'cards', key: 'bad'}}), /Wrong secret/);
+  await s.getByRole('button', {name: 'Done'}).click(); await s.getByRole('button', {name: 'Questions: all topics'}).click(); await s.getByRole('button', {name: 'Sync now'}).click(); await s.getByText('400 cards from Anki').waitFor();
+  post(big.slice(0, 3), 'h2'); assert.equal(Object.keys(mine).length, 2, 'old pieces removed'); await s.getByRole('button', {name: 'Sync now'}).click(); await s.getByText('3 cards from Anki').waitFor(); assert.ok(await s.getByRole('radio', {name: /My UWorld deck/}).isChecked());
+  await s.getByRole('button', {name: 'Done'}).click(); await s.getByRole('button', {name: 'Questions: my UWorld deck'}).waitFor(); await s.reload(); await s.getByRole('button', {name: 'Questions: my UWorld deck'}).waitFor();
   // CARS answers must not count as Jack Westin passages, and repeats alone must not break any page
   const code = await import('../tracker.js').then(m => m.topicCode), put = (d, v) => { store['k:x:' + d + ':z'] = JSON.stringify({v, ts: Date.now() + 2e6, dev: 'z'}); };
   put(today, `${code('cars.foundations-of-comprehension.main-idea-and-purpose')} 6 4 1`); put('2026-01-05', `${code(weak)} 0 0 3`); await late.evaluate(() => window.MCAT.syncNow(true));

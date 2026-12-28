@@ -18,6 +18,7 @@ export const DEFAULTS = {
   minDiff: 1, maxDiff: 5,
   cars: true, offSubjects: [],  // subject ids switched off, e.g. 'cp.physics'
   mix: {weak: 40, due: 30, fresh: 20, mastered: 10},
+  source: 'all',                // 'deck' = the user's own Anki deck first, other questions on its topics when none are due
   dailyGoal: 20, weeklyGoal: 120, timer: false,
   apps: {instagram: {name: 'Instagram', per: 5, url: 'instagram://'}, tiktok: {name: 'TikTok', per: 5, url: 'tiktok://'}, snapchat: {name: 'Snapchat', per: 5, url: 'snapchat://', sizes: [1, 2, 5, 10]},
     reddit: {name: 'Reddit', per: 10, url: 'reddit://'}, youtube: {name: 'YouTube', per: 10, url: 'youtube://'},
@@ -36,7 +37,7 @@ export function buildTopics(outline) {
     const sid = s.id + '.' + slug(subject);
     for (const line of text.trim().split('\n')) {
       const name = line.slice(0, line.indexOf(':')).trim();
-      out.set(sid + '.' + slug(name), {id: sid + '.' + slug(name), name, subject, sid, section: s.id, sectionName: s.short});
+      out.set(sid + '.' + slug(name), {id: sid + '.' + slug(name), name, about: line.slice(line.indexOf(':') + 1), subject, sid, section: s.id, sectionName: s.short});
     }
   }
   return out;
@@ -188,6 +189,12 @@ export function selectQuestion(S, bank, now, rand = Math.random, priors = {}, fo
   });
   // weak-topic practice: standalone questions on the weakest topics only
   if (focus) all = all.filter(q => !q.p && low.has(q.t));
+  const deck = st.source === 'deck' && bank.deck?.ids.size ? bank.deck : null;
+  if (deck) {
+    const lastId = S.recentShown.at(-1), open = q => q.id !== lastId && (S.reviews.get(q.id)?.due ?? 0) <= now;
+    const mine = all.filter(q => deck.ids.has(q.id)), backup = all.filter(q => !q.p && !deck.ids.has(q.id) && deck.topics.has(q.t) && open(q));
+    all = mine.some(open) ? mine : backup.length ? backup : mine.length ? mine : all;
+  }
   if (!all.length) return null;
   // a passage stays until its questions are done, as on the exam, unless it was put aside for two hours
   const from = S.lastShow && now - S.lastShow.t < 120 * MIN ? bank.questions.get(S.lastShow.q)?.p : null;
@@ -195,7 +202,7 @@ export function selectQuestion(S, bank, now, rand = Math.random, priors = {}, fo
   // variety: not the question just shown, and no topic three times in a row (dropped only if nothing else is left)
   const last = S.recentShown.slice(-2), stuck = last.length === 2 && topicOf(last[0]) === topicOf(last[1]) ? topicOf(last[0]) : null;
   let pool = all.filter(q => q.id !== last.at(-1) && q.t !== stuck);
-  if (!pool.length) pool = all.filter(q => q.id !== last.at(-1));
+  if (!pool.some(q => (S.reviews.get(q.id)?.due ?? 0) <= now)) pool = all.filter(q => q.id !== last.at(-1));
   if (!pool.length) pool = all;
 
   const B = {weak: [], due: [], fresh: [], mastered: []};
@@ -250,9 +257,9 @@ export class Engine {
     if (p && this.bank.questions.has(p.q)) return {view: this.view(p), events: []};
     const wait = this.waitMs(now); if (wait) return {wait, events: []};
     const pick = selectQuestion(this.S, this.bank, now, this.rand, this.priors, focus); if (!pick) return {empty: true, events: []};
-    const ord = [0, 1, 2, 3];
+    const ord = pick.q.card ? [] : [0, 1, 2, 3];
     // number lists stay in order but may run either way, so position gives nothing away
-    if (pick.q.keep === 2) {} // Roman-numeral choices have a fixed order
+    if (pick.q.card || pick.q.keep === 2) {} // Roman-numeral choices have a fixed order
     else if (pick.q.keep) { if (this.rand() < 0.5) ord.reverse(); }
     else for (let i = 3; i > 0; i--) { const j = Math.floor(this.rand() * (i + 1)); [ord[i], ord[j]] = [ord[j], ord[i]]; }
     const e = this.ev('show', now, {q: pick.q.id, ord, m: mode, app, why: pick.why});
@@ -264,18 +271,20 @@ export class Engine {
   view(show) {
     const q = this.bank.questions.get(show.q), t = this.bank.topics.get(q.t);
     const set = q.p ? [...this.bank.questions.values()].filter(x => x.p === q.p) : null;
-    return {show, skill: q.s, part: set && [set.indexOf(q) + 1, set.length], id: q.id, text: q.q, choices: show.ord.map(i => q.c[i]), passage: q.p ? this.bank.passages.get(q.p) : null,
+    return {show, skill: q.s, part: set && [set.indexOf(q) + 1, set.length], id: q.id, text: q.q, card: q.card ? q : null, mine: !!this.bank.deck?.ids.has(q.id), choices: show.ord.map(i => q.c[i]), passage: q.p ? this.bank.passages.get(q.p) : null,
       difficulty: q.d, topic: t, why: show.why, flagged: this.S.flags.has(q.id), note: this.S.notes.get(q.id) || ''};
   }
   // slot = position on screen, 0 to 3
-  submit(slot, sec, now, {app} = {}) {
+  // For a fill-in-the-blank card there is no slot; the caller says whether the answer was right (right = true or false).
+  submit(slot, sec, now, {app, right} = {}) {
     const p = this.S.pending; if (!p) throw new Error('There is no question to answer.');
-    if (!Number.isInteger(slot) || slot < 0 || slot > 3) throw new Error('Choose an answer first.');
-    const q = this.bank.questions.get(p.q), pick = p.ord[slot], ok = pick === q.a, id = 'a-' + p.id;
-    const events = [{id, k: 'ans', t: now, show: p.id, q: q.id, topic: q.t, p: !!q.p, d: q.d, pick, ok, sec: Math.min(900, Math.max(1, Math.round(sec))), m: p.m}];
+    const card = this.bank.questions.get(p.q).card;
+    if (card ? typeof right !== 'boolean' : !Number.isInteger(slot) || slot < 0 || slot > 3) throw new Error('Choose an answer first.');
+    const q = this.bank.questions.get(p.q), pick = card ? null : p.ord[slot], ok = card ? right : pick === q.a, id = 'a-' + p.id;
+    const events = [{id, k: 'ans', t: now, show: p.id, q: q.id, topic: q.t, p: !!q.p, d: q.d, ...(card ? {card: true} : {}), pick, ok, sec: Math.min(900, Math.max(1, Math.round(sec))), m: p.m}];
     let r = null;
     if (ok) { r = reward(this.S, app || p.app, now); if (r.s > 0) events.push({id: 'e-' + p.id, n: 1, k: 'earn', t: now, ans: id, s: r.s, exp: r.exp}); }
-    return {ok, events, reward: r, correctSlot: p.ord.indexOf(q.a), slot, explain: q.x, reasons: p.ord.map(i => q.w[i])};
+    return {ok, events, reward: r, correctSlot: p.ord.indexOf(q.a), slot, explain: q.x, card, reasons: p.ord.map(i => q.w[i])};
   }
   // Unlocking takes minutes out of the balance and runs on the clock. Unlocking again adds to the time left.
   until(app, now) { const u = this.S.until[app] || 0; return u > now ? u : 0; }
